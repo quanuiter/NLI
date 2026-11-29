@@ -4,6 +4,22 @@
 S1 cấu hình A, S2 và S3 cấu hình B, S3 bắt đầu từ checkpoint S1 của chính XLM-R. XLM-R nhận văn bản thô, không tách từ.
 Mô tả mô hình: `docs/mo_ta_m2_m5.md` mục 6. Chạy trên Colab T4 ngày 08/11, seed 42.
 
+## 0. Cập nhật 29/11 (W7-02): đủ 3 seed (42, 123, 2024)
+
+Accuracy / macro-F1 (%), trung bình ± độ lệch chuẩn 3 seed. Bảng seed 42 ở mục 1 giữ lại làm lịch sử; số dùng trong báo cáo là bảng này.
+
+| Kịch bản | XNLI test | ViANLI test | ViNLI test |
+|---|---|---|---|
+| S1 | 75,6 ± 0,6 / 75,6 ± 0,6 | 26,2 ± 0,7 / 25,8 ± 0,8 | 68,2 ± 0,3 / 67,7 ± 0,3 |
+| S2 | – | 43,1 ± 0,4 / 37,1 ± 3,5 | 30,4 ± 2,1 / 24,6 ± 3,6 |
+| S3 | – | 43,3 ± 1,4 / 42,8 ± 1,4 | 63,4 ± 1,2 / 63,2 ± 1,3 |
+
+- **XLM-R S2 không ổn định ở nhãn contradiction:** số câu ViANLI đoán là contradiction 124 / 0 / 31 (seed 42 / 123 / 2024), F1 contradiction 21,0 / 0,0 / 5,5.
+  Accuracy vẫn ổn định (42,9–43,6) nhưng macro-F1 dao động 34,1–41,0. Seed 42 là seed tốt nhất, nên bảng 1 seed trước đây đánh giá XLM-R S2 hơi cao.
+- So với PhoBERT S2 (macro-F1 ViANLI 44,1 ± 1,7): kém 7,0 điểm (p = 0,056); trên ViNLI kém rõ (24,6 so với 54,4, p = 0,002).
+- S3 (học XNLI trước) sửa được lỗi này: F1 contradiction 36,5–39,6 ở cả 3 seed. Học trước không chỉ giữ kiến thức chung mà còn giúp huấn luyện trên ViANLI ổn định.
+- Kết luận "PhoBERT tốt hơn hoặc ngang XLM-R ở mọi kịch bản" vẫn đúng với 3 seed.
+
 ## 1. Kết quả test (seed 42)
 
 | Kịch bản | Tập test | M5 XLM-R acc | M5 macro-F1 | M4 PhoBERT acc (seed 42) |

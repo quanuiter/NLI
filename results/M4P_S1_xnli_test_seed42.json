@@ -1,0 +1,106 @@
+{
+  "model": "M4P",
+  "scenario": "S1",
+  "test_set": "xnli_test",
+  "seed": 42,
+  "created_at": "2026-11-29T05:24:23",
+  "config": {
+    "lr": 2e-05,
+    "batch_size": 32,
+    "epochs": 3,
+    "max_len": 256,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "hidden_dropout": 0.1,
+    "classifier_dropout": 0.1,
+    "config_name": "A",
+    "pretrained": "vinai/phobert-base",
+    "n_train": 100000,
+    "n_dev": 2490,
+    "init_from": null,
+    "fp16": true,
+    "device": "cuda",
+    "debias": "product of experts",
+    "bias_features": [
+      "overlap",
+      "neg_p",
+      "neg_h",
+      "do_dai",
+      "so_moi"
+    ],
+    "bias_train_accuracy": 0.5363,
+    "train_seconds": 1518.98,
+    "best_epoch": 2,
+    "dev_macro_f1": 0.768,
+    "history": [
+      {
+        "epoch": 1,
+        "dev_macro_f1": 0.7424,
+        "dev_accuracy": 0.7434,
+        "train_loss": 0.7648
+      },
+      {
+        "epoch": 2,
+        "dev_macro_f1": 0.768,
+        "dev_accuracy": 0.7675,
+        "train_loss": 0.5772
+      },
+      {
+        "epoch": 3,
+        "dev_macro_f1": 0.7554,
+        "dev_accuracy": 0.7554,
+        "train_loss": 0.4633
+      }
+    ],
+    "n_params": 135000579,
+    "checkpoint": "checkpoints/M4P_S1_seed42",
+    "predict_seconds_xnli_test": 5.6
+  },
+  "n": 5010,
+  "accuracy": 0.7642714570858283,
+  "macro_f1": 0.764452294175496,
+  "per_class": {
+    "entailment": {
+      "precision": 0.7856234096692112,
+      "recall": 0.7395209580838323,
+      "f1": 0.7618753855644664,
+      "support": 1670
+    },
+    "neutral": {
+      "precision": 0.7181093394077449,
+      "recall": 0.7550898203592814,
+      "f1": 0.7361354349095155,
+      "support": 1670
+    },
+    "contradiction": {
+      "precision": 0.7925089179548157,
+      "recall": 0.7982035928143713,
+      "f1": 0.795346062052506,
+      "support": 1670
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "matrix": [
+      [
+        1235,
+        265,
+        170
+      ],
+      [
+        230,
+        1261,
+        179
+      ],
+      [
+        107,
+        230,
+        1333
+      ]
+    ]
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "model": "M2",
+  "scenario": "S1",
+  "test_set": "xnli_test",
+  "seed": 123,
+  "created_at": "2026-11-29T02:46:55",
+  "config": {
+    "embedding": "fasttext",
+    "hidden": 512,
+    "layers": 2,
+    "dropout": 0.5,
+    "lr": 0.0003,
+    "weight_decay": 0.0,
+    "batch_size": 128,
+    "max_epochs": 30,
+    "patience": 3,
+    "feature_seconds": 9.09,
+    "train_seconds": 28.85,
+    "predict_seconds_xnli_test": 0.36,
+    "best_epoch": 9,
+    "dev_macro_f1": 0.5443,
+    "n_params": 879619,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.028,
+        "dev_macro_f1": 0.5108
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.9876,
+        "dev_macro_f1": 0.5067
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.9688,
+        "dev_macro_f1": 0.5222
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.9539,
+        "dev_macro_f1": 0.5259
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.9405,
+        "dev_macro_f1": 0.5298
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.9268,
+        "dev_macro_f1": 0.5285
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.9099,
+        "dev_macro_f1": 0.5378
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.8941,
+        "dev_macro_f1": 0.5324
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.8802,
+        "dev_macro_f1": 0.5443
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.8629,
+        "dev_macro_f1": 0.5404
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.8466,
+        "dev_macro_f1": 0.537
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.8316,
+        "dev_macro_f1": 0.542
+      }
+    ],
+    "device": "cuda"
+  },
+  "n": 5010,
+  "accuracy": 0.5305389221556887,
+  "macro_f1": 0.5305857261845721,
+  "per_class": {
+    "entailment": {
+      "precision": 0.5154355016538037,
+      "recall": 0.5598802395209581,
+      "f1": 0.5367393800229621,
+      "support": 1670
+    },
+    "neutral": {
+      "precision": 0.5141176470588236,
+      "recall": 0.5233532934131736,
+      "f1": 0.5186943620178042,
+      "support": 1670
+    },
+    "contradiction": {
+      "precision": 0.5675133689839572,
+      "recall": 0.5083832335329341,
+      "f1": 0.5363234365129501,
+      "support": 1670
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "matrix": [
+      [
+        935,
+        408,
+        327
+      ],
+      [
+        476,
+        874,
+        320
+      ],
+      [
+        403,
+        418,
+        849
+      ]
+    ]
+  }
+}

@@ -18,7 +18,44 @@ chênh lệch độ dài / 50, H có số mới), không có TF-IDF. Đây cũng
 - Hệ số học được trên XNLI (`config.coef` trong `results/M1s_S1_*.json`): trùng từ +2,77 cho entailment, −2,08 cho neutral;
   phủ định trong H +0,73 cho contradiction. Đúng mẹo "trùng nhiều từ → suy ra được, có phủ định → mâu thuẫn".
 
-## 2. PhoBERT khử mẹo (M4P) – chờ Quang chạy `notebooks/09_khu_meo.ipynb`
+## 2. PhoBERT khử mẹo (M4P) – Quang chạy `notebooks/09_khu_meo.ipynb` (29/11)
 
-So M4P với PhoBERT thường (M4) ở S1, mỗi bên 3 seed. Kỳ vọng nếu nhận định đúng: ViANLI tăng (hướng về hoặc vượt 33%),
-XNLI giảm nhẹ. [CHỜ]
+Cùng cấu hình với PhoBERT S1 (cấu hình A: lr 2·10⁻⁵, batch 32, 3 epoch, 100.000 cặp XNLI), chỉ khác hàm loss:
+`CE(log_softmax(logits PhoBERT) + log p_mẹo, nhãn)`, với mô hình mẹo là M1s S1 ở trên (accuracy trên train 53,6%). Khi dự đoán chỉ dùng PhoBERT.
+Dev XNLI dùng để chọn epoch như mọi lần chạy khác.
+
+**Bảng – PhoBERT thường (M4) và PhoBERT khử mẹo (M4P), học trên XNLI (S1).** Accuracy / macro-F1 (%), trung bình ± độ lệch chuẩn qua seed.
+
+| | XNLI test | ViANLI test | ViNLI test |
+|---|---|---|---|
+| M4 PhoBERT (2 seed: 42, 123) | 77,0 ± 0,2 / 77,1 ± 0,2 | 28,2 ± 0,6 / 27,7 ± 0,6 | 71,3 ± 0,6 / 70,9 ± 0,7 |
+| M4P PhoBERT khử mẹo (3 seed) | 76,0 ± 0,4 / 76,0 ± 0,4 | **32,8 ± 0,9 / 32,1 ± 0,9** | 71,0 ± 0,9 / 70,6 ± 0,9 |
+| Chênh lệch macro-F1 (kiểm định t Welch) | −1,1 (p = 0,034) | **+4,4 (p = 0,008)** | −0,3 (p = 0,74) |
+
+Seed 2024 của M4 S1 chưa có (Quang chạy nốt); khi có, chạy lại `python scripts/make_table.py` và tính lại kiểm định.
+
+**Theo nhóm câu trên ViANLI test** (`results/analysis/loi_nhom_cau.csv`, accuracy %):
+
+| Nhóm câu | Số mẫu | M4 S1 | M4P S1 |
+|---|---|---|---|
+| Tất cả | 1.000 | 28,2 | 32,8 |
+| Trùng từ cao (J ≥ 0,4) | 219 | 21,5 | **27,2** |
+| Trùng từ thấp (J < 0,15) | 222 | 23,9 | 26,7 |
+| Phủ định trong H | 161 | 31,7 | 34,6 |
+| Phủ định chỉ ở P | 91 | 31,3 | 35,2 |
+| Có số trong H | 377 | 26,9 | 30,8 |
+
+Ở nhóm trùng từ cao, tỉ lệ câu **không** phải entailment bị đoán là entailment giảm từ 64,0–69,4% (M4) xuống 51,6–58,1% (M4P).
+F1 theo nhãn trên ViANLI tăng ở cả ba nhãn (entailment 24,9 → 28,9; neutral 34,4 → 39,2; contradiction 23,8 → 28,2).
+
+**Nhận xét**
+- Kết quả đúng hướng kỳ vọng: khử mẹo làm ViANLI tăng rõ (4,4 điểm macro-F1, lớn hơn nhiều so với độ lệch chuẩn giữa các seed) và XNLI chỉ giảm 1,1 điểm.
+  Mức tăng lớn nhất ở nhóm trùng nhiều từ, đúng nhóm mà mẹo "trùng nhiều từ → entailment" gây sai. Đây là bằng chứng thực nghiệm (không chỉ tương quan)
+  cho nhận định ở mục 5: PhoBERT S1 kém trên ViANLI một phần vì học mẹo trùng từ của XNLI.
+- ViNLI không đổi: mẹo trùng từ trên ViNLI cùng chiều với XNLI (trùng nhiều từ chủ yếu là entailment) nên bỏ mẹo không làm mất điểm ở đây, nghĩa là
+  PhoBERT vẫn học được phần suy luận thật sự từ XNLI.
+- Nhưng M4P vẫn **dưới mức ngẫu nhiên** trên ViANLI (32,8%), thấp xa PhoBERT học ViANLI (S2 44,4%). Mô hình mẹo chỉ có 5 đặc trưng nên chỉ khử được
+  phần mẹo nó nhìn thấy; ViANLI còn đánh vào các điểm yếu khác (số, kiến thức nền, vai trò). Khử mẹo không thay được dữ liệu đối kháng.
+- Chi phí: gần như bằng PhoBERT thường (thêm một Logistic Regression trên CPU vài giây; 25 phút huấn luyện trên T4).
+
+Lệnh chạy lại: `python scripts/run_transformer.py --model M4P --scenario S1 --seed 42` (xem `notebooks/09_khu_meo.ipynb`).

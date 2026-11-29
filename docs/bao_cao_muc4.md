@@ -58,8 +58,8 @@ Với mỗi nhãn c, gọi TP_c là số mẫu nhãn c được đoán đúng, F
 - **Độ đo chính là macro-F1**, vì nó coi 3 nhãn quan trọng như nhau. Một mô hình chỉ đoán một nhãn vẫn có accuracy 33%
   nhưng macro-F1 chỉ khoảng 17%. Báo cáo cả accuracy để so với số liệu công bố (các bài báo thường chỉ báo accuracy).
 - **Confusion matrix** (hàng là nhãn thật, cột là nhãn dự đoán) dùng để phân tích lỗi ở mục 5.
-- **Nhiều seed:** M2, M3, PhoBERT, M6 ở S2 và PhoBERT ở S3 chạy 3 seed (42, 123, 2024), báo cáo trung bình ± độ lệch chuẩn.
-  Các thiết lập còn lại chạy seed 42 (S1 tốn thời gian; M0, M1 không phụ thuộc seed; XLM-R chạy 1 seed do giới hạn GPU).
+- **Nhiều seed:** mọi mô hình nơron (M2–M6) ở mọi kịch bản chạy 3 seed (42, 123, 2024), báo cáo trung bình ± độ lệch chuẩn
+  (riêng PhoBERT S1 hiện có 2 seed, seed 2024 đang chạy). M0, M1, M1-h không phụ thuộc seed; M7 dùng 3 bộ ví dụ few-shot.
 
 ### 4.4. Siêu tham số và cách chọn
 
@@ -78,7 +78,7 @@ Mọi siêu tham số được chọn theo macro-F1 trên tập dev. Kết quả
 
 ### 4.5. Kết quả chính
 
-**Bảng 4.x – Accuracy / macro-F1 (%) trên các tập test.** M2, M3, PhoBERT, M6 ở S2 và PhoBERT ở S3: trung bình ± độ lệch chuẩn 3 seed.
+**Bảng 4.x – Accuracy / macro-F1 (%) trên các tập test.** M2–M6: trung bình ± độ lệch chuẩn 3 seed (PhoBERT S1: 2 seed).
 M6, M7 không có S1, S3; thay vào đó là S0 (không huấn luyện trên dữ liệu của nhóm), ghi ở cột S1 kèm dấu *. M7 few-shot (6 ví dụ ViANLI train, 3 bộ ví dụ) ghi ở cột S2 kèm dấu †.
 
 | Mô hình | S1 → XNLI | S1 → ViANLI | S1 → ViNLI | S2 → ViANLI | S2 → ViNLI | S3 → ViANLI | S3 → ViNLI |
@@ -86,14 +86,14 @@ M6, M7 không có S1, S3; thay vào đó là S0 (không huấn luyện trên d�
 | M0 nhãn đa số | 33,3 / 16,7 | 33,3 / 16,7 | 32,6 / 16,4 | 33,3 / 16,7 | 34,3 / 17,0 | – | – |
 | M1 TF-IDF + LR | 59,1 / 59,1 | 21,4 / 21,6 | 51,7 / 50,5 | 45,1 / 41,1 | 27,9 / 27,2 | – | – |
 | M1-h (chỉ hypothesis) | 53,8 / 53,7 | 33,2 / 31,6 | 44,4 / 43,5 | 31,7 / 30,9 | 42,9 / 42,2 | – | – |
-| M2 embedding + FFNN | 53,0 / 53,0 | 27,5 / 27,2 | 48,4 / 47,0 | 37,0 ± 2,5 / 35,8 ± 1,7 | 33,7 ± 1,3 / 32,0 ± 2,0 | – | – |
-| M3 BiLSTM | 63,7 / 63,5 | 25,7 / 24,5 | 52,6 / 51,9 | 36,8 ± 2,8 / 36,1 ± 2,1 | 38,5 ± 1,3 / 37,4 ± 1,9 | – | – |
-| M4 PhoBERT-base | **77,1 / 77,2** | 27,8 / 27,3 | **70,9 / 70,4** | **44,4 ± 1,6 / 44,1 ± 1,7** | **54,4 ± 1,6 / 54,4 ± 1,5** | **44,6 ± 0,5 / 44,3 ± 0,5** | **69,9 ± 1,4 / 69,6 ± 1,5** |
-| M5 XLM-R-base | 75,2 / 75,2 | 27,0 / 26,7 | 67,8 / 67,4 | 43,6 / 41,0 | 32,5 / 28,3 | 43,5 / 42,7 | 63,3 / 63,3 |
+| M2 embedding + FFNN | 53,3 ± 0,4 / 53,3 ± 0,4 | 27,2 ± 0,8 / 26,4 ± 1,3 | 47,7 ± 0,8 / 46,1 ± 0,8 | 37,0 ± 2,5 / 35,8 ± 1,7 | 33,7 ± 1,3 / 32,0 ± 2,0 | – | – |
+| M3 BiLSTM | 63,5 ± 0,3 / 63,4 ± 0,3 | 25,9 ± 0,3 / 24,6 ± 0,3 | 53,4 ± 0,8 / 52,2 ± 0,4 | 36,8 ± 2,8 / 36,1 ± 2,1 | 38,5 ± 1,3 / 37,4 ± 1,9 | – | – |
+| M4 PhoBERT-base | **77,0 ± 0,2 / 77,1 ± 0,2** | 28,2 ± 0,6 / 27,7 ± 0,6 | **71,3 ± 0,6 / 70,9 ± 0,7** | **44,4 ± 1,6 / 44,1 ± 1,7** | **54,4 ± 1,6 / 54,4 ± 1,5** | **44,6 ± 0,5 / 44,3 ± 0,5** | **69,9 ± 1,4 / 69,6 ± 1,5** |
+| M5 XLM-R-base | 75,6 ± 0,6 / 75,6 ± 0,6 | 26,2 ± 0,7 / 25,8 ± 0,8 | 68,2 ± 0,3 / 67,7 ± 0,3 | 43,1 ± 0,4 / 37,1 ± 3,5 | 30,4 ± 2,1 / 24,6 ± 3,6 | 43,3 ± 1,4 / 42,8 ± 1,4 | 63,4 ± 1,2 / 63,2 ± 1,3 |
 | M6 mDeBERTa đã học NLI | 79,3 / 79,4* | 38,7 / 38,0* | 74,1 / 74,1* | **47,7 ± 0,9 / 47,7 ± 0,9** | **70,9 ± 0,5 / 70,8 ± 0,5** | – | – |
 | M7 Qwen2.5-7B (prompt) | 63,0 / 61,4* | 42,7 / 39,8* | 67,4 / 67,3* | 45,9 ± 0,2 / 44,0 ± 0,5† | **72,7 ± 1,0 / 72,7 ± 1,1**† | – | – |
-| E3 ensemble (M4 + M5 + M6, S2) | – | – | – | 47,1 / 46,8 | 60,2 / 60,3 | – | – |
-| E4 ensemble (M4 S3 + M5 S3 + M6 S2) | – | – | – | – | – | 46,7 / 46,6 | 72,6 / 72,5 |
+| E3 ensemble (M4 + M5 + M6, S2) | – | – | – | 48,5 / 47,9 | 60,0 / 60,1 | – | – |
+| E4 ensemble (M4 S3 + M5 S3 + M6 S2) | – | – | – | – | – | 46,3 / 46,2 | 72,3 / 72,2 |
 
 Nguồn: `results/<mô hình>_<kịch bản>_<tập test>_seed<seed>.json`; bảng tổng hợp `results/summary_bang_acc.csv` (accuracy)
 và `results/summary_bang.csv` (macro-F1), tạo bằng `scripts/make_table.py`. Mức ngẫu nhiên: 33,3%.
@@ -104,11 +104,11 @@ E1, E2 (bỏ phiếu 3 seed PhoBERT) gần như bằng trung bình từng seed n
 vẽ bằng `scripts/plot_results.py`).
 
 Nhận xét ngắn cho mục 4 (phân tích chi tiết ở mục 5):
-- Trên XNLI, các mô hình có học đều vượt xa M0 (33,3%), và PhoBERT tốt nhất (77,1%). M1 (59,1%) hơn M2 (53,0%):
+- Trên XNLI, các mô hình có học đều vượt xa M0 (33,3%), và PhoBERT tốt nhất (77,0%). M1 (59,1%) hơn M2 (53,3%):
   lấy trung bình vector từ làm mất thông tin từ nào trùng giữa hai câu, còn M1 có sẵn đặc trưng này.
 - **M1-h chỉ nhìn hypothesis mà đạt 53,8% trên XNLI**, hơn M0 20 điểm: XNLI có lộ nhãn qua hypothesis.
   Trên ViANLI, M1-h chỉ đạt 31,7% (≈ mức ngẫu nhiên), tức cách xây dựng đối kháng đã loại được kiểu lộ nhãn này.
-- Học trên XNLI thì **mọi mô hình đều thấp hơn mức ngẫu nhiên trên ViANLI** (M1 21,4%, các mô hình nơron 25,7–27,8%),
+- Học trên XNLI thì **mọi mô hình đều thấp hơn mức ngẫu nhiên trên ViANLI** (M1 21,4%, các mô hình nơron 25,9–28,2%),
   nhưng vẫn đạt 48–71% trên ViNLI.
 - Học trên ViANLI (S2), M1 đạt 45,1%, ngang PhoBERT (44,4%), nhưng chỉ đạt 27,9% trên ViNLI, thấp hơn M0.
   PhoBERT S2 vẫn đạt 54,4% trên ViNLI. M1 học được mẹo riêng của ViANLI chứ không học được suy luận (phân tích ở mục 5).
@@ -117,7 +117,13 @@ Nhận xét ngắn cho mục 4 (phân tích chi tiết ở mục 5):
 - **Cải thiện:** M6 (mDeBERTa đã học NLI trên khoảng 2,7 triệu cặp nhiều ngôn ngữ, có dữ liệu đối kháng ANLI) fine-tune thêm trên ViANLI
   đạt 47,7 ± 0,9%, hơn PhoBERT 3,3 điểm (kiểm định t trên 3 seed: p = 0,049), và vẫn đạt 70,9% trên ViNLI.
   Chưa fine-tune, M6 đã đạt 38,7% trên ViANLI, là mô hình duy nhất vượt mức ngẫu nhiên khi chưa học ViANLI.
-  Kết hợp M6 với PhoBERT, XLM-R (E3, E4) không tăng điểm ViANLI vì hai mô hình yếu hơn thường cùng sai.
+  Kết hợp M6 với PhoBERT, XLM-R: E3 đạt 48,5% trên ViANLI, chỉ hơn M6 0,8 điểm (trong mức dao động seed của M6), E4 không tăng;
+  hai mô hình yếu hơn thường cùng sai nên bỏ phiếu ít khi sửa được lỗi của M6.
+- **XLM-R S2 không ổn định:** 3 seed cho macro-F1 ViANLI 41,0 / 34,1 / 36,1; seed 123 không đoán đúng câu contradiction nào (F1 contradiction = 0).
+  Accuracy vẫn ổn định (43,1 ± 0,4) vì hai nhãn còn lại bù lại. Học trước trên XNLI (S3) khắc phục được: macro-F1 42,8 ± 1,4, F1 contradiction 36–40.
+- **Khử mẹo trùng từ (M4P):** huấn luyện PhoBERT S1 kèm một mô hình mẹo chỉ dùng 5 đặc trưng bề mặt (product of experts, `src/debias.py`).
+  ViANLI tăng từ 28,2 / 27,7 lên 32,8 ± 0,9 / 32,1 ± 0,9 (accuracy / macro-F1; kiểm định t: p = 0,008), XNLI giảm nhẹ (76,0 so với 77,0), ViNLI không đổi (71,0).
+  Khử mẹo xác nhận PhoBERT S1 dựa vào mẹo trùng từ, nhưng vẫn dưới mức ngẫu nhiên trên ViANLI (chi tiết `docs/ket_qua_khu_meo.md`).
 - **LLM không huấn luyện (M7):** zero-shot thua rõ (XNLI 63,0%, ViANLI 42,7%, lệch về *neutral*), nhưng chỉ cần 6 ví dụ đã đạt 45,9% trên ViANLI
   (ngang PhoBERT, p = 0,25) và 72,7% trên ViNLI, cao nhất nhóm. Đổi lại, dự đoán chậm hơn PhoBERT khoảng 150 lần.
 
@@ -126,9 +132,9 @@ Nhận xét ngắn cho mục 4 (phân tích chi tiết ở mục 5):
 | Thiết lập | Nhóm | Công bố | Nguồn công bố | Ghi chú |
 |---|---|---|---|---|
 | PhoBERT-base, S2 → ViANLI | 44,4 ± 1,6 | 44,3 | ViANLI, Bảng 10 | Cùng thiết lập, so sánh trực tiếp được |
-| XLM-R-base, S2 → ViANLI | 43,6 | 44,8 | ViANLI, Bảng 10 | Cùng thiết lập; nhóm chạy 1 seed |
-| PhoBERT-base, S1 → XNLI | 77,1 | 78,5 | PhoBERT, Bảng 3 | Bài báo dùng đủ 392.702 cặp, nhóm dùng 100.000 cặp |
-| XLM-R-base, S1 → XNLI | 75,2 | 76,5 | XLM-R, Bảng 1 | Bài báo fine-tune trên tiếng Anh, nhóm fine-tune trên tiếng Việt |
+| XLM-R-base, S2 → ViANLI | 43,1 ± 0,4 | 44,8 | ViANLI, Bảng 10 | Cùng thiết lập |
+| PhoBERT-base, S1 → XNLI | 77,0 ± 0,2 | 78,5 | PhoBERT, Bảng 3 | Bài báo dùng đủ 392.702 cặp, nhóm dùng 100.000 cặp |
+| XLM-R-base, S1 → XNLI | 75,6 ± 0,6 | 76,5 | XLM-R, Bảng 1 | Bài báo fine-tune trên tiếng Anh, nhóm fine-tune trên tiếng Việt |
 
 Kết quả của nhóm khớp với số công bố trong khoảng 1–2 điểm, tức nằm trong mức dao động giữa các seed. Đây là bằng chứng cách cài đặt đúng.
 

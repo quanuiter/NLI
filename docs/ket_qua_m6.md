@@ -52,11 +52,12 @@ Bỏ phiếu đa số, thành viên cố định trước khi xem test, phá hò
 |---|---|---|---|---|
 | E1 | PhoBERT S2, 3 seed | 43,9 | 54,8 | 44,4 / 54,4 |
 | E2 | PhoBERT S3, 3 seed | 44,8 | 70,2 | 44,6 / 69,9 |
-| E3 | PhoBERT S2 + XLM-R S2 + M6 S2 | 47,1 | 60,2 | 47,7 / 70,9 |
-| E4 | PhoBERT S3 + XLM-R S3 + M6 S2 | 46,7 | **72,6** | 47,7 / 70,9 |
+| E3 | PhoBERT S2 + XLM-R S2 + M6 S2 | 48,5 | 60,0 | 47,7 / 70,9 |
+| E4 | PhoBERT S3 + XLM-R S3 + M6 S2 | 46,3 | **72,3** | 47,7 / 70,9 |
 
-- Ensemble **không** giúp trên ViANLI: E3, E4 thấp hơn M6 một mình. Khi một thành viên mạnh hơn hẳn hai thành viên còn lại
+- Ensemble **gần như không** giúp trên ViANLI: E3 hơn M6 0,8 điểm (trong mức dao động seed của M6: 47,1–48,7), E4 thấp hơn.
+  (Cập nhật 29/11: XLM-R thêm 2 seed nên E3, E4 đổi; trước đó E3 47,1, E4 46,7.) Khi một thành viên mạnh hơn hẳn hai thành viên còn lại
   (M6 47,7 so với 43–45), hai mô hình yếu hơn thường cùng sai và bỏ phiếu thắng M6.
-- E4 tăng nhẹ trên ViNLI (72,6 so với 70,9 của M6), vì PhoBERT S3 và XLM-R S3 cũng tốt trên ViNLI (63–70%).
+- E4 tăng nhẹ trên ViNLI (72,3 so với 70,9 của M6), vì PhoBERT S3 và XLM-R S3 cũng tốt trên ViNLI (63–70%).
 - Bỏ phiếu giữa các seed của cùng một mô hình (E1, E2) gần như không đổi: các seed sai ở cùng những câu.
 - Kết luận cho báo cáo: cách cải thiện hiệu quả là **mô hình đã học NLI trên nhiều dữ liệu (có dữ liệu đối kháng)**, không phải kết hợp các mô hình đã có.

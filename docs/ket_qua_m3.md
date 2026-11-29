@@ -1,6 +1,9 @@
 # M3 – BiLSTM + max-pooling: cách làm và kết quả (W3-01)
 
+> Cập nhật 29/11 (W7-02): S1 đã chạy thêm seed 123, 2024. Số trung bình 3 seed (PhoBERT S1: 2 seed) ở `docs/bao_cao_muc4.md` và `results/summary_bang*.csv`; các số S1 dưới đây là seed 42.
+
 ## 1. Mô hình
+
 
 ```
 premise    → âm tiết → chỉ số từ → embedding fastText 300 (đóng băng) → BiLSTM 1 lớp (mỗi chiều 128) → max-pooling → u (256)

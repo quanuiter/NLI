@@ -1,0 +1,98 @@
+{
+  "model": "M5",
+  "scenario": "S1",
+  "test_set": "vinli_test",
+  "seed": 2024,
+  "created_at": "2026-11-29T06:57:23",
+  "config": {
+    "lr": 2e-05,
+    "batch_size": 32,
+    "epochs": 3,
+    "max_len": 256,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "hidden_dropout": 0.1,
+    "classifier_dropout": 0.1,
+    "config_name": "A",
+    "pretrained": "xlm-roberta-base",
+    "n_train": 100000,
+    "n_dev": 2490,
+    "init_from": null,
+    "fp16": true,
+    "device": "cuda",
+    "train_seconds": 2037.94,
+    "best_epoch": 3,
+    "dev_macro_f1": 0.7508,
+    "history": [
+      {
+        "epoch": 1,
+        "dev_macro_f1": 0.7031,
+        "dev_accuracy": 0.7044,
+        "train_loss": 0.8167
+      },
+      {
+        "epoch": 2,
+        "dev_macro_f1": 0.7394,
+        "dev_accuracy": 0.7394,
+        "train_loss": 0.6186
+      },
+      {
+        "epoch": 3,
+        "dev_macro_f1": 0.7508,
+        "dev_accuracy": 0.7502,
+        "train_loss": 0.512
+      }
+    ],
+    "n_params": 278045955,
+    "predict_seconds_xnli_test": 6.28,
+    "predict_seconds_vianli_test": 1.56,
+    "predict_seconds_vinli_test": 3.8
+  },
+  "n": 2264,
+  "accuracy": 0.6846289752650176,
+  "macro_f1": 0.6806490619682225,
+  "per_class": {
+    "entailment": {
+      "precision": 0.7915129151291513,
+      "recall": 0.572,
+      "f1": 0.6640866873065016,
+      "support": 750
+    },
+    "neutral": {
+      "precision": 0.5994694960212201,
+      "recall": 0.8725868725868726,
+      "f1": 0.710691823899371,
+      "support": 777
+    },
+    "contradiction": {
+      "precision": 0.7495769881556683,
+      "recall": 0.6010854816824966,
+      "f1": 0.6671686746987951,
+      "support": 737
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "matrix": [
+      [
+        429,
+        234,
+        87
+      ],
+      [
+        38,
+        678,
+        61
+      ],
+      [
+        75,
+        219,
+        443
+      ]
+    ]
+  }
+}

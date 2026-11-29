@@ -1,0 +1,105 @@
+{
+  "model": "M4P",
+  "scenario": "S1",
+  "test_set": "xnli_test",
+  "seed": 123,
+  "created_at": "2026-11-29T05:50:48",
+  "config": {
+    "lr": 2e-05,
+    "batch_size": 32,
+    "epochs": 3,
+    "max_len": 256,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "hidden_dropout": 0.1,
+    "classifier_dropout": 0.1,
+    "config_name": "A",
+    "pretrained": "vinai/phobert-base",
+    "n_train": 100000,
+    "n_dev": 2490,
+    "init_from": null,
+    "fp16": true,
+    "device": "cuda",
+    "debias": "product of experts",
+    "bias_features": [
+      "overlap",
+      "neg_p",
+      "neg_h",
+      "do_dai",
+      "so_moi"
+    ],
+    "bias_train_accuracy": 0.5363,
+    "train_seconds": 1503.14,
+    "best_epoch": 2,
+    "dev_macro_f1": 0.7562,
+    "history": [
+      {
+        "epoch": 1,
+        "dev_macro_f1": 0.7502,
+        "dev_accuracy": 0.7502,
+        "train_loss": 0.7725
+      },
+      {
+        "epoch": 2,
+        "dev_macro_f1": 0.7562,
+        "dev_accuracy": 0.7562,
+        "train_loss": 0.5793
+      },
+      {
+        "epoch": 3,
+        "dev_macro_f1": 0.7559,
+        "dev_accuracy": 0.7562,
+        "train_loss": 0.4666
+      }
+    ],
+    "n_params": 135000579,
+    "predict_seconds_xnli_test": 5.36
+  },
+  "n": 5010,
+  "accuracy": 0.7564870259481038,
+  "macro_f1": 0.7565651635473362,
+  "per_class": {
+    "entailment": {
+      "precision": 0.8110344827586207,
+      "recall": 0.704191616766467,
+      "f1": 0.7538461538461538,
+      "support": 1670
+    },
+    "neutral": {
+      "precision": 0.7023743787962452,
+      "recall": 0.7616766467065869,
+      "f1": 0.7308244757253662,
+      "support": 1670
+    },
+    "contradiction": {
+      "precision": 0.7672955974842768,
+      "recall": 0.8035928143712575,
+      "f1": 0.7850248610704884,
+      "support": 1670
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "matrix": [
+      [
+        1176,
+        295,
+        199
+      ],
+      [
+        190,
+        1272,
+        208
+      ],
+      [
+        84,
+        244,
+        1342
+      ]
+    ]
+  }
+}

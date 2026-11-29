@@ -1,6 +1,9 @@
 # M2 – Embedding trung bình + FFNN: cách làm và kết quả (W2-08, W2-09)
 
+> Cập nhật 29/11 (W7-02): S1 đã chạy thêm seed 123, 2024. Số trung bình 3 seed (PhoBERT S1: 2 seed) ở `docs/bao_cao_muc4.md` và `results/summary_bang*.csv`; các số S1 dưới đây là seed 42.
+
 ## 1. Word embeddings (W2-08)
+
 
 - **Embedding:** fastText `cc.vi.300` (Grave et al., 2018), 300 chiều, mức âm tiết, đọc bằng **Gensim**.
   PhoW2V (VinAI) không tải được vì máy chủ `public.vinai.io` không truy cập được lúc làm.

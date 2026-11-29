@@ -1,0 +1,98 @@
+{
+  "model": "M5",
+  "scenario": "S1",
+  "test_set": "vinli_test",
+  "seed": 123,
+  "created_at": "2026-11-29T06:22:46",
+  "config": {
+    "lr": 2e-05,
+    "batch_size": 32,
+    "epochs": 3,
+    "max_len": 256,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "hidden_dropout": 0.1,
+    "classifier_dropout": 0.1,
+    "config_name": "A",
+    "pretrained": "xlm-roberta-base",
+    "n_train": 100000,
+    "n_dev": 2490,
+    "init_from": null,
+    "fp16": true,
+    "device": "cuda",
+    "train_seconds": 2146.19,
+    "best_epoch": 3,
+    "dev_macro_f1": 0.7519,
+    "history": [
+      {
+        "epoch": 1,
+        "dev_macro_f1": 0.711,
+        "dev_accuracy": 0.71,
+        "train_loss": 0.816
+      },
+      {
+        "epoch": 2,
+        "dev_macro_f1": 0.7501,
+        "dev_accuracy": 0.749,
+        "train_loss": 0.6159
+      },
+      {
+        "epoch": 3,
+        "dev_macro_f1": 0.7519,
+        "dev_accuracy": 0.7514,
+        "train_loss": 0.5102
+      }
+    ],
+    "n_params": 278045955,
+    "predict_seconds_xnli_test": 5.78,
+    "predict_seconds_vianli_test": 1.59,
+    "predict_seconds_vinli_test": 4.2
+  },
+  "n": 2264,
+  "accuracy": 0.6819787985865724,
+  "macro_f1": 0.6773724546664166,
+  "per_class": {
+    "entailment": {
+      "precision": 0.7682926829268293,
+      "recall": 0.588,
+      "f1": 0.6661631419939577,
+      "support": 750
+    },
+    "neutral": {
+      "precision": 0.6105550500454959,
+      "recall": 0.8635778635778636,
+      "f1": 0.7153518123667377,
+      "support": 777
+    },
+    "contradiction": {
+      "precision": 0.7309644670050761,
+      "recall": 0.5861601085481682,
+      "f1": 0.6506024096385542,
+      "support": 737
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "matrix": [
+      [
+        441,
+        213,
+        96
+      ],
+      [
+        43,
+        671,
+        63
+      ],
+      [
+        90,
+        215,
+        432
+      ]
+    ]
+  }
+}

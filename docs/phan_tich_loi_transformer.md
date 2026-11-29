@@ -3,8 +3,8 @@
 Số liệu tạo bằng `python scripts/error_analysis.py` (chạy lại được).
 File kết quả: `results/analysis/loi_nhom_cau.csv`, `loi_theo_nhan.csv`, `loi_mau_*.csv`; hình `results/figures/loi_confusion_transformer.png`.
 
-**Cách đọc:** M2 S2, M3 S2, PhoBERT S2, S3 là trung bình 3 seed (42, 123, 2024); M1 và các mô hình khác 1 seed (42).
-Cập nhật 12/11: đã có M1 (Quang chạy), M2, M3 thêm 2 seed.
+**Cách đọc:** mọi mô hình nơron là trung bình 3 seed (42, 123, 2024), riêng PhoBERT S1 2 seed (seed 2024 đang chạy); M1 không phụ thuộc seed.
+Cập nhật 12/11: đã có M1 (Quang chạy), M2, M3 thêm 2 seed. Cập nhật 29/11 (W7-02): XLM-R ở cả 3 kịch bản và PhoBERT S1 thêm seed.
 Nhóm câu được gắn **tự động bằng luật** trên cả tập test (khác phân tích thủ công 50 mẫu):
 phủ định = có "không, chưa, chẳng, chả, đâu có"; từ chỉ lượng = "tất cả, mọi, hầu hết, một số, chỉ, nhiều…";
 độ trùng lặp từ = Jaccard giữa tập âm tiết của premise và hypothesis.
@@ -15,21 +15,21 @@ phủ định = có "không, chưa, chẳng, chả, đâu có"; từ chỉ lư�
 
 | Nhóm câu | Số mẫu (E/N/C) | M1 S2 | M2 S2 | M3 S2 | PhoBERT S1 | PhoBERT S2 | PhoBERT S3 | XLM-R S2 | XLM-R S3 |
 |---|---|---|---|---|---|---|---|---|---|
-| Tất cả | 334/333/333 | **45,1** | 37,0 | 36,8 | 27,8 | 44,4 | 44,6 | 43,6 | 43,5 |
-| Phủ định trong H | 59/45/57 | 36,0 | 36,9 | 33,5 | 30,4 | **36,4** | 43,3 | 35,4 | 45,3 |
-| Phủ định chỉ ở P | 31/29/31 | 39,6 | 27,8 | 27,5 | 29,7 | 48,0 | 44,3 | 44,0 | 36,3 |
-| Có số trong H | 134/119/124 | 46,7 | 33,5 | 37,7 | 27,6 | 42,2 | 43,5 | 43,0 | 44,6 |
-| Trùng từ cao (J ≥ 0,4) | 33/103/83 | 44,7 | 38,7 | 39,7 | **19,6** | 44,3 | **49,9** | 41,1 | 45,7 |
-| Trùng từ thấp (J < 0,15) | 129/35/58 | **57,7** | 45,0 | 44,6 | 23,9 | 52,1 | 47,1 | 55,0 | 47,3 |
+| Tất cả | 334/333/333 | **45,1** | 37,0 | 36,8 | 28,2 | 44,4 | 44,6 | 43,1 | 43,3 |
+| Phủ định trong H | 59/45/57 | 36,0 | 36,9 | 33,5 | 31,7 | **36,4** | 43,3 | 36,6 | 44,3 |
+| Phủ định chỉ ở P | 31/29/31 | 39,6 | 27,8 | 27,5 | 31,3 | 48,0 | 44,3 | 41,4 | 37,4 |
+| Có số trong H | 134/119/124 | 46,7 | 33,5 | 37,7 | 26,9 | 42,2 | 43,5 | 41,4 | 44,4 |
+| Trùng từ cao (J ≥ 0,4) | 33/103/83 | 44,7 | 38,7 | 39,7 | **21,5** | 44,3 | **49,9** | 44,6 | 46,1 |
+| Trùng từ thấp (J < 0,15) | 129/35/58 | **57,7** | 45,0 | 44,6 | 23,9 | 52,1 | 47,1 | 53,5 | 45,0 |
 
 **ViNLI test**
 
 | Nhóm câu | Số mẫu (E/N/C) | M1 S2 | M2 S2 | M3 S2 | PhoBERT S1 | PhoBERT S2 | PhoBERT S3 | XLM-R S2 | XLM-R S3 |
 |---|---|---|---|---|---|---|---|---|---|
-| Tất cả | 750/777/737 | **27,9** | 33,7 | 38,5 | 70,9 | 54,4 | 69,9 | 32,5 | 63,3 |
-| Phủ định trong H | 121/115/226 | 34,4 | 28,8 | 34,3 | 72,1 | 63,9 | 74,6 | 25,3 | 69,5 |
-| Trùng từ cao (J ≥ 0,4) | 178/68/79 | 23,7 | 24,6 | 33,7 | **76,0** | **40,1** | 54,7 | 28,6 | 54,8 |
-| Trùng từ thấp (J < 0,15) | 99/263/184 | 19,4 | 30,4 | 32,9 | 69,0 | 56,8 | 74,8 | 25,6 | 61,4 |
+| Tất cả | 750/777/737 | **27,9** | 33,7 | 38,5 | 71,3 | 54,4 | 69,9 | 30,4 | 63,4 |
+| Phủ định trong H | 121/115/226 | 34,4 | 28,8 | 34,3 | 73,1 | 63,9 | 74,6 | 23,7 | 69,5 |
+| Trùng từ cao (J ≥ 0,4) | 178/68/79 | 23,7 | 24,6 | 33,7 | **77,4** | **40,1** | 54,7 | 24,2 | 51,7 |
+| Trùng từ thấp (J < 0,15) | 99/263/184 | 19,4 | 30,4 | 32,9 | 69,3 | 56,8 | 74,8 | 25,0 | 64,4 |
 
 Bảng đầy đủ (thêm nhóm từ chỉ lượng, XLM-R S1): `results/analysis/loi_nhom_cau.csv`.
 
@@ -38,8 +38,8 @@ Bảng đầy đủ (thêm nhóm từ chỉ lượng, XLM-R S1): `results/analys
 **(a) Mô hình học "mẹo" độ trùng lặp từ theo cả hai chiều** (quan trọng nhất, dùng cho câu hỏi nghiên cứu 1).
 - Hai bộ dữ liệu ngược nhau: ở **ViANLI**, câu trùng nhiều từ chủ yếu là neutral/contradiction (186/219), câu trùng ít từ chủ yếu là entailment (129/222).
   Ở **ViNLI** thì ngược lại: trùng nhiều từ chủ yếu là entailment (178/325).
-- PhoBERT học trên XNLI (S1) chỉ đúng **19,6%** ở nhóm trùng nhiều từ của ViANLI: nó đoán entailment cho 160/333 câu neutral và 148/333 câu
-  contradiction (confusion matrix). Đây là mẹo "trùng nhiều từ → entailment" học từ XNLI.
+- PhoBERT học trên XNLI (S1) chỉ đúng **21,5%** ở nhóm trùng nhiều từ của ViANLI: trên cả tập test, nó đoán entailment cho 148–160/333 câu neutral
+  và 136–148/333 câu contradiction (confusion matrix, 2 seed). Đây là mẹo "trùng nhiều từ → entailment" học từ XNLI.
 - PhoBERT học trên ViANLI (S2) lại học **mẹo ngược**: sang ViNLI, nhóm trùng nhiều từ chỉ đúng **40,1%**, thấp hơn hẳn nhóm trùng ít từ (56,8%).
 - Mô hình cổ điển học trên ViANLI đúng nhiều nhất ở nhóm trùng ít từ (M1 57,7%, M2 45,0%, M3 44,6%) nhờ đoán entailment, nghĩa là chúng cũng dựa vào mẹo này chứ không thật sự suy luận.
 - **Kết luận:** cả mô hình cổ điển lẫn Transformer đều học quy luật bề mặt của bộ dữ liệu huấn luyện; mô hình chỉ "đúng" khi quy luật đó trùng hợp
@@ -53,12 +53,13 @@ Bảng đầy đủ (thêm nhóm từ chỉ lượng, XLM-R S1): `results/analys
 
 **(c) PhoBERT so với XLM-R.**
 - Cùng kịch bản, PhoBERT tốt hơn hoặc ngang XLM-R ở hầu hết nhóm câu.
-- Điểm yếu lớn nhất của XLM-R S2 là nhãn **contradiction**: F1 21,0 trên ViANLI, 11,1 trên ViNLI. Trên ViNLI nó gần như không đoán
-  contradiction (110/2.264 câu), nên chỉ đạt 32,5%. PhoBERT S2: F1 contradiction 39,5 (ViANLI) và 57,4 (ViNLI).
-- Hai mô hình sai ở những câu khác nhau: 109 câu PhoBERT đúng (cả 3 seed) mà XLM-R sai, 102 câu ngược lại.
+- Điểm yếu lớn nhất của XLM-R S2 là nhãn **contradiction**: F1 trung bình 3 seed chỉ 8,8 trên ViANLI và 4,6 trên ViNLI. Số câu đoán là contradiction
+  rất không ổn định giữa các seed: 124 / 0 / 31 trên 1.000 câu ViANLI và 110 / 0 / 20 trên 2.264 câu ViNLI (seed 42 / 123 / 2024), nên ViNLI chỉ đạt 30,4%.
+  PhoBERT S2: F1 contradiction 39,5 (ViANLI) và 57,4 (ViNLI). Học trước trên XNLI (XLM-R S3) sửa được lỗi này (F1 contradiction 37,8 và 62,7).
+- Hai mô hình sai ở những câu khác nhau: 81 câu PhoBERT S2 đúng (cả 3 seed) mà XLM-R S2 sai (cả 3 seed), 63 câu ngược lại.
 
 **(d) Sai vì câu đối kháng hay vì văn bản tiếng Việt gốc?**
-- Mô hình học trên XNLI (dữ liệu dịch máy) vẫn đạt **70,9%** (PhoBERT) và 67,8% (XLM-R) trên ViNLI, là văn bản tiếng Việt gốc không đối kháng,
+- Mô hình học trên XNLI (dữ liệu dịch máy) vẫn đạt **71,3%** (PhoBERT) và 68,2% (XLM-R) trên ViNLI, là văn bản tiếng Việt gốc không đối kháng,
   nhưng chỉ khoảng 27% trên ViANLI.
 - Vậy mô hình **không gặp khó với tiếng Việt gốc**; cái khó là **câu đối kháng**: hypothesis được viết để phá các mẹo bề mặt.
 
@@ -70,7 +71,7 @@ Bảng đầy đủ (thêm nhóm từ chỉ lượng, XLM-R S1): `results/analys
 - 35 câu mọi mô hình cổ điển (M1, M2, M3) đều sai nhưng PhoBERT S2 đúng ở cả 3 seed; 168 câu PhoBERT sai ở cả 3 seed nhưng ít nhất một mô hình cổ điển đúng.
   Con số thứ hai lớn hơn chủ yếu vì "ít nhất một trong ba đúng" dễ xảy ra hơn "cả ba sai"; nhiều câu mô hình cổ điển đúng là nhờ mẹo trùng ít từ → entailment
   (ví dụ 5 ở dưới).
-- 94 câu (9%) **mọi mô hình đều sai**: phần lớn cần tính toán (đổi đơn vị, cộng trừ tuổi) hoặc kiến thức nền.
+- 53 câu (5%) **mọi mô hình đều sai** ở mọi seed (14 lần chạy từ M1 đến M7; trước khi thêm seed W7-02 là 94 câu): phần lớn cần tính toán (đổi đơn vị, cộng trừ tuổi) hoặc kiến thức nền.
 
 **(f) Lỗ hổng trong cách chia dữ liệu của ViANLI** (phát hiện khi duyệt M1, 12/11).
 - 963/1.000 cặp dev và 956/1.000 cặp test có premise đã xuất hiện trong train, nhưng **chỉ 5,0% (dev) và 4,5% (test)** có nhãn trùng với một nhãn

@@ -1,0 +1,96 @@
+{
+  "model": "M5",
+  "scenario": "S1",
+  "test_set": "xnli_test",
+  "seed": 2024,
+  "created_at": "2026-11-29T06:57:17",
+  "config": {
+    "lr": 2e-05,
+    "batch_size": 32,
+    "epochs": 3,
+    "max_len": 256,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "hidden_dropout": 0.1,
+    "classifier_dropout": 0.1,
+    "config_name": "A",
+    "pretrained": "xlm-roberta-base",
+    "n_train": 100000,
+    "n_dev": 2490,
+    "init_from": null,
+    "fp16": true,
+    "device": "cuda",
+    "train_seconds": 2037.94,
+    "best_epoch": 3,
+    "dev_macro_f1": 0.7508,
+    "history": [
+      {
+        "epoch": 1,
+        "dev_macro_f1": 0.7031,
+        "dev_accuracy": 0.7044,
+        "train_loss": 0.8167
+      },
+      {
+        "epoch": 2,
+        "dev_macro_f1": 0.7394,
+        "dev_accuracy": 0.7394,
+        "train_loss": 0.6186
+      },
+      {
+        "epoch": 3,
+        "dev_macro_f1": 0.7508,
+        "dev_accuracy": 0.7502,
+        "train_loss": 0.512
+      }
+    ],
+    "n_params": 278045955,
+    "predict_seconds_xnli_test": 6.28
+  },
+  "n": 5010,
+  "accuracy": 0.7534930139720559,
+  "macro_f1": 0.7535288770774456,
+  "per_class": {
+    "entailment": {
+      "precision": 0.8261494252873564,
+      "recall": 0.688622754491018,
+      "f1": 0.7511430437622469,
+      "support": 1670
+    },
+    "neutral": {
+      "precision": 0.6973326075122482,
+      "recall": 0.767065868263473,
+      "f1": 0.7305389221556886,
+      "support": 1670
+    },
+    "contradiction": {
+      "precision": 0.7546322290847838,
+      "recall": 0.8047904191616766,
+      "f1": 0.7789046653144016,
+      "support": 1670
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "matrix": [
+      [
+        1150,
+        309,
+        211
+      ],
+      [
+        163,
+        1281,
+        226
+      ],
+      [
+        79,
+        247,
+        1344
+      ]
+    ]
+  }
+}

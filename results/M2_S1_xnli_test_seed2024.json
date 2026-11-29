@@ -1,0 +1,124 @@
+{
+  "model": "M2",
+  "scenario": "S1",
+  "test_set": "xnli_test",
+  "seed": 2024,
+  "created_at": "2026-11-29T02:47:24",
+  "config": {
+    "embedding": "fasttext",
+    "hidden": 512,
+    "layers": 2,
+    "dropout": 0.5,
+    "lr": 0.0003,
+    "weight_decay": 0.0,
+    "batch_size": 128,
+    "max_epochs": 30,
+    "patience": 3,
+    "feature_seconds": 8.2,
+    "train_seconds": 18.22,
+    "predict_seconds_xnli_test": 0.33,
+    "best_epoch": 7,
+    "dev_macro_f1": 0.5461,
+    "n_params": 879619,
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 1.0283,
+        "dev_macro_f1": 0.5096
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.9874,
+        "dev_macro_f1": 0.5219
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.9692,
+        "dev_macro_f1": 0.5256
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.955,
+        "dev_macro_f1": 0.53
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.9393,
+        "dev_macro_f1": 0.535
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.9272,
+        "dev_macro_f1": 0.537
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.9124,
+        "dev_macro_f1": 0.5461
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.8957,
+        "dev_macro_f1": 0.5425
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.8799,
+        "dev_macro_f1": 0.5439
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.864,
+        "dev_macro_f1": 0.5377
+      }
+    ],
+    "device": "cuda"
+  },
+  "n": 5010,
+  "accuracy": 0.5377245508982036,
+  "macro_f1": 0.5378599553262364,
+  "per_class": {
+    "entailment": {
+      "precision": 0.5325112107623319,
+      "recall": 0.5688622754491018,
+      "f1": 0.5500868558193399,
+      "support": 1670
+    },
+    "neutral": {
+      "precision": 0.5047565752658086,
+      "recall": 0.5401197604790419,
+      "f1": 0.5218397454440266,
+      "support": 1670
+    },
+    "contradiction": {
+      "precision": 0.5851285615010424,
+      "recall": 0.5041916167664671,
+      "f1": 0.5416532647153426,
+      "support": 1670
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "matrix": [
+      [
+        950,
+        432,
+        288
+      ],
+      [
+        459,
+        902,
+        309
+      ],
+      [
+        375,
+        453,
+        842
+      ]
+    ]
+  }
+}

@@ -23,10 +23,10 @@ Mục tiêu: mọi con số trong báo cáo truy được về `results/`, và p
 Các mô hình này huấn luyện trên Colab T4; chạy lại toàn bộ cần khoảng 8 giờ GPU nên không chạy lại hết trong đợt kiểm tra.
 Thay vào đó đã kiểm tra:
 - Mỗi số trong báo cáo có file `results/*.json` kèm cấu hình, seed, thời gian và file dự đoán từng cặp câu (`results/preds/`).
-- Accuracy và macro-F1 trong **81/81** file JSON khớp với file dự đoán (tính lại từ cột `label`, `pred`), số cặp đúng.
+- Accuracy và macro-F1 trong **124/124** file JSON (đếm lại 29/11 sau khi thêm seed W7-02 và M4P) khớp với file dự đoán (tính lại từ cột `label`, `pred`), số cặp đúng.
 - Lệnh chạy lại từng mô hình ghi ở README, mục "Chạy lại toàn bộ kết quả"; notebook `03`–`08` đã được chạy từ đầu trên Colab ít nhất một lần
   (M6, M7 do Quang chạy theo notebook trên tài khoản Colab của mình, khác máy viết code, nên notebook chạy được ngoài máy của người viết).
-- PhoBERT, XLM-R S2 khớp số công bố trong khoảng 1–2 điểm (bài ViANLI: 44,3 và 44,8; nhóm: 44,4 ± 1,6 và 43,6).
+- PhoBERT, XLM-R S2 khớp số công bố trong khoảng 1–2 điểm (bài ViANLI: 44,3 và 44,8; nhóm: 44,4 ± 1,6 và 43,1 ± 0,4).
 
 ## 4. Đối chiếu số liệu trong báo cáo
 

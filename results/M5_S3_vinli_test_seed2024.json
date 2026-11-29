@@ -1,0 +1,121 @@
+{
+  "model": "M5",
+  "scenario": "S3",
+  "test_set": "vinli_test",
+  "seed": 2024,
+  "created_at": "2026-11-29T04:50:05",
+  "config": {
+    "lr": 1e-05,
+    "batch_size": 16,
+    "epochs": 7,
+    "max_len": 256,
+    "weight_decay": 0.01,
+    "warmup_ratio": 0.1,
+    "hidden_dropout": 0.1,
+    "classifier_dropout": 0.4,
+    "config_name": "B",
+    "pretrained": "xlm-roberta-base",
+    "n_train": 8012,
+    "n_dev": 1000,
+    "init_from": "/content/NLI/checkpoints/M5_S1_seed42",
+    "fp16": true,
+    "device": "cuda",
+    "train_seconds": 1598.51,
+    "best_epoch": 2,
+    "dev_macro_f1": 0.4595,
+    "history": [
+      {
+        "epoch": 1,
+        "dev_macro_f1": 0.429,
+        "dev_accuracy": 0.432,
+        "train_loss": 1.0081
+      },
+      {
+        "epoch": 2,
+        "dev_macro_f1": 0.4595,
+        "dev_accuracy": 0.46,
+        "train_loss": 0.8052
+      },
+      {
+        "epoch": 3,
+        "dev_macro_f1": 0.4406,
+        "dev_accuracy": 0.441,
+        "train_loss": 0.6769
+      },
+      {
+        "epoch": 4,
+        "dev_macro_f1": 0.4466,
+        "dev_accuracy": 0.446,
+        "train_loss": 0.5501
+      },
+      {
+        "epoch": 5,
+        "dev_macro_f1": 0.4396,
+        "dev_accuracy": 0.44,
+        "train_loss": 0.4482
+      },
+      {
+        "epoch": 6,
+        "dev_macro_f1": 0.453,
+        "dev_accuracy": 0.453,
+        "train_loss": 0.3651
+      },
+      {
+        "epoch": 7,
+        "dev_macro_f1": 0.4518,
+        "dev_accuracy": 0.452,
+        "train_loss": 0.3239
+      }
+    ],
+    "n_params": 278045955,
+    "predict_seconds_vianli_test": 1.6,
+    "predict_seconds_vinli_test": 3.71
+  },
+  "n": 2264,
+  "accuracy": 0.6232332155477032,
+  "macro_f1": 0.6194522474311851,
+  "per_class": {
+    "entailment": {
+      "precision": 0.5936139332365747,
+      "recall": 0.5453333333333333,
+      "f1": 0.5684503127171647,
+      "support": 750
+    },
+    "neutral": {
+      "precision": 0.6260775862068966,
+      "recall": 0.7477477477477478,
+      "f1": 0.681524926686217,
+      "support": 777
+    },
+    "contradiction": {
+      "precision": 0.6506955177743431,
+      "recall": 0.5712347354138398,
+      "f1": 0.6083815028901735,
+      "support": 737
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "matrix": [
+      [
+        409,
+        189,
+        152
+      ],
+      [
+        122,
+        581,
+        74
+      ],
+      [
+        158,
+        158,
+        421
+      ]
+    ]
+  }
+}
