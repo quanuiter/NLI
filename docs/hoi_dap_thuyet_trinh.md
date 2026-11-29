@@ -14,7 +14,7 @@ XNLI tiếng Việt: lớn (dùng 100.000 cặp) nhưng dịch máy. ViANLI: 8.0
 không đối kháng, chỉ dùng để kiểm tra mô hình có tổng quát sang văn bản gốc không. Ba bộ tách được hai nguyên nhân gây sai: dịch máy và câu đối kháng.
 
 **3. Vì sao không dùng hết 392.702 cặp XNLI?**
-Giới hạn GPU Colab miễn phí. Tập con 100.000 cặp chọn phân tầng theo nhãn (seed 42). PhoBERT S1 vẫn đạt 77,0%, chỉ kém bài báo dùng đủ dữ liệu 1,5 điểm.
+Giới hạn GPU Colab miễn phí. Tập con 100.000 cặp chọn phân tầng theo nhãn (seed 42). PhoBERT S1 vẫn đạt 76,6%, chỉ kém bài báo dùng đủ dữ liệu 1,9 điểm.
 
 **4. Vì sao neutral khó?**
 Neutral là "không đủ thông tin": hypothesis có thể đúng hoặc sai. Mô hình phải nhận ra thông tin *thiếu*, không có dấu hiệu bề mặt rõ như từ phủ định
@@ -44,7 +44,7 @@ ViANLI: 31,7%, ngang mức ngẫu nhiên: cách xây dựng đối kháng đã l
 
 **10. LSTM khác Transformer chỗ nào trong bài này?**
 M3 mã hóa từng câu riêng thành vector rồi so sánh, không biết từ nào của câu này ứng với từ nào của câu kia. Transformer đọc cặp câu cùng lúc,
-self-attention nối mọi từ của hai câu. Trên XNLI: M3 63,5% so với PhoBERT 77,0%.
+self-attention nối mọi từ của hai câu. Trên XNLI: M3 63,5% so với PhoBERT 76,6%.
 
 **11. PhoBERT hay XLM-R tốt hơn, vì sao?**
 PhoBERT tốt hơn hoặc ngang ở mọi kịch bản dù nhỏ bằng nửa (135 so với 278 triệu tham số): học trước trên 20 GB tiếng Việt, đầu vào đã tách từ.
@@ -53,8 +53,8 @@ XLM-R S2 không ổn định: F1 contradiction trên ViANLI trung bình 3 seed c
 ## Kết quả
 
 **12. Vì sao học trên XNLI lại dưới mức ngẫu nhiên trên ViANLI?**
-Mô hình học mẹo "hai câu trùng nhiều từ → suy ra được" từ XNLI; ViANLI được viết để đánh vào đúng mẹo này. PhoBERT S1 chỉ đúng 21,5% ở nhóm câu trùng nhiều từ
-của ViANLI, đoán suy ra cho 148–160/333 câu neutral và 136–148/333 câu contradiction. Cùng mô hình đó vẫn đạt 71,3% trên ViNLI: khó là do đối kháng, không phải tiếng Việt gốc.
+Mô hình học mẹo "hai câu trùng nhiều từ → suy ra được" từ XNLI; ViANLI được viết để đánh vào đúng mẹo này. PhoBERT S1 chỉ đúng 21,3% ở nhóm câu trùng nhiều từ
+của ViANLI, đoán suy ra cho 147–160/333 câu neutral và 136–148/333 câu contradiction. Cùng mô hình đó vẫn đạt 71,2% trên ViNLI: khó là do đối kháng, không phải tiếng Việt gốc.
 
 **13. M1 đạt 45,1% trên ViANLI, ngang PhoBERT. Vậy mô hình đơn giản là đủ?**
 Không. Sang ViNLI, M1 chỉ còn 27,9% (dưới mức ngẫu nhiên), PhoBERT S2 54,4%. M1 học quy luật riêng của ViANLI (nhóm câu trùng ít từ → suy ra), không học suy luận.
@@ -65,7 +65,7 @@ Tổng điểm ViANLI gần bằng (44,6 so với 44,4), nhưng S3 tốt hơn �
 và giữ được ViNLI (69,9 so với 54,4). Học trước giúp bớt phụ thuộc mẹo của ViANLI và không quên kiến thức chung.
 
 **15. Kết quả có đáng tin không, có khớp bài báo không?**
-Khớp trong khoảng 1–2 điểm: PhoBERT S2 44,4 ± 1,6 (bài ViANLI 44,3), XLM-R S2 43,1 ± 0,4 (44,8), PhoBERT S1 XNLI 77,0 (bài PhoBERT 78,5).
+Khớp trong khoảng 1–2 điểm: PhoBERT S2 44,4 ± 1,6 (bài ViANLI 44,3), XLM-R S2 43,1 ± 0,4 (44,8), PhoBERT S1 XNLI 76,6 (bài PhoBERT 78,5).
 Mọi mô hình nơron chạy 3 seed; chênh lệch được kiểm định thêm bằng bootstrap trên từng câu test (`docs/kiem_dinh.md`): dưới khoảng 3 điểm trên ViANLI là chưa kết luận được; mọi số có file kết quả và file dự đoán; chạy lại M0, M1 trên máy khác ra đúng kết quả cũ.
 
 **16. M6 có "ăn gian" không vì dùng dữ liệu ngoài?**
@@ -86,7 +86,7 @@ Hướng: khử mẹo mạnh hơn và kết hợp với S3, thêm dữ liệu đ
 **20. Nếu mô hình học mẹo trùng từ, có cách nào bắt nó bỏ mẹo không?**
 Có thử (W7-01): product of experts. Huấn luyện trước một mô hình mẹo chỉ dùng 5 đặc trưng bề mặt (trùng từ, phủ định, độ dài, số mới; một mình đạt 53,5% trên XNLI).
 Khi fine-tune PhoBERT, cộng log-xác suất của mô hình mẹo vào trước khi tính loss: câu nào mẹo đã đoán đúng thì PhoBERT học ít từ câu đó. Lúc dự đoán bỏ mô hình mẹo.
-Kết quả 3 seed: ViANLI macro-F1 27,7 → 32,1 (p = 0,008), câu trùng nhiều từ 21,5 → 27,2%; XNLI giảm 1,1 điểm, ViNLI không đổi.
+Kết quả 3 seed: ViANLI macro-F1 27,6 → 32,1 (p = 0,004), câu trùng nhiều từ 21,3 → 27,2%; XNLI giảm 0,7 điểm, ViNLI không đổi.
 Kết luận: mẹo trùng từ đúng là một nguyên nhân, nhưng khử mẹo vẫn chưa vượt mức ngẫu nhiên, cần dữ liệu đối kháng (S2, S3) hoặc kiến thức NLI có sẵn (M6).
 
 **21. Mỗi người làm phần nào?**

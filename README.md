@@ -133,7 +133,7 @@ Kết quả đã kiểm tra tái lập: xem `docs/kiem_tra_tai_lap.md`.
 | M1-h chỉ hypothesis | 53,8 | 33,2 | 44,4 | 31,7 | 42,9 | – | – |
 | M2 embedding + FFNN | 53,3 ± 0,4 | 27,2 ± 0,8 | 47,7 ± 0,8 | 37,0 ± 2,5 | 33,7 ± 1,3 | – | – |
 | M3 BiLSTM | 63,5 ± 0,3 | 25,9 ± 0,3 | 53,4 ± 0,8 | 36,8 ± 2,8 | 38,5 ± 1,3 | – | – |
-| M4 PhoBERT-base | 77,0 ± 0,2 | 28,2 ± 0,6 | 71,3 ± 0,6 | 44,4 ± 1,6 | 54,4 ± 1,6 | 44,6 ± 0,5 | 69,9 ± 1,4 |
+| M4 PhoBERT-base | 76,6 ± 0,6 | 28,0 ± 0,6 | 71,2 ± 0,5 | 44,4 ± 1,6 | 54,4 ± 1,6 | 44,6 ± 0,5 | 69,9 ± 1,4 |
 | M5 XLM-R-base | 75,6 ± 0,6 | 26,2 ± 0,7 | 68,2 ± 0,3 | 43,1 ± 0,4 | 30,4 ± 2,1 | 43,3 ± 1,4 | 63,4 ± 1,2 |
 | M4P PhoBERT khử mẹo (PoE) | 76,0 ± 0,4 | 32,8 ± 0,9 | 71,0 ± 0,9 | – | – | – | – |
 | M6 mDeBERTa (S0 \| S2) | 79,3 | 38,7 | 74,1 | 47,7 ± 0,9 | 70,9 ± 0,5 | – | – |
@@ -141,7 +141,7 @@ Kết quả đã kiểm tra tái lập: xem `docs/kiem_tra_tai_lap.md`.
 
 M6, M7: ba cột S1 là kết quả không huấn luyện trên dữ liệu của nhóm (S0); hai cột S2 là M6 fine-tune trên ViANLI
 và M7 với 6 ví dụ trong prompt. Bảng đầy đủ (cả macro-F1): `results/summary_bang_acc.csv`, `results/summary_bang.csv`.
-PhoBERT S1: 2 seed (seed 2024 đang chạy). M4P: PhoBERT S1 huấn luyện kèm mô hình mẹo bề mặt (product of experts, `src/debias.py`).
+M4P: PhoBERT S1 huấn luyện kèm mô hình mẹo bề mặt (product of experts, `src/debias.py`).
 Phân tích: `docs/phan_tich_loi_transformer.md`, `docs/ket_qua_m6.md`, `docs/ket_qua_m7.md`, `docs/ket_qua_khu_meo.md`.
 
 ## Giấy phép

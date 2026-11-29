@@ -17,7 +17,7 @@ Số M7 đầy đủ (22/11): `docs/ket_qua_m7.md`. Cập nhật 29/11: mọi m�
 | M1 TF-IDF + LR | 59,1 | 45,1 | 27,9 | 0,21 triệu | 1,7 giây | 0,1 giây | cao (trọng số từng từ, từng đặc trưng) | ít |
 | M2 embedding TB + FFNN | 53,3 ± 0,4 | 37,0 ± 2,5 | 33,7 ± 1,3 | 0,88 triệu | 2 giây | 0,05 giây | thấp | ít |
 | M3 BiLSTM | 63,5 ± 0,3 | 36,8 ± 2,8 | 38,5 ± 1,3 | 8,97 triệu | 26 giây | 0,08 giây | thấp | trung bình |
-| M4 PhoBERT | 77,0 ± 0,2 | 44,4 ± 1,6 | 54,4 ± 1,6 | 135 triệu | 6,8 phút | 1,8 giây | rất thấp | nhiều (cần học trước) |
+| M4 PhoBERT | 76,6 ± 0,6 | 44,4 ± 1,6 | 54,4 ± 1,6 | 135 triệu | 6,8 phút | 1,8 giây | rất thấp | nhiều (cần học trước) |
 | M5 XLM-R | 75,6 ± 0,6 | 43,1 ± 0,4 | 30,4 ± 2,1 | 278 triệu | 11,3 phút | 1,9 giây | rất thấp | nhiều |
 | M6 mDeBERTa đã học NLI | 79,3* | **47,7 ± 0,9** | **70,9 ± 0,5** | 279 triệu | 21–36 phút | 5,6 giây | rất thấp | rất nhiều (2,7 triệu cặp NLI) |
 | M7 Qwen2.5-7B (prompt) | 63,0* | 45,9 ± 0,2† | **72,7 ± 1,0**† | 7,6 tỷ | 0 (không huấn luyện) | khoảng 260 giây | thấp | 0–6 ví dụ |
@@ -54,7 +54,7 @@ với chi phí gấp 15 lần; từ PhoBERT lên M6 tăng 3,3 điểm trên ViAN
 |---|---|---|---|---|
 | PhoBERT-base, S2 → ViANLI | 44,4 ± 1,6 | 44,3 | ViANLI, Bảng 10 | Cùng thiết lập, khớp (chênh 0,1 điểm, nhỏ hơn độ lệch chuẩn giữa các seed) |
 | XLM-R-base, S2 → ViANLI | 43,1 ± 0,4 | 44,8 | ViANLI, Bảng 10 | Chênh 1,7 điểm; 3 seed của nhóm 42,9–43,6; bài báo không ghi số seed |
-| PhoBERT-base, S1 → XNLI | 77,0 ± 0,2 | 78,5 | PhoBERT, Bảng 3 | Nhóm dùng 100.000 cặp, bài báo dùng đủ 392.702 cặp (ít dữ liệu hơn ~4 lần, thấp hơn 1,5 điểm) |
+| PhoBERT-base, S1 → XNLI | 76,6 ± 0,6 | 78,5 | PhoBERT, Bảng 3 | Nhóm dùng 100.000 cặp, bài báo dùng đủ 392.702 cặp (ít dữ liệu hơn ~4 lần, thấp hơn 1,9 điểm) |
 | XLM-R-base, S1 → XNLI | 75,6 ± 0,6 | 76,5 | XLM-R, Bảng 1 | Bài báo fine-tune trên tiếng Anh rồi thử trên tiếng Việt; nhóm fine-tune trên 100.000 cặp tiếng Việt dịch máy |
 
 - Kết quả khớp số công bố trong khoảng 1–2 điểm, tức cách cài đặt và đánh giá của nhóm đúng. Điểm này quan trọng: các nhận xét ở mục 5
@@ -66,11 +66,11 @@ với chi phí gấp 15 lần; từ PhoBERT lên M6 tăng 3,3 điểm trên ViAN
 ## C. Trả lời 3 câu hỏi nghiên cứu (dàn ý kèm số liệu)
 
 **CH1 – Học trên dữ liệu dịch máy (XNLI, S1) có dùng được cho tiếng Việt gốc và dữ liệu đối kháng không?**
-- Tiếng Việt gốc: **có**. PhoBERT S1 đạt 71,3% trên ViNLI, gần bằng trên XNLI (77,0%). Câu dịch máy không làm mô hình kém trên văn bản gốc.
-- Dữ liệu đối kháng: **không**. Mọi mô hình S1 đều **dưới mức ngẫu nhiên** trên ViANLI (21,4–28,2%).
-- Lý do (phân tích lỗi): mô hình học mẹo "hai câu trùng nhiều từ → entailment" từ XNLI. PhoBERT S1 chỉ đúng 21,5% ở nhóm câu trùng nhiều từ của ViANLI,
-  đoán entailment cho 148–160/333 câu neutral và 136–148/333 câu contradiction (2 seed).
-- Kiểm chứng bằng thí nghiệm (W7-01): khử mẹo khi huấn luyện (PoE) làm PhoBERT S1 tăng 4,4 điểm macro-F1 trên ViANLI (p = 0,008), xem mục D. ViANLI được viết để đánh vào đúng mẹo này.
+- Tiếng Việt gốc: **có**. PhoBERT S1 đạt 71,2% trên ViNLI, gần bằng trên XNLI (76,6%). Câu dịch máy không làm mô hình kém trên văn bản gốc.
+- Dữ liệu đối kháng: **không**. Mọi mô hình S1 đều **dưới mức ngẫu nhiên** trên ViANLI (21,4–28,0%).
+- Lý do (phân tích lỗi): mô hình học mẹo "hai câu trùng nhiều từ → entailment" từ XNLI. PhoBERT S1 chỉ đúng 21,3% ở nhóm câu trùng nhiều từ của ViANLI,
+  đoán entailment cho 147–160/333 câu neutral và 136–148/333 câu contradiction (3 seed).
+- Kiểm chứng bằng thí nghiệm (W7-01): khử mẹo khi huấn luyện (PoE) làm PhoBERT S1 tăng 4,5 điểm macro-F1 trên ViANLI (p = 0,004), xem mục D. ViANLI được viết để đánh vào đúng mẹo này.
 
 **CH2 – Với 8.012 cặp đối kháng (S2), mô hình đạt mức nào? Thật sự suy luận hay chỉ học quy luật bề mặt?**
 - Mức đạt: 37% (M2, M3) đến 44–45% (M1, PhoBERT, XLM-R), M6 47,7%. Còn rất xa mức trên XNLI.
@@ -81,7 +81,7 @@ với chi phí gấp 15 lần; từ PhoBERT lên M6 tăng 3,3 điểm trên ViAN
 
 **CH3 – Học chuyển tiếp (S3) có tốt hơn chỉ học ViANLI? PhoBERT so với XLM-R?**
 - Trên ViANLI, S3 ≈ S2 (PhoBERT 44,6 so với 44,4), nhưng S3 tốt hơn ở câu trùng nhiều từ (49,9 so với 44,3) và câu có phủ định trong hypothesis (43,3 so với 36,4).
-- Trên ViNLI, S3 giữ được gần hết điểm của S1 (69,9 so với 71,3), còn S2 chỉ 54,4: học trước giúp mô hình không quên kiến thức chung.
+- Trên ViNLI, S3 giữ được gần hết điểm của S1 (69,9 so với 71,2), còn S2 chỉ 54,4: học trước giúp mô hình không quên kiến thức chung.
 - Học chuyển tiếp từ dữ liệu lớn hơn và có cả dữ liệu đối kháng (M6) mới tăng được ViANLI: 47,7%.
 - PhoBERT tốt hơn hoặc ngang XLM-R ở mọi kịch bản, dù nhỏ bằng một nửa; XLM-R S2 rất kém ở contradiction (F1 trung bình 3 seed 8,8 trên ViANLI), S3 sửa được (37,8).
 
@@ -93,8 +93,8 @@ với chi phí gấp 15 lần; từ PhoBERT lên M6 tăng 3,3 điểm trên ViAN
   Chưa fine-tune đã đạt 38,7% trên ViANLI, là mô hình duy nhất vượt mức ngẫu nhiên khi chưa học ViANLI.
 - **Ensemble** (bỏ phiếu đa số): gần như không tăng ViANLI (E3 48,5, E4 46,3 so với M6 47,7 ± 0,9; E3 chỉ hơn 0,8 điểm, trong mức dao động seed của M6)
   vì các mô hình yếu hơn thường cùng sai; E4 tăng nhẹ trên ViNLI (72,3 so với 70,9).
-- **Khử mẹo trùng từ (PoE, W7-01):** PhoBERT S1 huấn luyện kèm mô hình mẹo 5 đặc trưng bề mặt. ViANLI: macro-F1 27,7 → 32,1 (p = 0,008), nhóm câu trùng nhiều từ
-  21,5 → 27,2%; XNLI giảm 1,1 điểm (77,1 → 76,0); ViNLI không đổi (70,9 → 70,6, p = 0,74). Vẫn dưới mức ngẫu nhiên: khử mẹo giảm được nhưng không thay được dữ liệu đối kháng.
+- **Khử mẹo trùng từ (PoE, W7-01):** PhoBERT S1 huấn luyện kèm mô hình mẹo 5 đặc trưng bề mặt. ViANLI: macro-F1 27,6 → 32,1 (p = 0,004), nhóm câu trùng nhiều từ
+  21,3 → 27,2%; XNLI giảm 0,7 điểm (76,7 → 76,0); ViNLI không đổi (70,8 → 70,6, p = 0,80). Vẫn dưới mức ngẫu nhiên: khử mẹo giảm được nhưng không thay được dữ liệu đối kháng.
 - **M7 LLM:** zero-shot thua mô hình fine-tune (XNLI 63,0%, ViANLI 42,7%, lệch về *neutral*). Few-shot 6 ví dụ: ViANLI 45,9 ± 0,2% (ngang PhoBERT, p = 0,25;
   dưới M6 47,7%, p = 0,059), ViNLI 72,7 ± 1,0% (cao nhất nhóm), không cần huấn luyện nhưng dự đoán chậm hơn PhoBERT khoảng 150 lần.
 - **Bài học:** khử mẹo xác nhận nguyên nhân (mẹo trùng từ) nhưng chỉ sửa được một phần; cách cải thiện hiệu quả là kiến thức NLI có sẵn từ dữ liệu lớn và đa dạng (M6) hoặc mô hình ngôn ngữ lớn kèm vài ví dụ (M7), không phải ghép các mô hình đã có.
@@ -105,7 +105,7 @@ với chi phí gấp 15 lần; từ PhoBERT lên M6 tăng 3,3 điểm trên ViAN
 
 **Hạn chế**
 - Chỉ dùng 100.000/392.702 cặp XNLI (giới hạn GPU Colab).
-- M1 chạy 1 lần (không phụ thuộc seed); PhoBERT S1 hiện 2 seed (seed 2024 đang chạy). Mọi mô hình nơron khác 3 seed.
+- M1 chạy 1 lần (không phụ thuộc seed); mọi mô hình nơron 3 seed.
 - Tập test ViANLI chỉ 1.000 câu: kiểm định bootstrap trên từng câu (`docs/kiem_dinh.md`) cho thấy chênh lệch dưới khoảng 3 điểm không kết luận được
   (M7 few-shot với PhoBERT, S3 với S2, ensemble với M6); M6 hơn PhoBERT 3,3 điểm chỉ vừa đủ ý nghĩa (khoảng tin cậy 95%: 0,1 đến 6,6).
 - Nhóm câu ở phân tích lỗi được gắn bằng luật (phủ định, số, độ trùng từ), chưa phải gắn tay trên toàn tập test.

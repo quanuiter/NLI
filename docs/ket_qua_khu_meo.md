@@ -28,28 +28,30 @@ Dev XNLI dùng để chọn epoch như mọi lần chạy khác.
 
 | | XNLI test | ViANLI test | ViNLI test |
 |---|---|---|---|
-| M4 PhoBERT (2 seed: 42, 123) | 77,0 ± 0,2 / 77,1 ± 0,2 | 28,2 ± 0,6 / 27,7 ± 0,6 | 71,3 ± 0,6 / 70,9 ± 0,7 |
+| M4 PhoBERT (3 seed) | 76,6 ± 0,6 / 76,7 ± 0,7 | 28,0 ± 0,6 / 27,6 ± 0,5 | 71,2 ± 0,5 / 70,8 ± 0,5 |
 | M4P PhoBERT khử mẹo (3 seed) | 76,0 ± 0,4 / 76,0 ± 0,4 | **32,8 ± 0,9 / 32,1 ± 0,9** | 71,0 ± 0,9 / 70,6 ± 0,9 |
-| Chênh lệch macro-F1 (kiểm định t Welch) | −1,1 (p = 0,034) | **+4,4 (p = 0,008)** | −0,3 (p = 0,74) |
+| Chênh lệch macro-F1 (kiểm định t Welch) | −0,7 (p = 0,24) | **+4,5 (p = 0,004)** | −0,2 (p = 0,80) |
+| Chênh lệch macro-F1, bootstrap trên câu test [KTC 95%] | −0,7 [−1,3; −0,1] | **+4,5 [3,1; 6,0]** | −0,2 [−1,1; 0,7] |
 
-Seed 2024 của M4 S1 chưa có (Quang chạy nốt); khi có, chạy lại `python scripts/make_table.py` và tính lại kiểm định.
+Kiểm định bootstrap: `docs/kiem_dinh.md`.
 
 **Theo nhóm câu trên ViANLI test** (`results/analysis/loi_nhom_cau.csv`, accuracy %):
 
 | Nhóm câu | Số mẫu | M4 S1 | M4P S1 |
 |---|---|---|---|
-| Tất cả | 1.000 | 28,2 | 32,8 |
-| Trùng từ cao (J ≥ 0,4) | 219 | 21,5 | **27,2** |
-| Trùng từ thấp (J < 0,15) | 222 | 23,9 | 26,7 |
-| Phủ định trong H | 161 | 31,7 | 34,6 |
-| Phủ định chỉ ở P | 91 | 31,3 | 35,2 |
-| Có số trong H | 377 | 26,9 | 30,8 |
+| Tất cả | 1.000 | 28,0 | 32,8 |
+| Trùng từ cao (J ≥ 0,4) | 219 | 21,3 | **27,2** |
+| Trùng từ thấp (J < 0,15) | 222 | 22,8 | 26,7 |
+| Phủ định trong H | 161 | 32,3 | 34,6 |
+| Phủ định chỉ ở P | 91 | 31,5 | 35,2 |
+| Có số trong H | 377 | 26,4 | 30,8 |
 
-Ở nhóm trùng từ cao, tỉ lệ câu **không** phải entailment bị đoán là entailment giảm từ 64,0–69,4% (M4) xuống 51,6–58,1% (M4P).
-F1 theo nhãn trên ViANLI tăng ở cả ba nhãn (entailment 24,9 → 28,9; neutral 34,4 → 39,2; contradiction 23,8 → 28,2).
+Ở nhóm trùng từ cao, tỉ lệ câu **không** phải entailment bị đoán là entailment giảm từ 64,0–69,4% (M4, 3 seed) xuống 51,6–58,1% (M4P).
+F1 theo nhãn trên ViANLI tăng ở cả ba nhãn (entailment 23,5 → 28,9; neutral 34,2 → 39,2; contradiction 25,0 → 28,2).
 
 **Nhận xét**
-- Kết quả đúng hướng kỳ vọng: khử mẹo làm ViANLI tăng rõ (4,4 điểm macro-F1, lớn hơn nhiều so với độ lệch chuẩn giữa các seed) và XNLI chỉ giảm 1,1 điểm.
+- Kết quả đúng hướng kỳ vọng: khử mẹo làm ViANLI tăng rõ (4,5 điểm macro-F1, lớn hơn nhiều so với độ lệch chuẩn giữa các seed) và XNLI chỉ giảm 0,7 điểm
+  (t-test 3 seed không thấy, bootstrap trên câu test thấy chênh nhỏ nhưng có thật).
   Mức tăng lớn nhất ở nhóm trùng nhiều từ, đúng nhóm mà mẹo "trùng nhiều từ → entailment" gây sai. Đây là bằng chứng thực nghiệm (không chỉ tương quan)
   cho nhận định ở mục 5: PhoBERT S1 kém trên ViANLI một phần vì học mẹo trùng từ của XNLI.
 - ViNLI không đổi: mẹo trùng từ trên ViNLI cùng chiều với XNLI (trùng nhiều từ chủ yếu là entailment) nên bỏ mẹo không làm mất điểm ở đây, nghĩa là

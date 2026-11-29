@@ -58,8 +58,8 @@ Với mỗi nhãn c, gọi TP_c là số mẫu nhãn c được đoán đúng, F
 - **Độ đo chính là macro-F1**, vì nó coi 3 nhãn quan trọng như nhau. Một mô hình chỉ đoán một nhãn vẫn có accuracy 33%
   nhưng macro-F1 chỉ khoảng 17%. Báo cáo cả accuracy để so với số liệu công bố (các bài báo thường chỉ báo accuracy).
 - **Confusion matrix** (hàng là nhãn thật, cột là nhãn dự đoán) dùng để phân tích lỗi ở mục 5.
-- **Nhiều seed:** mọi mô hình nơron (M2–M6) ở mọi kịch bản chạy 3 seed (42, 123, 2024), báo cáo trung bình ± độ lệch chuẩn
-  (riêng PhoBERT S1 hiện có 2 seed, seed 2024 đang chạy). M0, M1, M1-h không phụ thuộc seed; M7 dùng 3 bộ ví dụ few-shot.
+- **Nhiều seed:** mọi mô hình nơron (M2–M6) ở mọi kịch bản chạy 3 seed (42, 123, 2024), báo cáo trung bình ± độ lệch chuẩn.
+  M0, M1, M1-h không phụ thuộc seed; M7 dùng 3 bộ ví dụ few-shot.
 
 ### 4.4. Siêu tham số và cách chọn
 
@@ -78,7 +78,7 @@ Mọi siêu tham số được chọn theo macro-F1 trên tập dev. Kết quả
 
 ### 4.5. Kết quả chính
 
-**Bảng 4.x – Accuracy / macro-F1 (%) trên các tập test.** M2–M6: trung bình ± độ lệch chuẩn 3 seed (PhoBERT S1: 2 seed).
+**Bảng 4.x – Accuracy / macro-F1 (%) trên các tập test.** M2–M6: trung bình ± độ lệch chuẩn 3 seed.
 M6, M7 không có S1, S3; thay vào đó là S0 (không huấn luyện trên dữ liệu của nhóm), ghi ở cột S1 kèm dấu *. M7 few-shot (6 ví dụ ViANLI train, 3 bộ ví dụ) ghi ở cột S2 kèm dấu †.
 
 | Mô hình | S1 → XNLI | S1 → ViANLI | S1 → ViNLI | S2 → ViANLI | S2 → ViNLI | S3 → ViANLI | S3 → ViNLI |
@@ -88,7 +88,7 @@ M6, M7 không có S1, S3; thay vào đó là S0 (không huấn luyện trên d�
 | M1-h (chỉ hypothesis) | 53,8 / 53,7 | 33,2 / 31,6 | 44,4 / 43,5 | 31,7 / 30,9 | 42,9 / 42,2 | – | – |
 | M2 embedding + FFNN | 53,3 ± 0,4 / 53,3 ± 0,4 | 27,2 ± 0,8 / 26,4 ± 1,3 | 47,7 ± 0,8 / 46,1 ± 0,8 | 37,0 ± 2,5 / 35,8 ± 1,7 | 33,7 ± 1,3 / 32,0 ± 2,0 | – | – |
 | M3 BiLSTM | 63,5 ± 0,3 / 63,4 ± 0,3 | 25,9 ± 0,3 / 24,6 ± 0,3 | 53,4 ± 0,8 / 52,2 ± 0,4 | 36,8 ± 2,8 / 36,1 ± 2,1 | 38,5 ± 1,3 / 37,4 ± 1,9 | – | – |
-| M4 PhoBERT-base | **77,0 ± 0,2 / 77,1 ± 0,2** | 28,2 ± 0,6 / 27,7 ± 0,6 | **71,3 ± 0,6 / 70,9 ± 0,7** | **44,4 ± 1,6 / 44,1 ± 1,7** | **54,4 ± 1,6 / 54,4 ± 1,5** | **44,6 ± 0,5 / 44,3 ± 0,5** | **69,9 ± 1,4 / 69,6 ± 1,5** |
+| M4 PhoBERT-base | **76,6 ± 0,6 / 76,7 ± 0,7** | 28,0 ± 0,6 / 27,6 ± 0,5 | **71,2 ± 0,5 / 70,8 ± 0,5** | **44,4 ± 1,6 / 44,1 ± 1,7** | **54,4 ± 1,6 / 54,4 ± 1,5** | **44,6 ± 0,5 / 44,3 ± 0,5** | **69,9 ± 1,4 / 69,6 ± 1,5** |
 | M5 XLM-R-base | 75,6 ± 0,6 / 75,6 ± 0,6 | 26,2 ± 0,7 / 25,8 ± 0,8 | 68,2 ± 0,3 / 67,7 ± 0,3 | 43,1 ± 0,4 / 37,1 ± 3,5 | 30,4 ± 2,1 / 24,6 ± 3,6 | 43,3 ± 1,4 / 42,8 ± 1,4 | 63,4 ± 1,2 / 63,2 ± 1,3 |
 | M6 mDeBERTa đã học NLI | 79,3 / 79,4* | 38,7 / 38,0* | 74,1 / 74,1* | **47,7 ± 0,9 / 47,7 ± 0,9** | **70,9 ± 0,5 / 70,8 ± 0,5** | – | – |
 | M7 Qwen2.5-7B (prompt) | 63,0 / 61,4* | 42,7 / 39,8* | 67,4 / 67,3* | 45,9 ± 0,2 / 44,0 ± 0,5† | **72,7 ± 1,0 / 72,7 ± 1,1**† | – | – |
@@ -104,11 +104,11 @@ E1, E2 (bỏ phiếu 3 seed PhoBERT) gần như bằng trung bình từng seed n
 vẽ bằng `scripts/plot_results.py`).
 
 Nhận xét ngắn cho mục 4 (phân tích chi tiết ở mục 5):
-- Trên XNLI, các mô hình có học đều vượt xa M0 (33,3%), và PhoBERT tốt nhất (77,0%). M1 (59,1%) hơn M2 (53,3%):
+- Trên XNLI, các mô hình có học đều vượt xa M0 (33,3%), và PhoBERT tốt nhất (76,6%). M1 (59,1%) hơn M2 (53,3%):
   lấy trung bình vector từ làm mất thông tin từ nào trùng giữa hai câu, còn M1 có sẵn đặc trưng này.
 - **M1-h chỉ nhìn hypothesis mà đạt 53,8% trên XNLI**, hơn M0 20 điểm: XNLI có lộ nhãn qua hypothesis.
   Trên ViANLI, M1-h chỉ đạt 31,7% (≈ mức ngẫu nhiên), tức cách xây dựng đối kháng đã loại được kiểu lộ nhãn này.
-- Học trên XNLI thì **mọi mô hình đều thấp hơn mức ngẫu nhiên trên ViANLI** (M1 21,4%, các mô hình nơron 25,9–28,2%),
+- Học trên XNLI thì **mọi mô hình đều thấp hơn mức ngẫu nhiên trên ViANLI** (M1 21,4%, các mô hình nơron 25,9–28,0%),
   nhưng vẫn đạt 48–71% trên ViNLI.
 - Học trên ViANLI (S2), M1 đạt 45,1%, ngang PhoBERT (44,4%), nhưng chỉ đạt 27,9% trên ViNLI, thấp hơn M0.
   PhoBERT S2 vẫn đạt 54,4% trên ViNLI. M1 học được mẹo riêng của ViANLI chứ không học được suy luận (phân tích ở mục 5).
@@ -122,14 +122,14 @@ Nhận xét ngắn cho mục 4 (phân tích chi tiết ở mục 5):
 - **XLM-R S2 không ổn định:** 3 seed cho macro-F1 ViANLI 41,0 / 34,1 / 36,1; seed 123 không đoán đúng câu contradiction nào (F1 contradiction = 0).
   Accuracy vẫn ổn định (43,1 ± 0,4) vì hai nhãn còn lại bù lại. Học trước trên XNLI (S3) khắc phục được: macro-F1 42,8 ± 1,4, F1 contradiction 36–40.
 - **Khử mẹo trùng từ (M4P):** huấn luyện PhoBERT S1 kèm một mô hình mẹo chỉ dùng 5 đặc trưng bề mặt (product of experts, `src/debias.py`).
-  ViANLI tăng từ 28,2 / 27,7 lên 32,8 ± 0,9 / 32,1 ± 0,9 (accuracy / macro-F1; kiểm định t: p = 0,008), XNLI giảm nhẹ (76,0 so với 77,0), ViNLI không đổi (71,0).
+  ViANLI tăng từ 28,0 / 27,6 lên 32,8 ± 0,9 / 32,1 ± 0,9 (accuracy / macro-F1; kiểm định t: p = 0,004), XNLI giảm nhẹ (76,0 so với 76,6), ViNLI không đổi (71,0 so với 71,2).
   Khử mẹo xác nhận PhoBERT S1 dựa vào mẹo trùng từ, nhưng vẫn dưới mức ngẫu nhiên trên ViANLI (chi tiết `docs/ket_qua_khu_meo.md`).
 - **LLM không huấn luyện (M7):** zero-shot thua rõ (XNLI 63,0%, ViANLI 42,7%, lệch về *neutral*), nhưng chỉ cần 6 ví dụ đã đạt 45,9% trên ViANLI
   (ngang PhoBERT, p = 0,25) và 72,7% trên ViNLI, cao nhất nhóm. Đổi lại, dự đoán chậm hơn PhoBERT khoảng 150 lần.
 
 **Kiểm định chênh lệch trên từng câu.** Ngoài kiểm định t trên 3 seed, nhóm dùng bootstrap ghép cặp (10.000 lần lấy lại các câu test)
 và McNemar để biết chênh lệch nào không phải do may rủi chọn câu (`scripts/significance.py`, chi tiết `docs/kiem_dinh.md`).
-Có ý nghĩa: PhoBERT > M3 > M2 trên XNLI; S3 > S2 và M6 > PhoBERT trên ViNLI (hơn 15 điểm); khử mẹo +4,5 điểm trên ViANLI (khoảng tin cậy 95%: 3,0 đến 6,0).
+Có ý nghĩa: PhoBERT > M3 > M2 trên XNLI; S3 > S2 và M6 > PhoBERT trên ViNLI (hơn 15 điểm); khử mẹo +4,8 điểm accuracy trên ViANLI (khoảng tin cậy 95%: 3,3 đến 6,3).
 M6 hơn PhoBERT trên ViANLI 3,3 điểm, khoảng tin cậy [0,1; 6,6]: có ý nghĩa nhưng sát ngưỡng. Không phân biệt được: M7 few-shot với PhoBERT S2,
 S3 với S2 trên ViANLI, E3/E4 với M6, M1 với PhoBERT S2 trên ViANLI. Với 1.000 câu test, chênh lệch dưới khoảng 3 điểm trên ViANLI không kết luận được.
 
@@ -139,7 +139,7 @@ S3 với S2 trên ViANLI, E3/E4 với M6, M1 với PhoBERT S2 trên ViANLI. Vớ
 |---|---|---|---|---|
 | PhoBERT-base, S2 → ViANLI | 44,4 ± 1,6 | 44,3 | ViANLI, Bảng 10 | Cùng thiết lập, so sánh trực tiếp được |
 | XLM-R-base, S2 → ViANLI | 43,1 ± 0,4 | 44,8 | ViANLI, Bảng 10 | Cùng thiết lập |
-| PhoBERT-base, S1 → XNLI | 77,0 ± 0,2 | 78,5 | PhoBERT, Bảng 3 | Bài báo dùng đủ 392.702 cặp, nhóm dùng 100.000 cặp |
+| PhoBERT-base, S1 → XNLI | 76,6 ± 0,6 | 78,5 | PhoBERT, Bảng 3 | Bài báo dùng đủ 392.702 cặp, nhóm dùng 100.000 cặp |
 | XLM-R-base, S1 → XNLI | 75,6 ± 0,6 | 76,5 | XLM-R, Bảng 1 | Bài báo fine-tune trên tiếng Anh, nhóm fine-tune trên tiếng Việt |
 
 Kết quả của nhóm khớp với số công bố trong khoảng 1–2 điểm, tức nằm trong mức dao động giữa các seed. Đây là bằng chứng cách cài đặt đúng.

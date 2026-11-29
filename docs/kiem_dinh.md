@@ -23,24 +23,24 @@ tập test chỉ có 1.000 (ViANLI) hoặc 2.264 (ViNLI) câu. Hai mô hình đ�
 | M7 FS – M6 S2 | ViNLI | 72,7 / 70,9 | +1,8 [−0,3; 3,9] | +1,9 [−0,2; 4,0] | 0,070 | 368 / 327, p = 0,13 |
 | PhoBERT S2 – XLM-R S2 | ViANLI | 44,4 / 43,1 | +1,3 [−1,9; 4,4] | **+7,1 [4,3; 9,8]** | < 0,001 | 182 / 158, p = 0,21 |
 | PhoBERT S3 – XLM-R S3 | ViANLI | 44,6 / 43,3 | +1,3 [−1,5; 4,1] | +1,5 [−1,3; 4,3] | 0,31 | 141 / 132, p = 0,63 |
-| PhoBERT S1 – XLM-R S1 | XNLI | 77,0 / 75,6 | +1,4 [0,5; 2,3] | +1,4 [0,6; 2,4] | 0,001 | 429 / 334, p < 0,001 |
+| PhoBERT S1 – XLM-R S1 | XNLI | 76,6 / 75,6 | +1,0 [0,2; 1,9] | +1,0 [0,2; 1,9] | 0,017 | 429 / 334, p < 0,001 |
 | PhoBERT S3 – PhoBERT S2 | ViANLI | 44,6 / 44,4 | +0,2 [−2,4; 3,0] | +0,2 [−2,4; 2,9] | 0,87 | 138 / 154, p = 0,38 |
 | PhoBERT S3 – PhoBERT S2 | ViNLI | 69,9 / 54,4 | +15,5 [13,8; 17,2] | +15,2 [13,5; 17,0] | < 0,001 | 549 / 126, p < 0,001 |
 | M1 S2 – PhoBERT S2 | ViANLI | 45,1 / 44,4 | +0,7 [−2,7; 4,3] | −3,0 [−6,3; 0,5] | 0,095 | 175 / 184, p = 0,67 |
 | M3 S1 – M2 S1 | XNLI | 63,5 / 53,3 | +10,2 [9,0; 11,4] | +10,1 [8,9; 11,3] | < 0,001 | 1.040 / 507, p < 0,001 |
-| PhoBERT S1 – M3 S1 | XNLI | 77,0 / 63,5 | +13,5 [12,3; 14,8] | +13,6 [12,4; 14,9] | < 0,001 | 1.050 / 374, p < 0,001 |
-| M4P S1 – PhoBERT S1 | ViANLI | 32,8 / 28,2 | **+4,5 [3,0; 6,0]** | **+4,4 [3,0; 5,8]** | < 0,001 | 70 / 28, p < 0,001 |
-| M4P S1 – PhoBERT S1 | XNLI | 76,0 / 77,0 | −1,0 [−1,7; −0,4] | −1,1 [−1,8; −0,4] | 0,001 | 206 / 242, p = 0,10 |
-| M4P S1 – PhoBERT S1 | ViNLI | 71,0 / 71,3 | −0,3 [−1,2; 0,6] | −0,3 [−1,2; 0,7] | 0,57 | 85 / 91, p = 0,71 |
+| PhoBERT S1 – M3 S1 | XNLI | 76,6 / 63,5 | +13,2 [11,9; 14,4] | +13,2 [12,0; 14,5] | < 0,001 | 1.050 / 374, p < 0,001 |
+| M4P S1 – PhoBERT S1 | ViANLI | 32,8 / 28,0 | **+4,8 [3,3; 6,3]** | **+4,5 [3,1; 6,0]** | < 0,001 | 70 / 28, p < 0,001 |
+| M4P S1 – PhoBERT S1 | XNLI | 76,0 / 76,6 | −0,7 [−1,3; −0,0] | −0,7 [−1,3; −0,1] | 0,031 | 206 / 242, p = 0,10 |
+| M4P S1 – PhoBERT S1 | ViNLI | 71,0 / 71,2 | −0,2 [−1,0; 0,7] | −0,2 [−1,1; 0,7] | 0,70 | 85 / 91, p = 0,71 |
 | E3 – M6 S2 | ViANLI | 48,5 / 47,7 | +0,8 [−1,6; 3,3] | +0,2 [−2,2; 2,6] | 0,87 | 97 / 99, p = 0,94 |
 | E4 – M6 S2 | ViNLI | 72,3 / 70,9 | +1,5 [−0,1; 2,9] | +1,4 [−0,2; 2,9] | 0,084 | 194 / 166, p = 0,15 |
 
-PhoBERT S1 hiện có 2 seed (seed 2024 đang chạy); M4D S3, M4P S3 (W7-04) sẽ tự được thêm khi có kết quả.
+M4D S3, M4P S3 (W7-04) sẽ tự được thêm khi có kết quả.
 
 ## Đọc kết quả
 
 - **Chắc chắn (khoảng tin cậy xa 0, cả hai kiểm định đồng ý):** M3 > M2 và PhoBERT > M3 trên XNLI; PhoBERT > XLM-R ở S1 (XNLI);
-  S3 > S2 và M6 > PhoBERT trên ViNLI; khử mẹo tăng ViANLI (+4,5) và giảm nhẹ XNLI (−1,0).
+  S3 > S2 và M6 > PhoBERT trên ViNLI; khử mẹo tăng ViANLI (+4,8 accuracy, +4,5 macro-F1) và giảm nhẹ XNLI (−0,7).
 - **M6 hơn PhoBERT trên ViANLI: có, nhưng sát ngưỡng.** Bootstrap cho khoảng [0,1; 6,6] (p = 0,04 accuracy, 0,026 macro-F1), McNemar trên một lần chạy
   không đủ (p = 0,18). Nên viết "M6 hơn PhoBERT khoảng 3 điểm, chênh lệch có ý nghĩa nhưng ở sát ngưỡng", không viết "hơn rõ".
 - **Không phân biệt được (khoảng tin cậy chứa 0):** M7 few-shot với PhoBERT S2; PhoBERT S3 với S2 trên ViANLI; PhoBERT với XLM-R ở S3;
