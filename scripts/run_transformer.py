@@ -10,6 +10,8 @@ Ví dụ:
     python scripts/run_transformer.py --model M6 --scenario S0                  # W4-10: đánh giá thẳng, không fine-tune
     python scripts/run_transformer.py --model M6 --scenario S2 --config A B     # W4-10: fine-tune thêm trên ViANLI
     python scripts/run_transformer.py --model M4P --scenario S1 --seeds 42 123 2024   # W7-01: PhoBERT khử mẹo (PoE)
+    python scripts/run_transformer.py --model M4D --scenario S3 --config B --seeds 42 123 2024   # W7-04: S3 từ M4P S1, loss thường
+    python scripts/run_transformer.py --model M4P --scenario S3 --config B --seeds 42 123 2024   # W7-04: khử mẹo cả 2 giai đoạn
 Cần GPU (Colab T4). PhoBERT dùng dữ liệu đã tách từ: chạy scripts/segment_data.py trước.
 Kết quả: results/M4_*.json (bản chạy thử: results/smoke/), checkpoint: checkpoints/<mô hình>_<kịch bản>_seed<seed>/
 
@@ -58,7 +60,10 @@ def main():
              "out_dir": RESULTS_DIR / "smoke", "keep_checkpoint": False} if args.smoke else {}
     if args.no_fp16:
         smoke["fp16"] = False
+    spec = transformer.MODELS[args.model]
     for scenario in args.scenario:
+        if "only" in spec and scenario not in spec["only"]:
+            sys.exit(f"{args.model} chỉ chạy kịch bản {spec['only']}")
         if scenario == "S0":
             if args.smoke:
                 transformer.zero_shot(args.model, test_limit=200, out_dir=RESULTS_DIR / "smoke")
@@ -69,7 +74,7 @@ def main():
             continue
         init_from = None
         if scenario == "S3":
-            init_from = Path(args.init_from) if args.init_from else transformer.CHECKPOINT_DIR / f"{args.model}_S1_seed42"
+            init_from = Path(args.init_from) if args.init_from else transformer.CHECKPOINT_DIR / f"{spec.get('init_model', args.model)}_S1_seed42"
             if not init_from.exists():
                 sys.exit(f"Kịch bản S3 cần checkpoint S1: không thấy {init_from}. Chạy --scenario S1 trước.")
         for seed in args.seeds:

@@ -2,6 +2,7 @@
 
     python scripts/check_w7.py --task 01     # W7-01: PhoBERT khử mẹo (M4P) S1 3 seed + PhoBERT S1 seed 123, 2024
     python scripts/check_w7.py --task 02     # W7-02: thêm seed M2, M3 (S1), XLM-R (S1, S2, S3)
+    python scripts/check_w7.py --task 04     # W7-04: khử mẹo ở S3 (M4D, M4P) 3 seed + PhoBERT S1 seed 2024 còn thiếu
 """
 
 import argparse
@@ -19,6 +20,8 @@ NEED = {
     "01": [("M4P", "S1", t, s) for t in S1 for s in (42, 123, 2024)] + [("M4", "S1", t, s) for t in S1 for s in (123, 2024)],
     "02": [(m, "S1", t, s) for m in ("M2", "M3", "M5") for t in S1 for s in (123, 2024)]
           + [("M5", sc, t, s) for sc in ("S2", "S3") for t in S2 for s in (123, 2024)],
+    "04": [(m, "S3", t, s) for m in ("M4D", "M4P") for t in S2 for s in (42, 123, 2024)]
+          + [("M4", "S1", t, 2024) for t in S1],
 }
 
 ap = argparse.ArgumentParser()

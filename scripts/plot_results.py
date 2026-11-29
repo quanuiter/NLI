@@ -19,7 +19,7 @@ import numpy as np
 
 from src.evaluate import RESULTS_DIR, summarize
 
-MODELS = [("M0", "M0"), ("M1", "M1"), ("M1h", "M1-h"), ("M2", "M2"), ("M3", "M3"), ("M4", "PhoBERT"), ("M4P", "PhoBERT khử mẹo"), ("M5", "XLM-R"), ("M6", "mDeBERTa"), ("M7", "Qwen2.5-7B")]
+MODELS = [("M0", "M0"), ("M1", "M1"), ("M1h", "M1-h"), ("M2", "M2"), ("M3", "M3"), ("M4", "PhoBERT"), ("M4P", "PhoBERT khử mẹo"), ("M4D", "PhoBERT khử mẹo → S3"), ("M5", "XLM-R"), ("M6", "mDeBERTa"), ("M7", "Qwen2.5-7B")]
 SCENARIOS = [("S0", "S0: không huấn luyện (M6, M7 zero-shot)"), ("FS", "FS: M7 few-shot"), ("S1", "S1: học XNLI"), ("S2", "S2: học ViANLI"), ("S3", "S3: XNLI → ViANLI")]
 COLORS = {"S0": "#8a6fd1", "FS": "#d4a017", "S1": "#2a78d6", "S2": "#eb6834", "S3": "#1baf7a"}   # bảng màu phân loại, đã kiểm tra khả năng phân biệt màu
 SURFACE, TEXT, TEXT2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
@@ -62,7 +62,7 @@ def main():
     fig.legend(handles, [l for _, l in SCENARIOS] + ["mức ngẫu nhiên 33,3%"], loc="upper center", ncol=3,
                frameon=False, fontsize=9,
                labelcolor=TEXT, bbox_to_anchor=(0.5, 1.0))
-    fig.text(0.5, -0.02, "M2, M3, PhoBERT, M6 ở S2, PhoBERT ở S3, M7 few-shot (3 bộ ví dụ): trung bình ± độ lệch chuẩn qua 3 seed; các cột khác: seed 42.",
+    fig.text(0.5, -0.02, "Mô hình nơron (M2–M6): trung bình ± độ lệch chuẩn qua các seed (42, 123, 2024); M7 few-shot: 3 bộ ví dụ; M0, M1 không phụ thuộc seed.",
              ha="center", fontsize=8, color=TEXT2)
     fig.tight_layout(rect=(0, 0, 1, 0.88))
     out = RESULTS_DIR / "figures" / "so_sanh_mo_hinh.png"

@@ -127,6 +127,12 @@ Nhận xét ngắn cho mục 4 (phân tích chi tiết ở mục 5):
 - **LLM không huấn luyện (M7):** zero-shot thua rõ (XNLI 63,0%, ViANLI 42,7%, lệch về *neutral*), nhưng chỉ cần 6 ví dụ đã đạt 45,9% trên ViANLI
   (ngang PhoBERT, p = 0,25) và 72,7% trên ViNLI, cao nhất nhóm. Đổi lại, dự đoán chậm hơn PhoBERT khoảng 150 lần.
 
+**Kiểm định chênh lệch trên từng câu.** Ngoài kiểm định t trên 3 seed, nhóm dùng bootstrap ghép cặp (10.000 lần lấy lại các câu test)
+và McNemar để biết chênh lệch nào không phải do may rủi chọn câu (`scripts/significance.py`, chi tiết `docs/kiem_dinh.md`).
+Có ý nghĩa: PhoBERT > M3 > M2 trên XNLI; S3 > S2 và M6 > PhoBERT trên ViNLI (hơn 15 điểm); khử mẹo +4,5 điểm trên ViANLI (khoảng tin cậy 95%: 3,0 đến 6,0).
+M6 hơn PhoBERT trên ViANLI 3,3 điểm, khoảng tin cậy [0,1; 6,6]: có ý nghĩa nhưng sát ngưỡng. Không phân biệt được: M7 few-shot với PhoBERT S2,
+S3 với S2 trên ViANLI, E3/E4 với M6, M1 với PhoBERT S2 trên ViANLI. Với 1.000 câu test, chênh lệch dưới khoảng 3 điểm trên ViANLI không kết luận được.
+
 ### 4.6. So sánh với số liệu công bố
 
 | Thiết lập | Nhóm | Công bố | Nguồn công bố | Ghi chú |

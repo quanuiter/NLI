@@ -21,7 +21,9 @@ src/
   embeddings.py fastText cc.vi.300 qua Gensim, lọc theo vocab, báo cáo OOV
   m2.py         M2: embedding trung bình + FFNN
   m3.py         M3: BiLSTM + max-pooling
-  transformer.py M4 (PhoBERT), M5 (XLM-R), M6 (mDeBERTa đã học NLI): fine-tune cặp câu bằng Hugging Face Trainer
+  transformer.py M4 (PhoBERT), M5 (XLM-R), M6 (mDeBERTa đã học NLI): fine-tune cặp câu bằng Hugging Face Trainer;
+                 M4P (khử mẹo bằng product of experts), M4D (S3 bắt đầu từ M4P S1)
+  debias.py     mô hình mẹo bề mặt (5 đặc trưng) cho M4P
   llm.py        M7: LLM Qwen2.5-7B-Instruct (4-bit) phân loại bằng prompt, zero-shot và few-shot
 scripts/
   prepare_data.py   tải + chuẩn hóa -> data/processed/*.jsonl
@@ -38,6 +40,8 @@ scripts/
   plot_results.py   hình so sánh results/figures/so_sanh_mo_hinh.png
   error_analysis.py phân tích lỗi theo nhóm câu, danh sách mẫu -> results/analysis/loi_*
   verify_report.py  đối chiếu số trong báo cáo với results/ (kiểm tra tái lập)
+  significance.py   kiểm định bootstrap ghép cặp + McNemar giữa các mô hình -> results/analysis/kiem_dinh.csv
+  check_w7.py       kiểm tra kết quả các thí nghiệm bổ sung W7-01, W7-02, W7-04
   package_data.py   đóng gói dữ liệu nộp kèm -> dist/data_NLI.zip
 docs/           tóm tắt bài báo, kết quả và nhận xét từng mô hình
 docs/huong_dan/ hướng dẫn từng bước cho từng task trong kế hoạch

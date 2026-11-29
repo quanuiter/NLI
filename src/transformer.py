@@ -38,6 +38,9 @@ MODELS = {
     "M6": {"name": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7", "segmented": False, "nli_head": True},
     # W7-01: PhoBERT huấn luyện kèm mô hình mẹo (product of experts, src/debias.py); dự đoán như M4
     "M4P": {"name": "vinai/phobert-base", "segmented": True, "debias": True},
+    # W7-04: S3 bắt đầu từ checkpoint M4P S1 (đã khử mẹo trên XNLI) rồi học ViANLI với loss thường.
+    # (M4P chạy S3 thì khử mẹo ở cả hai giai đoạn: mô hình mẹo học lại trên ViANLI train.)
+    "M4D": {"name": "vinai/phobert-base", "segmented": True, "init_model": "M4P", "only": ["S3"]},
 }
 
 # max_len 256: phủ gần hết cặp câu (PhoBERT: chỉ 17/100.000 cặp XNLI train dài hơn, xem results/analysis/token_lengths.json).
@@ -381,6 +384,8 @@ def save_token_lengths(out=RESULTS_DIR / "analysis" / "token_lengths.json") -> d
 
     report = {}
     for key, spec in MODELS.items():
+        if spec.get("debias") or spec.get("init_model"):
+            continue   # M4P, M4D dùng cùng tokenizer với M4
         tokenizer = AutoTokenizer.from_pretrained(spec["name"])
         for dataset, splits in DATASET_SPLITS.items():
             for split in splits:

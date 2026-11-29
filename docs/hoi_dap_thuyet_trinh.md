@@ -66,7 +66,7 @@ và giữ được ViNLI (69,9 so với 54,4). Học trước giúp bớt phụ 
 
 **15. Kết quả có đáng tin không, có khớp bài báo không?**
 Khớp trong khoảng 1–2 điểm: PhoBERT S2 44,4 ± 1,6 (bài ViANLI 44,3), XLM-R S2 43,1 ± 0,4 (44,8), PhoBERT S1 XNLI 77,0 (bài PhoBERT 78,5).
-Mọi mô hình nơron chạy 3 seed; mọi số có file kết quả và file dự đoán; chạy lại M0, M1 trên máy khác ra đúng kết quả cũ.
+Mọi mô hình nơron chạy 3 seed; chênh lệch được kiểm định thêm bằng bootstrap trên từng câu test (`docs/kiem_dinh.md`): dưới khoảng 3 điểm trên ViANLI là chưa kết luận được; mọi số có file kết quả và file dự đoán; chạy lại M0, M1 trên máy khác ra đúng kết quả cũ.
 
 **16. M6 có "ăn gian" không vì dùng dữ liệu ngoài?**
 Không giấu: M6 đã học khoảng 2,7 triệu cặp NLI nhiều ngôn ngữ trước khi fine-tune, nhóm báo cáo đây là so sánh cách tiếp cận chứ không phải so kiến trúc.

@@ -106,7 +106,8 @@ với chi phí gấp 15 lần; từ PhoBERT lên M6 tăng 3,3 điểm trên ViAN
 **Hạn chế**
 - Chỉ dùng 100.000/392.702 cặp XNLI (giới hạn GPU Colab).
 - M1 chạy 1 lần (không phụ thuộc seed); PhoBERT S1 hiện 2 seed (seed 2024 đang chạy). Mọi mô hình nơron khác 3 seed.
-- Kiểm định t trên 3 seed có độ mạnh thấp; các chênh lệch < 1 điểm không kết luận được.
+- Tập test ViANLI chỉ 1.000 câu: kiểm định bootstrap trên từng câu (`docs/kiem_dinh.md`) cho thấy chênh lệch dưới khoảng 3 điểm không kết luận được
+  (M7 few-shot với PhoBERT, S3 với S2, ensemble với M6); M6 hơn PhoBERT 3,3 điểm chỉ vừa đủ ý nghĩa (khoảng tin cậy 95%: 0,1 đến 6,6).
 - Nhóm câu ở phân tích lỗi được gắn bằng luật (phủ định, số, độ trùng từ), chưa phải gắn tay trên toàn tập test.
 - ViANLI có lỗ hổng chia dữ liệu (mục 2); kết quả trên ViANLI cần đọc kèm hạn chế này.
 - M6, M7 dùng kiến thức/dữ liệu ngoài, nên so với M1–M5 là so cách tiếp cận chứ không phải so kiến trúc.
