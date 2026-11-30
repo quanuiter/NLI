@@ -9,6 +9,8 @@ vianli_test,XLM-R S1,3,21.9,32.1,23.4
 vianli_test,XLM-R S2,3,52.8,49.5,8.8
 vianli_test,XLM-R S3,3,49.2,41.5,37.8
 vianli_test,PhoBERT-PoE S1,3,28.9,39.2,28.2
+vianli_test,PhoBERT-PoE S3,3,43.9,45.0,40.1
+vianli_test,PhoBERT-PoE→S3,3,47.7,44.9,41.5
 vianli_test,M6 S0,1,40.5,41.1,32.3
 vianli_test,M6 S2,3,49.5,46.6,47.1
 vianli_test,M7 S0,1,32.6,49.6,37.2
@@ -23,6 +25,8 @@ vinli_test,XLM-R S1,3,66.4,71.1,65.7
 vinli_test,XLM-R S2,3,27.9,41.4,4.6
 vinli_test,XLM-R S3,3,59.5,67.4,62.7
 vinli_test,PhoBERT-PoE S1,3,71.5,73.0,67.3
+vinli_test,PhoBERT-PoE S3,3,70.7,74.3,71.7
+vinli_test,PhoBERT-PoE→S3,3,68.7,74.2,70.3
 vinli_test,M6 S0,1,77.2,72.8,72.3
 vinli_test,M6 S2,3,67.3,70.8,74.4
 vinli_test,M7 S0,1,62.8,67.2,71.9

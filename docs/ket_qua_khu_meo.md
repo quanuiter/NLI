@@ -61,3 +61,40 @@ F1 theo nhãn trên ViANLI tăng ở cả ba nhãn (entailment 23,5 → 28,9; ne
 - Chi phí: gần như bằng PhoBERT thường (thêm một Logistic Regression trên CPU vài giây; 25 phút huấn luyện trên T4).
 
 Lệnh chạy lại: `python scripts/run_transformer.py --model M4P --scenario S1 --seed 42` (xem `notebooks/09_khu_meo.ipynb`).
+
+## 3. Khử mẹo kết hợp học chuyển tiếp (W7-04, Quân chạy `notebooks/11_khu_meo_s3.ipynb`, 30/11)
+
+Cả hai biến thể bắt đầu từ checkpoint M4P S1 seed 42, học ViANLI với cấu hình B như PhoBERT S3, 3 seed.
+- **M4D S3:** học ViANLI bằng loss thường (chỉ khử mẹo của XNLI).
+- **M4P S3:** học ViANLI vẫn dùng PoE, mô hình mẹo học lại trên ViANLI train (accuracy mẹo trên train 44,2%): khử cả mẹo ngược của ViANLI.
+
+Dự đoán ghi trước khi chạy (`docs/huong_dan/W7-04.md`): M4D ≥ M4 trên ViANLI nếu mẹo XNLI còn sót lại sau S3; M4P S3 có thể giảm ViANLI nhưng tăng ViNLI.
+
+**Bảng – Accuracy / macro-F1 (%), trung bình ± độ lệch chuẩn 3 seed.** Chênh lệch so với PhoBERT S3: bootstrap trên câu test, khoảng tin cậy 95% (`docs/kiem_dinh.md`).
+
+| | ViANLI test | ViNLI test | Chênh macro-F1 ViANLI | Chênh macro-F1 ViNLI |
+|---|---|---|---|---|
+| PhoBERT S3 (M4, mốc) | 44,6 ± 0,5 / 44,3 ± 0,5 | 69,9 ± 1,4 / 69,6 ± 1,5 | – | – |
+| M4D S3 (khử mẹo XNLI → học ViANLI) | 44,8 ± 0,2 / 44,7 ± 0,4 | 71,3 ± 0,8 / 71,1 ± 0,8 | +0,4 [−1,2; 2,0] | **+1,4 [0,6; 2,3]** |
+| M4P S3 (khử mẹo cả hai giai đoạn) | 43,1 ± 0,1 / 43,0 ± 0,1 | **72,3 ± 0,5 / 72,2 ± 0,5** | −1,3 [−3,2; 0,5] | **+2,6 [1,6; 3,6]** |
+
+**Theo nhóm câu (accuracy %):**
+
+| Nhóm câu | PhoBERT S3 | M4D S3 | M4P S3 |
+|---|---|---|---|
+| ViANLI – trùng từ cao (219 câu) | 49,9 | 48,4 | 44,3 |
+| ViANLI – trùng từ thấp (222 câu) | 47,1 | 48,8 | 43,5 |
+| ViNLI – trùng từ cao (325 câu) | 54,7 | 60,0 | **64,0** |
+| ViNLI – trùng từ thấp (546 câu) | 74,8 | 74,1 | 74,6 |
+
+**Nhận xét**
+- **Trên ViANLI, khử mẹo không giúp khi đã học ViANLI:** M4D ngang PhoBERT S3 (44,8 so với 44,6), M4P S3 thấp hơn 1,5 điểm (chưa đủ ý nghĩa theo bootstrap).
+  Sau khi học ViANLI, mẹo trùng từ của XNLI gần như đã bị "ghi đè", nên khử nó trước không còn tác dụng trên ViANLI.
+  Dự đoán thứ nhất không đúng; nhóm báo cáo kết quả âm tính này.
+- **Trên ViNLI, khử mẹo giúp rõ:** M4P S3 đạt 72,3%, hơn PhoBERT S3 2,5 điểm (có ý nghĩa), ngang M7 few-shot (72,7%) và E4 (72,3%), hơn M6 S2 (70,9%).
+  Mức tăng nằm gần hết ở nhóm câu trùng nhiều từ của ViNLI (54,7 → 64,0%): đây đúng là nhóm bị "mẹo ngược" của ViANLI (trùng nhiều từ → không phải entailment)
+  làm sai (PhoBERT S2 chỉ 40,1%). Dự đoán thứ hai đúng.
+- **Đánh đổi:** khử mẹo của ViANLI làm giảm nhẹ ViANLI (vì test ViANLI cũng mang mẹo đó) nhưng tăng khả năng tổng quát sang văn bản tiếng Việt gốc.
+  Đây là bằng chứng rằng một phần điểm ViANLI của các mô hình học ViANLI đến từ mẹo của chính bộ dữ liệu.
+- **Lưu ý:** M4P S3 chọn epoch cuối (7/7) ở cả 3 seed, tức dev vẫn đang tăng (PoE làm mô hình học chậm hơn); huấn luyện lâu hơn có thể thay đổi kết quả ViANLI.
+  Nhóm giữ cấu hình B để so công bằng với PhoBERT S3 và không chỉnh thêm theo kết quả test.

@@ -32,15 +32,19 @@ tập test chỉ có 1.000 (ViANLI) hoặc 2.264 (ViNLI) câu. Hai mô hình đ�
 | M4P S1 – PhoBERT S1 | ViANLI | 32,8 / 28,0 | **+4,8 [3,3; 6,3]** | **+4,5 [3,1; 6,0]** | < 0,001 | 70 / 28, p < 0,001 |
 | M4P S1 – PhoBERT S1 | XNLI | 76,0 / 76,6 | −0,7 [−1,3; −0,0] | −0,7 [−1,3; −0,1] | 0,031 | 206 / 242, p = 0,10 |
 | M4P S1 – PhoBERT S1 | ViNLI | 71,0 / 71,2 | −0,2 [−1,0; 0,7] | −0,2 [−1,1; 0,7] | 0,70 | 85 / 91, p = 0,71 |
+| M4D S3 – PhoBERT S3 | ViANLI | 44,8 / 44,6 | +0,3 [−1,3; 1,9] | +0,4 [−1,2; 2,0] | 0,63 | 55 / 49, p = 0,62 |
+| M4D S3 – PhoBERT S3 | ViNLI | 71,3 / 69,9 | +1,4 [0,5; 2,3] | +1,4 [0,6; 2,3] | 0,001 | 76 / 80, p = 0,81 |
+| M4P S3 – PhoBERT S3 | ViANLI | 43,1 / 44,6 | −1,4 [−3,3; 0,4] | −1,3 [−3,2; 0,5] | 0,15 | 60 / 74, p = 0,26 |
+| M4P S3 – PhoBERT S3 | ViNLI | 72,3 / 69,9 | **+2,5 [1,5; 3,5]** | **+2,6 [1,6; 3,6]** | < 0,001 | 109 / 84, p = 0,084 |
 | E3 – M6 S2 | ViANLI | 48,5 / 47,7 | +0,8 [−1,6; 3,3] | +0,2 [−2,2; 2,6] | 0,87 | 97 / 99, p = 0,94 |
 | E4 – M6 S2 | ViNLI | 72,3 / 70,9 | +1,5 [−0,1; 2,9] | +1,4 [−0,2; 2,9] | 0,084 | 194 / 166, p = 0,15 |
 
-M4D S3, M4P S3 (W7-04) sẽ tự được thêm khi có kết quả.
+M4D S3, M4P S3: W7-04 (`docs/ket_qua_khu_meo.md` mục 3).
 
 ## Đọc kết quả
 
 - **Chắc chắn (khoảng tin cậy xa 0, cả hai kiểm định đồng ý):** M3 > M2 và PhoBERT > M3 trên XNLI; PhoBERT > XLM-R ở S1 (XNLI);
-  S3 > S2 và M6 > PhoBERT trên ViNLI; khử mẹo tăng ViANLI (+4,8 accuracy, +4,5 macro-F1) và giảm nhẹ XNLI (−0,7).
+  S3 > S2 và M6 > PhoBERT trên ViNLI; khử mẹo tăng ViANLI (+4,8 accuracy, +4,5 macro-F1) và giảm nhẹ XNLI (−0,7); khử mẹo cả hai giai đoạn ở S3 tăng ViNLI (+2,6).
 - **M6 hơn PhoBERT trên ViANLI: có, nhưng sát ngưỡng.** Bootstrap cho khoảng [0,1; 6,6] (p = 0,04 accuracy, 0,026 macro-F1), McNemar trên một lần chạy
   không đủ (p = 0,18). Nên viết "M6 hơn PhoBERT khoảng 3 điểm, chênh lệch có ý nghĩa nhưng ở sát ngưỡng", không viết "hơn rõ".
 - **Không phân biệt được (khoảng tin cậy chứa 0):** M7 few-shot với PhoBERT S2; PhoBERT S3 với S2 trên ViANLI; PhoBERT với XLM-R ở S3;

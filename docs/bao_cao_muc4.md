@@ -124,6 +124,8 @@ Nhận xét ngắn cho mục 4 (phân tích chi tiết ở mục 5):
 - **Khử mẹo trùng từ (M4P):** huấn luyện PhoBERT S1 kèm một mô hình mẹo chỉ dùng 5 đặc trưng bề mặt (product of experts, `src/debias.py`).
   ViANLI tăng từ 28,0 / 27,6 lên 32,8 ± 0,9 / 32,1 ± 0,9 (accuracy / macro-F1; kiểm định t: p = 0,004), XNLI giảm nhẹ (76,0 so với 76,6), ViNLI không đổi (71,0 so với 71,2).
   Khử mẹo xác nhận PhoBERT S1 dựa vào mẹo trùng từ, nhưng vẫn dưới mức ngẫu nhiên trên ViANLI (chi tiết `docs/ket_qua_khu_meo.md`).
+  Khi kết hợp với học chuyển tiếp (S3): khử mẹo không tăng ViANLI (44,8% và 43,1% so với 44,6% của PhoBERT S3), nhưng khử mẹo ở cả hai giai đoạn
+  tăng ViNLI lên 72,3 ± 0,5% (hơn PhoBERT S3 2,5 điểm, có ý nghĩa), chủ yếu ở câu trùng nhiều từ (54,7 → 64,0%).
 - **LLM không huấn luyện (M7):** zero-shot thua rõ (XNLI 63,0%, ViANLI 42,7%, lệch về *neutral*), nhưng chỉ cần 6 ví dụ đã đạt 45,9% trên ViANLI
   (ngang PhoBERT, p = 0,25) và 72,7% trên ViNLI, cao nhất nhóm. Đổi lại, dự đoán chậm hơn PhoBERT khoảng 150 lần.
 

@@ -88,6 +88,7 @@ Có thử (W7-01): product of experts. Huấn luyện trước một mô hình m
 Khi fine-tune PhoBERT, cộng log-xác suất của mô hình mẹo vào trước khi tính loss: câu nào mẹo đã đoán đúng thì PhoBERT học ít từ câu đó. Lúc dự đoán bỏ mô hình mẹo.
 Kết quả 3 seed: ViANLI macro-F1 27,6 → 32,1 (p = 0,004), câu trùng nhiều từ 21,3 → 27,2%; XNLI giảm 0,7 điểm, ViNLI không đổi.
 Kết luận: mẹo trùng từ đúng là một nguyên nhân, nhưng khử mẹo vẫn chưa vượt mức ngẫu nhiên, cần dữ liệu đối kháng (S2, S3) hoặc kiến thức NLI có sẵn (M6).
+Kết hợp với S3 (khử mẹo ở cả hai giai đoạn): ViANLI không tăng (43,1 so với 44,6) nhưng ViNLI tăng lên 72,3% (+2,5 điểm), chủ yếu ở câu trùng nhiều từ: bỏ mẹo của ViANLI giúp tổng quát tốt hơn.
 
 **21. Mỗi người làm phần nào?**
 Theo bảng phân công trong báo cáo và sheet kế hoạch. Mỗi người chuẩn bị trả lời được cả phần của người kia ở mức ý chính.

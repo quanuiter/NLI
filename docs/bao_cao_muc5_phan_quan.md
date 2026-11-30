@@ -95,6 +95,9 @@ với chi phí gấp 15 lần; từ PhoBERT lên M6 tăng 3,3 điểm trên ViAN
   vì các mô hình yếu hơn thường cùng sai; E4 tăng nhẹ trên ViNLI (72,3 so với 70,9).
 - **Khử mẹo trùng từ (PoE, W7-01):** PhoBERT S1 huấn luyện kèm mô hình mẹo 5 đặc trưng bề mặt. ViANLI: macro-F1 27,6 → 32,1 (p = 0,004), nhóm câu trùng nhiều từ
   21,3 → 27,2%; XNLI giảm 0,7 điểm (76,7 → 76,0); ViNLI không đổi (70,8 → 70,6, p = 0,80). Vẫn dưới mức ngẫu nhiên: khử mẹo giảm được nhưng không thay được dữ liệu đối kháng.
+- **Khử mẹo + học chuyển tiếp (W7-04):** khởi tạo từ bản khử mẹo rồi học ViANLI (M4D S3) ngang PhoBERT S3 trên ViANLI (44,8 so với 44,6);
+  khử mẹo cả hai giai đoạn (M4P S3) giảm nhẹ ViANLI (43,1) nhưng tăng ViNLI lên 72,3% (+2,5 điểm, có ý nghĩa), nhóm câu trùng nhiều từ của ViNLI 54,7 → 64,0%.
+  Nghĩa là một phần điểm ViANLI đến từ mẹo của chính ViANLI; bỏ mẹo đó giúp tổng quát sang tiếng Việt gốc.
 - **M7 LLM:** zero-shot thua mô hình fine-tune (XNLI 63,0%, ViANLI 42,7%, lệch về *neutral*). Few-shot 6 ví dụ: ViANLI 45,9 ± 0,2% (ngang PhoBERT, p = 0,25;
   dưới M6 47,7%, p = 0,059), ViNLI 72,7 ± 1,0% (cao nhất nhóm), không cần huấn luyện nhưng dự đoán chậm hơn PhoBERT khoảng 150 lần.
 - **Bài học:** khử mẹo xác nhận nguyên nhân (mẹo trùng từ) nhưng chỉ sửa được một phần; cách cải thiện hiệu quả là kiến thức NLI có sẵn từ dữ liệu lớn và đa dạng (M6) hoặc mô hình ngôn ngữ lớn kèm vài ví dụ (M7), không phải ghép các mô hình đã có.
