@@ -73,7 +73,7 @@ Không giấu: M6 đã học khoảng 2,7 triệu cặp NLI nhiều ngôn ngữ 
 Tập test của nhóm không nằm trong dữ liệu đó. Kết quả: 47,7 ± 0,9% trên ViANLI, hơn PhoBERT 3,3 điểm (kiểm định t trên 3 seed: p = 0,049).
 
 **17. LLM (M7) có tốt hơn mô hình fine-tune không?**
-Zero-shot thì không (XNLI 63,0%, ViANLI 42,7%). Với 6 ví dụ trong prompt: ViANLI 45,9% (ngang PhoBERT, p = 0,25), ViNLI 72,7% (cao nhất nhóm),
+Zero-shot thì không (XNLI 63,0%, ViANLI 42,7%). Với 6 ví dụ trong prompt: ViANLI 45,9% (ngang PhoBERT, p = 0,25), ViNLI 72,7% (cao nhất trong các mô hình có dùng dữ liệu ViANLI; M6 chưa fine-tune đạt 74,1%),
 không cần huấn luyện. Đổi lại dự đoán chậm hơn PhoBERT khoảng 150 lần, và vẫn ít đoán contradiction.
 
 **18. Ensemble có giúp không?**

@@ -39,7 +39,7 @@ Số M7 đầy đủ (22/11): `docs/ket_qua_m7.md`. Cập nhật 29/11: mọi m�
   chậm hơn PhoBERT khoảng 3 lần khi dự đoán.
 - **M7:** không cần huấn luyện, chỉ cần viết prompt; đổi tác vụ dễ. Nhược: rất lớn (7,6 tỷ tham số), chậm nhất khi dự đoán (khoảng 0,26 giây mỗi cặp,
   chậm hơn PhoBERT khoảng 150 lần), lệch nhãn nặng (zero-shot đoán *neutral* cho 731/1.000 câu ViANLI), kém các mô hình fine-tune trên XNLI.
-  Few-shot 6 ví dụ giảm lệch nhãn (neutral còn 558–597/1.000) và kéo ViANLI lên 45,9%, ViNLI 72,7% (cao nhất nhóm), vẫn ít đoán contradiction (F1 31–35).
+  Few-shot 6 ví dụ giảm lệch nhãn (neutral còn 558–597/1.000) và kéo ViANLI lên 45,9%, ViNLI 72,7% (cao nhất trong các mô hình có dùng dữ liệu ViANLI; M6 chưa fine-tune đạt 74,1%), vẫn ít đoán contradiction (F1 31–35).
   M7 không dùng mẹo trùng từ của ViANLI: nhóm câu trùng ít từ chỉ đúng 38,6%, trong khi mô hình học ViANLI đạt 47–58% nhờ mẹo.
 
 **Kết luận của bảng:** độ chính xác tăng theo kích thước và lượng kiến thức có sẵn, nhưng không tuyến tính: từ M3 lên PhoBERT tăng 13 điểm trên XNLI
@@ -99,7 +99,7 @@ với chi phí gấp 15 lần; từ PhoBERT lên M6 tăng 3,3 điểm trên ViAN
   khử mẹo cả hai giai đoạn (M4P S3) giảm nhẹ ViANLI (43,1) nhưng tăng ViNLI lên 72,3% (+2,5 điểm, có ý nghĩa), nhóm câu trùng nhiều từ của ViNLI 54,7 → 64,0%.
   Nghĩa là một phần điểm ViANLI đến từ mẹo của chính ViANLI; bỏ mẹo đó giúp tổng quát sang tiếng Việt gốc.
 - **M7 LLM:** zero-shot thua mô hình fine-tune (XNLI 63,0%, ViANLI 42,7%, lệch về *neutral*). Few-shot 6 ví dụ: ViANLI 45,9 ± 0,2% (ngang PhoBERT, p = 0,25;
-  dưới M6 47,7%, p = 0,059), ViNLI 72,7 ± 1,0% (cao nhất nhóm), không cần huấn luyện nhưng dự đoán chậm hơn PhoBERT khoảng 150 lần.
+  dưới M6 47,7%, p = 0,059), ViNLI 72,7 ± 1,0% (cao nhất trong các mô hình có dùng dữ liệu ViANLI), không cần huấn luyện nhưng dự đoán chậm hơn PhoBERT khoảng 150 lần.
 - **Bài học:** khử mẹo xác nhận nguyên nhân (mẹo trùng từ) nhưng chỉ sửa được một phần; cách cải thiện hiệu quả là kiến thức NLI có sẵn từ dữ liệu lớn và đa dạng (M6) hoặc mô hình ngôn ngữ lớn kèm vài ví dụ (M7), không phải ghép các mô hình đã có.
 
 ---

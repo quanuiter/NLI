@@ -20,8 +20,8 @@ so với M6 p = 0,059 (M6 nhỉnh hơn nhưng chưa có ý nghĩa thống kê). 
 ## 2. Nhận xét
 
 - **Không huấn luyện mà ngang mô hình fine-tune.** Chỉ với 6 ví dụ, M7 đạt 45,9% trên ViANLI (ngang PhoBERT 44,4%, dưới M6 47,7%) và 72,7% trên ViNLI,
-  cao nhất nhóm (M6 70,9%). Điểm cực ổn định giữa các bộ ví dụ (± 0,2 trên ViANLI).
-- **Zero-shot thua rõ trên XNLI** (63,0% so với PhoBERT 77,1%): LLM tổng quát không tự biết cách gán nhãn của bộ dữ liệu.
+  cao nhất trong các mô hình có dùng dữ liệu ViANLI (M6 S2 70,9%; chỉ M6 chưa fine-tune đạt cao hơn, 74,1%). Điểm cực ổn định giữa các bộ ví dụ (± 0,2 trên ViANLI).
+- **Zero-shot thua rõ trên XNLI** (63,0% so với PhoBERT 76,6%): LLM tổng quát không tự biết cách gán nhãn của bộ dữ liệu.
 - **Lệch nhãn về "neutral" (đáp án B).** Zero-shot đoán neutral cho 731/1.000 câu ViANLI và 3.270/5.010 câu XNLI. Few-shot giảm còn 558–597/1.000,
   nhưng vẫn rất ít đoán contradiction (80–102/1.000, F1 contradiction 31–35). Mô hình chọn "có thể đúng hoặc sai" khi không chắc.
 - **M7 không dùng mẹo trùng từ của ViANLI.** Ở nhóm câu trùng ít từ (ViANLI, chủ yếu entailment), mô hình học ViANLI đạt 47–58% nhờ mẹo, M7 chỉ 27,0% (S0) và 38,6% (FS).

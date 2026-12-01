@@ -127,7 +127,7 @@ Nhận xét ngắn cho mục 4 (phân tích chi tiết ở mục 5):
   Khi kết hợp với học chuyển tiếp (S3): khử mẹo không tăng ViANLI (44,8% và 43,1% so với 44,6% của PhoBERT S3), nhưng khử mẹo ở cả hai giai đoạn
   tăng ViNLI lên 72,3 ± 0,5% (hơn PhoBERT S3 2,5 điểm, có ý nghĩa), chủ yếu ở câu trùng nhiều từ (54,7 → 64,0%).
 - **LLM không huấn luyện (M7):** zero-shot thua rõ (XNLI 63,0%, ViANLI 42,7%, lệch về *neutral*), nhưng chỉ cần 6 ví dụ đã đạt 45,9% trên ViANLI
-  (ngang PhoBERT, p = 0,25) và 72,7% trên ViNLI, cao nhất nhóm. Đổi lại, dự đoán chậm hơn PhoBERT khoảng 150 lần.
+  (ngang PhoBERT, p = 0,25) và 72,7% trên ViNLI, cao nhất trong các mô hình có dùng dữ liệu ViANLI (chỉ M6 chưa fine-tune đạt cao hơn: 74,1%). Đổi lại, dự đoán chậm hơn PhoBERT khoảng 150 lần.
 
 **Kiểm định chênh lệch trên từng câu.** Ngoài kiểm định t trên 3 seed, nhóm dùng bootstrap ghép cặp (10.000 lần lấy lại các câu test)
 và McNemar để biết chênh lệch nào không phải do may rủi chọn câu (`scripts/significance.py`, chi tiết `docs/kiem_dinh.md`).

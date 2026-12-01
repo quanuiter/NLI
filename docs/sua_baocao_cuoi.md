@@ -60,6 +60,7 @@ Câu "khớp với số liệu công bố trong khoảng 1–2 điểm" vẫn đ
 | ensemble không làm tăng độ chính xác trên ViANLI (46,7–47,1% so với 47,7% của M6 dùng riêng) | ensemble gần như không làm tăng độ chính xác trên ViANLI (46,3–48,5% so với 47,7 ± 0,9% của M6; chênh lệch nằm trong mức dao động giữa các seed) |
 | (72,6% so với 70,9%) | (72,3% so với 70,9%) |
 | ngang PhoBERT (p = 0,25) | ngang PhoBERT (p = 0,25; bootstrap cũng không phân biệt được) |
+| 72,7 ± 1,0% trên ViNLI, cao nhất trong các mô hình của nhóm | 72,7 ± 1,0% trên ViNLI, cao nhất trong các mô hình có dùng dữ liệu ViANLI (M6 chưa fine-tune đạt 74,1%, nên câu cũ sai) |
 
 **Thêm hướng thứ tư (khử mẹo, W7-01 và W7-04)**, số liệu ở `docs/ket_qua_khu_meo.md`:
 - PhoBERT S1 huấn luyện kèm mô hình mẹo 5 đặc trưng bề mặt (product of experts): ViANLI 28,0 → 32,8% (macro-F1 +4,5, p = 0,004), nhóm câu trùng nhiều từ 21,3 → 27,2%;
