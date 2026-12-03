@@ -1,6 +1,6 @@
 <div align="center">
 
-**ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH**
+**ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH**<br>
 **TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN**
 
 # SUY LUẬN NGÔN NGỮ TỰ NHIÊN TIẾNG VIỆT TRÊN XNLI-vi VÀ ViANLI
@@ -9,8 +9,8 @@
 
 Giảng viên hướng dẫn: TS. Nguyễn Trọng Chỉnh
 
-Nhóm sinh viên thực hiện:
-Ngô Nhật Quân – 23521258
+Nhóm sinh viên thực hiện:<br>
+Ngô Nhật Quân – 23521258<br>
 Trương Thanh Quang – 23521295
 
 TP. Hồ Chí Minh, năm 2026
@@ -18,8 +18,6 @@ TP. Hồ Chí Minh, năm 2026
 </div>
 
 ---
-
-> Bản Markdown của báo cáo, ghép từ bản Google Docs BaoCao_NLI (mục 1–3, 5, Kết luận, Tài liệu tham khảo) và bản nháp mục 4 (`docs/bao_cao_muc4.md`). Mọi số liệu truy về `results/`; đối chiếu bằng `python scripts/verify_report.py docs/BaoCao_NLI.md`.
 
 ## Mục lục
 
@@ -43,7 +41,7 @@ TP. Hồ Chí Minh, năm 2026
 - [4. Cài đặt và đánh giá](#4-cài-đặt-và-đánh-giá)
   - [4.1. Môi trường thực nghiệm](#41-môi-trường-thực-nghiệm)
   - [4.2. Dữ liệu và kịch bản](#42-dữ-liệu-và-kịch-bản)
-  - [4.3. Độ đo đánh giá](#43-độ-đo-đánh-giá)
+  - [4.3. Độ đo và kiểm định thống kê](#43-độ-đo-và-kiểm-định-thống-kê)
   - [4.4. Siêu tham số và cách chọn](#44-siêu-tham-số-và-cách-chọn)
   - [4.5. Kết quả chính](#45-kết-quả-chính)
   - [4.6. So sánh với số liệu công bố](#46-so-sánh-với-số-liệu-công-bố)
@@ -57,6 +55,7 @@ TP. Hồ Chí Minh, năm 2026
   - [5.6. Hạn chế và hướng phát triển](#56-hạn-chế-và-hướng-phát-triển)
 - [Kết luận](#kết-luận)
 - [Tài liệu tham khảo](#tài-liệu-tham-khảo)
+- [Phụ lục A. Tổ chức mã nguồn và tái lập kết quả](#phụ-lục-a-tổ-chức-mã-nguồn-và-tái-lập-kết-quả)
 
 ---
 
@@ -69,7 +68,7 @@ TP. Hồ Chí Minh, năm 2026
 | Dữ liệu | Thống kê mô tả (EDA), kiểm tra chất lượng dữ liệu | Khung code chung, tải và chuẩn hóa dữ liệu, tách từ, thêm ViNLI |
 | Phân tích thủ công 50 mẫu | Phân tích 25 mẫu ViANLI; gán nhãn độc lập mẫu XNLI | Phân tích 25 mẫu XNLI; gán nhãn độc lập mẫu ViANLI; bộ thẻ hiện tượng |
 | Mô hình | M0, M1, M1-h, ablation M1; chạy nhiều seed M2, M3; chạy M6, M7 | M2, M3, M4 PhoBERT, M5 XLM-R; code M6, M7; ensemble |
-| Thí nghiệm bổ sung | Chạy khử mẹo PhoBERT S1 và PhoBERT S1 thêm seed (W7-01) | Code khử mẹo; chạy thêm seed M2, M3, XLM-R (W7-02); khử mẹo kết hợp S3 (W7-04); kiểm định bootstrap, McNemar (W7-05) |
+| Thí nghiệm bổ sung | Chạy khử thiên lệch PhoBERT S1 và PhoBERT S1 thêm seed (W7-01) | Cài đặt khử thiên lệch; chạy thêm seed M2, M3, XLM-R (W7-02); khử thiên lệch kết hợp S3 (W7-04); kiểm định bootstrap, McNemar (W7-05) |
 | Phân tích lỗi | So sánh M1-h với M1, phân tích mô hình cổ điển | Phân tích lỗi PhoBERT, XLM-R |
 | Báo cáo | Mục 1, 2, 3, 5; ghép báo cáo | Mục 4; kiểm tra tái lập, đối chiếu số liệu |
 | Slide và thuyết trình | Slide phần A (bài toán, dữ liệu, mô hình cổ điển) | Slide phần B (mô hình nơron, kết quả) |
@@ -85,7 +84,7 @@ Theo định nghĩa được dùng khi xây dựng bộ dữ liệu SNLI [1], n�
 
 Như vậy, NLI có thể phát biểu dưới dạng bài toán phân loại ba lớp: cần tìm một hàm f(premise, hypothesis) → {entailment, neutral, contradiction}. Bài toán này gần với phân loại văn bản ở chương 1 của môn học. Điểm khác là đối tượng cần phân loại không phải một văn bản riêng lẻ mà là một cặp câu, nên mô hình phải xét được mối liên hệ giữa hai câu chứ không chỉ nội dung của từng câu. Bảng 1.1 minh họa ba nhãn bằng các mẫu lấy từ tập huấn luyện của ViANLI.
 
-***Bảng 1.1.**** Ví dụ ba nhãn NLI trong tập huấn luyện ViANLI*
+**Bảng 1.1.** *Ví dụ ba nhãn NLI trong tập huấn luyện ViANLI*
 
 | Nhãn | id | Premise  | Hypothesis  |
 |---|---|---|---|
@@ -113,7 +112,7 @@ Dấu vết của người gán nhãn (annotation artifacts). Khi tự viết hy
 
 Thách thức riêng của tiếng Việt. Dữ liệu NLI tiếng Việt gốc còn ít. Bộ XNLI tiếng Việt có tập huấn luyện được dịch máy từ tiếng Anh nên chứa nhiều câu dịch thiếu tự nhiên hoặc sai nghĩa: khi phân tích thủ công 25 mẫu XNLI, nhóm ghi nhận 13 mẫu có lỗi dịch. Bên cạnh đó, tiếng Việt viết theo âm tiết và một từ có thể gồm nhiều âm tiết (ví dụ "học sinh"), nên các mô hình như PhoBERT cần bước tách từ trước khi xử lý.
 
-Dữ liệu đối kháng (adversarial data). ViANLI được xây dựng bằng cách để người gán nhãn viết những cặp câu khiến các mô hình mạnh dự đoán sai. Do đó, mô hình tốt nhất được công bố trong bài ViANLI chỉ đạt 47,3% độ chính xác trên tập test ([2], Bảng 10), trong khi các mô hình này đạt khoảng 65–83% trên bộ ViNLI [6]. Khoảng cách này cho thấy các mô hình hiện nay vẫn chưa thực sự vững trước những câu được thiết kế để đánh lừa.
+Dữ liệu đối kháng (adversarial data). ViANLI được xây dựng bằng cách để người gán nhãn viết những cặp câu khiến các mô hình mạnh dự đoán sai. Do đó, mô hình tốt nhất được công bố trong bài ViANLI chỉ đạt 47,3% độ chính xác trên tập test ([2], Bảng 10), trong khi các mô hình này đạt khoảng 65–83% trên bộ ViNLI [6]. Khoảng cách này cho thấy các mô hình hiện nay vẫn chưa thực sự vững trước những mẫu đối kháng được thiết kế nhằm thử thách tính bền vững của mô hình.
 
 ### 1.4. Công trình liên quan
 
@@ -171,7 +170,7 @@ Ba kịch bản thí nghiệm sử dụng các bộ dữ liệu trên được t
 
 ### 2.2. Tiền xử lý và kiểm tra chất lượng dữ liệu
 
-Trước khi đưa vào mô hình, cả ba bộ dữ liệu được xử lý bằng cùng một hàm trong src/data.py để mọi mô hình dùng chung một phiên bản dữ liệu. Các bước gồm: (1) chuẩn hóa Unicode về dạng NFC, vì cùng một chữ có dấu trong tiếng Việt có thể được mã hóa theo hai cách khác nhau, khiến hai từ giống hệt nhau bị coi là khác nhau; (2) giải mã các ký tự HTML như " thành dấu ngoặc kép; (3) bỏ khoảng trắng thừa; (4) bỏ khoảng trắng đứng trước dấu câu. Bước cuối cần thiết vì khoảng 91% câu trong tập huấn luyện XNLI có dạng "từ ." (dấu câu tách rời khỏi từ), trong khi tập phát triển và tập kiểm tra gần như không có, nên nếu không xử lý thì dữ liệu huấn luyện và kiểm tra khác nhau về hình thức. Riêng với PhoBERT, câu còn được tách từ bằng VnCoreNLP, vì mô hình này được tiền huấn luyện trên văn bản đã tách từ.
+Trước khi đưa vào mô hình, cả ba bộ dữ liệu được xử lý bằng cùng một quy trình tiền xử lý để mọi mô hình dùng chung một phiên bản dữ liệu. Các bước gồm: (1) chuẩn hóa Unicode về dạng NFC, vì cùng một chữ có dấu trong tiếng Việt có thể được mã hóa theo hai cách khác nhau, khiến hai từ giống hệt nhau bị coi là khác nhau; (2) giải mã các ký tự HTML như " thành dấu ngoặc kép; (3) bỏ khoảng trắng thừa; (4) bỏ khoảng trắng đứng trước dấu câu. Bước cuối cần thiết vì khoảng 91% câu trong tập huấn luyện XNLI có dạng "từ ." (dấu câu tách rời khỏi từ), trong khi tập phát triển và tập kiểm tra gần như không có, nên nếu không xử lý thì dữ liệu huấn luyện và kiểm tra khác nhau về hình thức. Riêng với PhoBERT, câu còn được tách từ bằng VnCoreNLP, vì mô hình này được tiền huấn luyện trên văn bản đã tách từ.
 
 Nhóm cũng kiểm tra chất lượng dữ liệu, gồm các cặp câu trùng lặp, câu rỗng, lỗi mã hóa ký tự và trường hợp cùng một cặp câu xuất hiện ở cả tập huấn luyện lẫn tập kiểm tra. Kết quả và cách xử lý được tóm tắt ở Bảng 2.3.
 
@@ -179,7 +178,7 @@ Nhóm cũng kiểm tra chất lượng dữ liệu, gồm các cặp câu trùng
 
 | Loại lỗi  | Số lượng  | Cách xử lý  |
 |---|---|---|
-| Dấu cách trước dấu câu (XNLI train)  | Khoảng 91% câu  | Chuẩn hóa trong src/data.py  |
+| Dấu cách trước dấu câu (XNLI train)  | Khoảng 91% câu  | Chuẩn hóa ở bước tiền xử lý  |
 | Chưa chuẩn hóa Unicode NFC (ViANLI)  | Khoảng 1,7% câu  | Chuẩn hóa về NFC  |
 | Hai kiểu đặt dấu thanh (hóa / hoá)  | –  | Chuyển đổi khi tra word embedding  |
 | uid của ViANLI chứa mã nhãn  | 100% dev/test  | Không dùng làm đặc trưng; bỏ khỏi file gán nhãn độc lập  |
@@ -193,7 +192,7 @@ Nhóm cũng kiểm tra chất lượng dữ liệu, gồm các cặp câu trùng
 
 Trong quá trình kiểm tra, nhóm phát hiện hai đặc điểm của ViANLI cần lưu ý khi đánh giá. Thứ nhất, mã định danh uid của mỗi mẫu chứa mã nhãn mà người gán nhãn được yêu cầu tạo ra, và mã này trùng 100% với nhãn trên tập phát triển và tập kiểm tra. Vì vậy, nhóm không dùng uid làm đặc trưng và loại nó khỏi file dùng cho việc gán nhãn độc lập ở mục 2.4.
 
-Thứ hai, cách chia tập của ViANLI có một lỗ hổng. Có 963/1.000 cặp câu của tập phát triển và 956/1.000 cặp câu của tập kiểm tra có premise đã xuất hiện trong tập huấn luyện. Tuy nhiên, chỉ 5,0% (tập phát triển) và 4,5% (tập kiểm tra) trong số đó mang nhãn trùng với một nhãn mà premise này từng có trong tập huấn luyện. Nguyên nhân là người gán nhãn viết nhiều hypothesis với các nhãn khác nhau cho cùng một premise, rồi các cặp câu được chia sao cho nhãn ở tập phát triển và tập kiểm tra là nhãn "còn lại". Hệ quả là một mô hình học thuộc quan hệ "premise → nhãn" sẽ dự đoán gần như ngược. Đây là lý do mô hình Naive Bayes ở kịch bản S2 chỉ đạt macro-F1 0,08–0,13 trên tập phát triển, thấp hơn cả việc luôn đoán một nhãn (0,17), và cũng giải thích vì sao bỏ đặc trưng TF-IDF của premise lại giúp M1 tốt hơn (mục 3). Ngược lại, một mẹo không cần đọc hypothesis là "đoán nhãn mà premise đó chưa từng có trong tập huấn luyện" đạt độ chính xác 96,3% trên 564 cặp câu kiểm tra chỉ còn đúng một nhãn chưa xuất hiện. Nhóm không sử dụng mẹo này. Đặc điểm trên được nêu như một hạn chế của bộ dữ liệu và sẽ được thảo luận lại ở mục 5.
+Thứ hai, cách chia tập của ViANLI có một lỗ hổng. Có 963/1.000 cặp câu của tập phát triển và 956/1.000 cặp câu của tập kiểm tra có premise đã xuất hiện trong tập huấn luyện. Tuy nhiên, chỉ 5,0% (tập phát triển) và 4,5% (tập kiểm tra) trong số đó mang nhãn trùng với một nhãn mà premise này từng có trong tập huấn luyện. Nguyên nhân là người gán nhãn viết nhiều hypothesis với các nhãn khác nhau cho cùng một premise, rồi các cặp câu được chia sao cho nhãn ở tập phát triển và tập kiểm tra là nhãn "còn lại". Hệ quả là một mô hình học thuộc quan hệ "premise → nhãn" sẽ dự đoán gần như ngược. Đây là lý do mô hình Naive Bayes ở kịch bản S2 chỉ đạt macro-F1 0,08–0,13 trên tập phát triển, thấp hơn cả việc luôn đoán một nhãn (0,17), và cũng giải thích vì sao bỏ đặc trưng TF-IDF của premise lại giúp M1 tốt hơn (mục 3). Ngược lại, một heuristic không cần đọc hypothesis là "đoán nhãn mà premise đó chưa từng có trong tập huấn luyện" đạt độ chính xác 96,3% trên 564 cặp câu kiểm tra chỉ còn đúng một nhãn chưa xuất hiện. Nhóm không sử dụng heuristic này. Đặc điểm trên được nêu như một hạn chế của bộ dữ liệu và sẽ được thảo luận lại ở mục 5.
 
 ### 2.3. Thống kê mô tả
 
@@ -204,7 +203,7 @@ Về độ dài câu, premise của ba bộ dữ liệu dài tương đương nh
 ![Phân bố độ dài hypothesis](../results/figures/eda_do_dai.png)
 Hình 2.1. Phân bố độ dài hypothesis của ba bộ dữ liệu
 
-Đặc điểm quan trọng nhất là độ trùng lặp từ giữa premise và hypothesis, được đo bằng hệ số Jaccard trên tập âm tiết (Hình 2.2). Ở XNLI tiếng Việt và ViNLI, các cặp entailment có độ trùng lặp cao nhất (32,5% ở tập huấn luyện XNLI và 30,9% ở ViNLI), tức hypothesis thường lặp lại nhiều từ của premise. ViANLI thì ngược lại: các cặp entailment có độ trùng lặp thấp nhất (21,4% ở tập kiểm tra), còn neutral và contradiction cao hơn hẳn (33,5% và 30,6%), vì người viết ViANLI cố tình không lặp lại từ của premise để đánh lừa mô hình. Hệ quả là một mô hình học trên XNLI dễ học được quy luật "trùng nhiều từ thì là entailment", và quy luật này sẽ sai trên ViANLI. Mục 5 sẽ kiểm chứng nhận định này bằng kết quả của các mô hình. 
+Đặc điểm quan trọng nhất là độ trùng lặp từ giữa premise và hypothesis, được đo bằng hệ số Jaccard trên tập âm tiết (Hình 2.2). Ở XNLI tiếng Việt và ViNLI, các cặp entailment có độ trùng lặp cao nhất (32,5% ở tập huấn luyện XNLI và 30,9% ở ViNLI), tức hypothesis thường lặp lại nhiều từ của premise. ViANLI thì ngược lại: các cặp entailment có độ trùng lặp thấp nhất (21,4% ở tập kiểm tra), còn neutral và contradiction cao hơn hẳn (33,5% và 30,6%), vì người viết ViANLI chủ động tránh lặp lại từ của premise để mô hình không thể dựa vào độ trùng từ. Hệ quả là một mô hình học trên XNLI dễ học được quy luật "trùng nhiều từ thì là entailment", và quy luật này sẽ sai trên ViANLI. Mục 5 sẽ kiểm chứng nhận định này bằng kết quả của các mô hình. 
 
 ![Độ trùng lặp từ theo nhãn](../results/figures/eda_jaccard.png)
 **Hình 2.2.** *Độ trùng lặp từ giữa premise và hypothesis theo nhãn* 
@@ -216,7 +215,7 @@ Cuối cùng, Hình 2.3 so sánh tỉ lệ hypothesis có từ phủ định ("k
 
 ### 2.4. Phân tích thủ công 50 mẫu
 
-Để hiểu rõ đặc điểm và độ khó của dữ liệu, nhóm phân tích thủ công 50 mẫu. Các mẫu được chọn ngẫu nhiên phân tầng từ tập huấn luyện, không lấy từ tập kiểm tra để không ảnh hưởng đến việc đánh giá mô hình: 25 mẫu từ XNLI tiếng Việt và 25 mẫu từ ViANLI, mỗi bộ chia đều cho ba nhãn, với seed cố định để có thể tái lập (scripts/sample_manual.py). Quân phân tích các mẫu XNLI, Quang phân tích các mẫu ViANLI. Quy trình gồm hai bước. Ở bước thứ nhất, mỗi người tự gán nhãn cho các mẫu khi chưa biết nhãn gốc, sau đó đo mức đồng thuận với nhãn gốc bằng hệ số Cohen's kappa. Ở bước thứ hai, người phân tích xem nhãn gốc, gắn từ một đến ba thẻ hiện tượng ngôn ngữ cho mỗi mẫu và giải thích vì sao mẫu có nhãn đó. Bộ 11 thẻ hiện tượng được trình bày ở Bảng 2.4.
+Để hiểu rõ đặc điểm và độ khó của dữ liệu, nhóm phân tích thủ công 50 mẫu. Các mẫu được chọn ngẫu nhiên phân tầng từ tập huấn luyện, không lấy từ tập kiểm tra để không ảnh hưởng đến việc đánh giá mô hình: 25 mẫu từ XNLI tiếng Việt và 25 mẫu từ ViANLI, mỗi bộ chia đều cho ba nhãn, với seed cố định để có thể tái lập. Mỗi bộ do một tác giả phân tích chính và tác giả còn lại gán nhãn độc lập (phân công cụ thể ở Bảng 0.1). Quy trình gồm hai bước. Ở bước thứ nhất, mỗi người tự gán nhãn cho các mẫu khi chưa biết nhãn gốc, sau đó đo mức đồng thuận với nhãn gốc bằng hệ số Cohen's kappa. Ở bước thứ hai, người phân tích xem nhãn gốc, gắn từ một đến ba thẻ hiện tượng ngôn ngữ cho mỗi mẫu và giải thích vì sao mẫu có nhãn đó. Bộ 11 thẻ hiện tượng được trình bày ở Bảng 2.4.
 
 **Bảng 2.4.** *Bộ thẻ hiện tượng ngôn ngữ* 
 
@@ -243,6 +242,8 @@ Bảng 2.5 cho thấy mức đồng thuận giữa nhãn do nhóm tự gán và 
 | XNLI tiếng Việt  | Quân  | 12/25 (48%)  | 0,217  | Thấp  |
 | ViANLI  | Quang  | 11/25 (44%)  | 0,167  | Rất thấp  |
 
+Mức đồng thuận này cần được diễn giải thận trọng. Thứ nhất, κ ở đây đo độ khớp giữa nhãn của một người với nhãn gốc trên 25 mẫu mỗi bộ, nên khoảng tin cậy của κ rất rộng. Theo thang của Landis và Koch [24], giá trị của ViANLI (0,167) ở mức rất thấp (slight), giá trị của XNLI (0,217) vừa chạm ngưỡng mức thấp (fair). Thứ hai, có ít nhất ba nguyên nhân có thể góp phần: (1) hai tác giả chỉ dựa trên định nghĩa ba nhãn của SNLI [1], không có bước thống nhất hướng dẫn gán nhãn hay gán thử trước, trong khi người gán nhãn của các bộ dữ liệu gốc được hướng dẫn chi tiết; (2) nhãn gốc có nhiễu: trên XNLI, 9 trong 13 trường hợp bất đồng có lỗi dịch, tức câu tiếng Việt không còn đủ căn cứ cho nhãn gốc; (3) khác biệt về mức độ chặt chẽ khi suy luận: trên ViANLI, tác giả gán nhãn thường không chấp nhận các suy luận dựa trên kiến thức phổ thông mà người xây dựng bộ dữ liệu coi là hiển nhiên. Để so sánh, SNLI báo cáo hệ số Fleiss κ khoảng 0,70 giữa các người gán nhãn đã được hướng dẫn [1]. Do cỡ mẫu nhỏ, phân tích 50 mẫu được xem là khảo sát định tính ban đầu (case study) nhằm định hướng phân tích lỗi ở mục 5, không nhằm ước lượng tỉ lệ các hiện tượng trên toàn bộ phân phối dữ liệu; các tỉ lệ như 13/25 mẫu có lỗi dịch chỉ mang tính minh họa.
+
 Tần suất các thẻ hiện tượng được tổng hợp ở Bảng 2.6. Hai bộ dữ liệu có đặc điểm khác nhau rõ rệt. Ở XNLI, thẻ phổ biến nhất là TRANS (13/25 mẫu), tức hơn một nửa số mẫu có lỗi dịch, tiếp theo là SPEC (8) và PARA (7). Ở ViANLI, không có lỗi dịch nhưng các hiện tượng đòi hỏi suy luận xuất hiện nhiều hơn hẳn: QUANT (6), WORLD (5), NUM (4) và ROLE (4), trong khi NUM không xuất hiện ở XNLI và ROLE chỉ xuất hiện một lần. 
 
 **Bảng 2.6.** *Tần suất thẻ hiện tượng theo bộ dữ liệu và theo nhãn gốc (50 mẫu)* 
@@ -261,7 +262,7 @@ Tần suất các thẻ hiện tượng được tổng hợp ở Bảng 2.6. Ha
 | COREF  | 0 | 1 | 1 | 0 | 0 |
 | TRANS  | 0 | 13 | 6 | 3 | 4 |
 
-Bảng 2.7 trình bày bốn mẫu tiêu biểu. Hai mẫu XNLI cho thấy lỗi dịch máy và chất lượng nhãn ảnh hưởng trực tiếp đến việc gán nhãn. Hai mẫu ViANLI cho thấy cách người viết tạo "bẫy" để đánh lừa mô hình: giữ lại gần hết từ ngữ của premise nhưng đổi vai thực thể, hoặc dùng con số ở đơn vị khác.
+Bảng 2.7 trình bày bốn mẫu tiêu biểu. Hai mẫu XNLI cho thấy lỗi dịch máy và chất lượng nhãn ảnh hưởng trực tiếp đến việc gán nhãn. Hai mẫu ViANLI cho thấy cách các mẫu đối kháng được xây dựng: giữ lại gần hết từ ngữ của premise nhưng đổi vai thực thể, hoặc dùng con số ở đơn vị khác.
 
 **Bảng 2.7.** *Một số mẫu tiêu biểu trong phân tích thủ công* 
 
@@ -419,82 +420,68 @@ Macro-F1. Macro-F1 là trung bình cộng F1 của ba nhãn: macro-F1 = (F1_enta
 
 Ma trận nhầm lẫn. Ma trận nhầm lẫn (confusion matrix) là bảng 3 × 3, trong đó hàng là nhãn thật, cột là nhãn dự đoán và mỗi ô là số mẫu tương ứng. Ma trận này cho biết mô hình hay nhầm nhãn nào thành nhãn nào, và được dùng cho phân tích lỗi ở mục 5.
 
-Nhiều lần chạy. Kết quả của mô hình nơron phụ thuộc vào khởi tạo ngẫu nhiên. Vì vậy, mọi mô hình nơron (M2–M6) ở mọi kịch bản được chạy với ba giá trị seed 42, 123 và 2024 và báo cáo trung bình ± độ lệch chuẩn. M0, M1 không phụ thuộc seed; M7 few-shot dùng 3 bộ ví dụ.Mọi kết quả được lưu tự động kèm cấu hình huấn luyện trong thư mục results/ để có thể đối chiếu và tái lập.
+Nhiều lần chạy. Kết quả của mô hình nơron phụ thuộc vào khởi tạo ngẫu nhiên. Vì vậy, mọi mô hình nơron (M2–M6) ở mọi kịch bản được chạy với ba giá trị seed 42, 123 và 2024 và báo cáo trung bình ± độ lệch chuẩn. M0, M1 không phụ thuộc seed; M7 few-shot dùng 3 bộ ví dụ. Mọi kết quả được lưu tự động kèm cấu hình huấn luyện để có thể đối chiếu và tái lập (Phụ lục A).
 
 ## 4. Cài đặt và đánh giá
 
 ### 4.1. Môi trường thực nghiệm
 
-Toàn bộ code viết bằng Python, dùng chung một khung cho mọi mô hình: đọc dữ liệu và tiền xử lý (`src/data.py`),
-tính độ đo và lưu kết quả (`src/evaluate.py`). Mỗi lần chạy lưu một file kết quả JSON gồm độ đo, cấu hình, thời gian chạy
-và một file dự đoán cho từng mẫu, nên mọi con số trong báo cáo đều truy lại được.
+Toàn bộ mô hình được cài đặt bằng Python trên một khung mã nguồn chung: cùng một bước đọc và tiền xử lý dữ liệu, cùng một hàm tính độ đo và lưu kết quả. Mỗi lần chạy sinh ra một bản ghi kết quả gồm độ đo, cấu hình, seed, thời gian chạy và dự đoán cho từng mẫu kiểm tra, nhờ đó mọi con số trong báo cáo đều truy vết được về lần chạy tương ứng (tổ chức mã nguồn ở Phụ lục A).
+
+**Bảng 4.1.** *Môi trường thực nghiệm*
 
 | Thành phần | Dùng cho | Chi tiết |
 |---|---|---|
-| Google Colab, GPU NVIDIA T4 (16 GB) | M3–M7 | Huấn luyện fp16 cho M4, M5, M6; M7 nạp 4-bit (NF4) |
-| CPU 4 nhân | M0, M1, M2 | Mô hình nhỏ, không cần GPU |
-| Thư viện | | PyTorch 2.14, Hugging Face Transformers 5.22, scikit-learn 1.6, Gensim 4.4 (fastText), bitsandbytes 0.50 (nạp LLM 4-bit), py_vncorenlp (tách từ). Phiên bản ghi trên Colab ngày 18/11; Colab tự cập nhật thư viện nên các lần chạy trước có thể khác bản phụ |
-| Mã nguồn | | github.com/quanuiter/NLI; dữ liệu đã xử lý, kết quả và checkpoint trên Google Drive của nhóm |
+| Google Colab, GPU NVIDIA T4 (16 GB) | M3–M7 | Huấn luyện với độ chính xác hỗn hợp fp16 cho M4, M5, M6; M7 được lượng tử hóa 4-bit (NF4) |
+| CPU 4 nhân | M0, M1, M2 | Các mô hình nhỏ, không cần GPU |
+| Thư viện | Toàn bộ | PyTorch 2.14, Hugging Face Transformers 5.22, scikit-learn 1.6, Gensim 4.4, bitsandbytes 0.50, py_vncorenlp |
 
-Để lấy phiên bản thư viện, chạy một ô trên Colab:
-`import torch, transformers, sklearn, gensim; print(torch.__version__, transformers.__version__, sklearn.__version__, gensim.__version__)`.
-
-**Tái lập:** mọi lần chạy cố định seed (`set_seed` cho random, NumPy, PyTorch). Tập con 100.000 cặp XNLI được chọn
-một lần (phân tầng theo nhãn, seed 42) và lưu lại để mọi mô hình dùng chung.
+Mọi lần chạy cố định seed cho các bộ sinh số ngẫu nhiên của Python, NumPy và PyTorch. Tập con 100.000 cặp câu XNLI được chọn một lần (lấy mẫu phân tầng theo nhãn, seed 42) và dùng chung cho mọi mô hình.
 
 ### 4.2. Dữ liệu và kịch bản
 
-Ba kịch bản (chi tiết ở mục 2 và 3.3):
+**Bảng 4.2.** *Dữ liệu huấn luyện, chọn mô hình và kiểm tra theo kịch bản*
 
 | Kịch bản | Huấn luyện | Chọn mô hình (dev) | Kiểm tra |
 |---|---|---|---|
 | S1 | XNLI tiếng Việt, 100.000 cặp | XNLI dev (2.490) | XNLI test (5.010), ViANLI test (1.000), ViNLI test (2.264) |
 | S2 | ViANLI train (8.012) | ViANLI dev (1.000) | ViANLI test, ViNLI test |
-| S3 | XNLI 100.000 cặp, rồi học tiếp ViANLI train | ViANLI dev | ViANLI test, ViNLI test |
+| S3 | XNLI 100.000 cặp, sau đó ViANLI train | ViANLI dev | ViANLI test, ViNLI test |
 
-Tập test không được dùng ở bất kỳ bước chọn siêu tham số hay chọn checkpoint nào.
+Tập kiểm tra không được dùng ở bất kỳ bước chọn siêu tham số hay chọn checkpoint nào; ViNLI chỉ được dùng để đánh giá. Như đã phân tích ở mục 2.2, cách chia tập của ViANLI khiến phần lớn premise của tập kiểm tra đã xuất hiện trong tập huấn luyện với nhãn khác. Nhóm không khai thác đặc điểm này ở bất kỳ mô hình nào, nhưng cần lưu ý khi diễn giải kết quả: mô hình ghi nhớ quan hệ premise – nhãn sẽ bị phạt trên tập phát triển và tập kiểm tra.
 
-**Lưu ý về cách chia của ViANLI:** 956/1.000 cặp test (963/1.000 cặp dev) có premise đã xuất hiện trong tập train,
-nhưng chỉ 4,5% cặp test có nhãn trùng với một nhãn đã gặp của cùng premise đó trong train. Nói cách khác, cùng một premise
-được người viết đối kháng dùng để tạo các hypothesis khác nhau, và các hypothesis đó được chia vào train, dev, test với nhãn khác nhau.
-Một luật "đoán nhãn chưa từng gặp với premise này" đúng 96,3% trên 564 cặp test mà premise chỉ còn đúng 1 nhãn chưa gặp trong train. Nhóm **không** dùng
-thông tin này ở bất kỳ mô hình nào, nhưng nó ảnh hưởng đến cách đọc kết quả (mục 5): mô hình học thuộc premise sẽ bị phạt
-trên dev/test, điển hình là Naive Bayes ở S2 chỉ đạt macro-F1 0,08–0,13 trên dev. Chi tiết: `docs/phan_tich_loi_transformer.md`, mục (f).
+### 4.3. Độ đo và kiểm định thống kê
 
-### 4.3. Độ đo đánh giá
+Với mỗi nhãn c, gọi TP_c là số mẫu nhãn c được dự đoán đúng, FP_c là số mẫu nhãn khác bị dự đoán thành c, FN_c là số mẫu nhãn c bị dự đoán thành nhãn khác. Khi đó:
 
-Với mỗi nhãn c, gọi TP_c là số mẫu nhãn c được đoán đúng, FP_c là số mẫu nhãn khác bị đoán thành c, FN_c là số mẫu nhãn c bị đoán thành nhãn khác:
+- Precision_c = TP_c / (TP_c + FP_c); Recall_c = TP_c / (TP_c + FN_c); F1_c = 2 · Precision_c · Recall_c / (Precision_c + Recall_c).
+- Macro-F1 = (F1_entailment + F1_neutral + F1_contradiction) / 3; Accuracy = số mẫu dự đoán đúng / tổng số mẫu.
 
-    Precision_c = TP_c / (TP_c + FP_c)      Recall_c = TP_c / (TP_c + FN_c)
-    F1_c = 2 · Precision_c · Recall_c / (Precision_c + Recall_c)
-    Macro-F1 = (F1_entailment + F1_neutral + F1_contradiction) / 3
-    Accuracy = số mẫu đoán đúng / tổng số mẫu
+Macro-F1 là độ đo chính vì coi ba nhãn có vai trò ngang nhau: một mô hình chỉ dự đoán một nhãn vẫn đạt accuracy khoảng 33% nhưng macro-F1 chỉ khoảng 17%. Accuracy được báo cáo song song để so sánh với các công bố trước.
 
-- **Độ đo chính là macro-F1**, vì nó coi 3 nhãn quan trọng như nhau. Một mô hình chỉ đoán một nhãn vẫn có accuracy 33%
-  nhưng macro-F1 chỉ khoảng 17%. Báo cáo cả accuracy để so với số liệu công bố (các bài báo thường chỉ báo accuracy).
-- **Confusion matrix** (hàng là nhãn thật, cột là nhãn dự đoán) dùng để phân tích lỗi ở mục 5.
-- **Nhiều seed:** mọi mô hình nơron (M2–M6) ở mọi kịch bản chạy 3 seed (42, 123, 2024), báo cáo trung bình ± độ lệch chuẩn.
-  M0, M1, M1-h không phụ thuộc seed; M7 dùng 3 bộ ví dụ few-shot.
+Mọi mô hình nơron (M2–M6) được chạy với ba seed (42, 123, 2024) và báo cáo dạng trung bình ± độ lệch chuẩn; M7 few-shot dùng ba bộ ví dụ khác nhau; M0 và M1 không phụ thuộc seed. Để đánh giá một chênh lệch có ý nghĩa thống kê hay không, nhóm dùng ba kiểm định bổ sung cho nhau: kiểm định t Welch trên kết quả của ba seed; bootstrap ghép cặp trên từng mẫu kiểm tra (10.000 lần lấy mẫu lại, báo khoảng tin cậy 95% của chênh lệch); và kiểm định McNemar trên lần chạy seed 42 của hai mô hình.
 
 ### 4.4. Siêu tham số và cách chọn
 
-Mọi siêu tham số được chọn theo macro-F1 trên tập dev. Kết quả thử từng cấu hình lưu trong `results/analysis/`.
+Mọi siêu tham số được chọn theo macro-F1 trên tập phát triển của kịch bản tương ứng.
 
-| Mô hình | Siêu tham số chọn | Cách chọn | Nguồn |
-|---|---|---|---|
-| M0 | Nhãn đa số của tập train: S1 contradiction, S2 neutral (các nhãn gần như cân bằng nên chọn nhãn nào cũng cho accuracy ≈ 33%) | – | `M0_*.json` (trường `config`) |
-| M1 | Logistic Regression; S1: C = 0,1, S2: C = 0,01. Đặc trưng: TF-IDF 1–2-gram riêng cho premise và hypothesis (min_df 2, sublinear tf) + 5 đặc trưng so sánh (tỉ lệ từ trùng, số từ phủ định ở P và ở H, chênh lệch độ dài / 50, H có số mới) | Lưới 7 cấu hình trên dev (LR: C ∈ {0,01; 0,1; 1; 10}, Naive Bayes: alpha ∈ {0,1; 0,5; 1}); LR thắng ở cả hai kịch bản (dev 0,593 ở S1, 0,387 ở S2). Bỏ từng nhóm đặc trưng: bỏ tỉ lệ từ trùng làm dev giảm 5,4 điểm (S1) và 7,9 điểm (S2) | `m1_chon_sieu_tham_so.csv`, `m1_ablation.csv` |
-| M1-h | Logistic Regression chỉ trên TF-IDF của hypothesis, C = 1 | Lưới C ∈ {0,1; 1; 10} trên dev | `M1h_*.json` |
-| M2 | 2 lớp ẩn × 512, dropout 0,5, Adam lr 3·10⁻⁴, batch 128, dừng sớm (patience 3) | Lưới 16 cấu hình trên dev S2, kiểm tra lại 3 seed | `m2_tuning_S2.json` |
-| M3 | BiLSTM 128 mỗi chiều, FFNN 512, dropout 0,3, embedding đóng băng, Adam lr 10⁻³, batch 64 | Lưới 8 cấu hình trên dev S2 (kiểm tra lại 3 seed), thử đóng băng embedding trên dev S1 | `m3_tuning_S2.json`, `m3_seedcheck_S2.json`, `m3_tuning_S1.json` |
-| M6 | Bắt đầu từ `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7` (đã học NLI), giữ lớp phân loại có sẵn. S2: cấu hình B như M4 (lr 10⁻⁵, batch 16, 7 epoch, dropout lớp phân loại 0,4) | So A và B trên dev S2: 0,507 và 0,511 | `M6_tuning_S2_seed42.json` |
-| M7 | `Qwen/Qwen2.5-7B-Instruct` 4-bit, không huấn luyện. Prompt trắc nghiệm A/B/C cố định (`src/llm.py`, phiên bản v1); zero-shot và few-shot 6 ví dụ (2 mỗi nhãn) từ ViANLI train | Prompt và k cố định trước, không thử trên test; 3 bộ ví dụ (seed 42, 123, 2024) | `M7_*.json` (trường `demo_ids`) |
-| M4, M5 | S1: lr 2·10⁻⁵, batch 32, 3 epoch. S2, S3: lr 10⁻⁵, batch 16, 7 epoch, dropout lớp phân loại 0,4. AdamW, weight decay 0,01, warmup 10%, tối đa 256 token | So 2 cấu hình trên dev S2 (0,444 và 0,448); S1 dùng cấu hình ngắn vì 100.000 cặp | `M4_tuning_S2_seed42.json`, `token_lengths.json` |
+**Bảng 4.3.** *Siêu tham số được chọn*
+
+| Mô hình | Siêu tham số chọn | Cách chọn |
+|---|---|---|
+| M0 | Nhãn đa số của tập train: S1 contradiction, S2 neutral (các nhãn gần như cân bằng nên chọn nhãn nào cũng cho accuracy ≈ 33%) | – |
+| M1 | Logistic Regression; S1: C = 0,1, S2: C = 0,01. Đặc trưng: TF-IDF 1–2-gram riêng cho premise và hypothesis (min_df 2, sublinear tf) + 5 đặc trưng so sánh (tỉ lệ từ trùng, số từ phủ định ở P và ở H, chênh lệch độ dài / 50, H có số mới) | Lưới 7 cấu hình trên dev (LR: C ∈ {0,01; 0,1; 1; 10}, Naive Bayes: alpha ∈ {0,1; 0,5; 1}); LR thắng ở cả hai kịch bản (dev 0,593 ở S1, 0,387 ở S2). Bỏ từng nhóm đặc trưng: bỏ tỉ lệ từ trùng làm dev giảm 5,4 điểm (S1) và 7,9 điểm (S2) |
+| M1-h | Logistic Regression chỉ trên TF-IDF của hypothesis, C = 1 | Lưới C ∈ {0,1; 1; 10} trên dev |
+| M2 | 2 lớp ẩn × 512, dropout 0,5, Adam lr 3·10⁻⁴, batch 128, dừng sớm (patience 3) | Lưới 16 cấu hình trên dev S2, kiểm tra lại 3 seed |
+| M3 | BiLSTM 128 mỗi chiều, FFNN 512, dropout 0,3, embedding đóng băng, Adam lr 10⁻³, batch 64 | Lưới 8 cấu hình trên dev S2 (kiểm tra lại 3 seed), thử đóng băng embedding trên dev S1 |
+| M4, M5 | S1: lr 2·10⁻⁵, batch 32, 3 epoch. S2, S3: lr 10⁻⁵, batch 16, 7 epoch, dropout lớp phân loại 0,4. AdamW, weight decay 0,01, warmup 10%, tối đa 256 token | So 2 cấu hình trên dev S2 (0,444 và 0,448); S1 dùng cấu hình ngắn vì 100.000 cặp |
+| M6 | Bắt đầu từ `MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7` (đã học NLI), giữ lớp phân loại có sẵn. S2: cấu hình B như M4 (lr 10⁻⁵, batch 16, 7 epoch, dropout lớp phân loại 0,4) | So A và B trên dev S2: 0,507 và 0,511 |
+| M7 | `Qwen/Qwen2.5-7B-Instruct` 4-bit, không huấn luyện. Prompt trắc nghiệm A/B/C cố định; zero-shot và few-shot 6 ví dụ (2 mỗi nhãn) từ ViANLI train | Prompt và k cố định trước, không thử trên test; 3 bộ ví dụ (seed 42, 123, 2024) |
+| M4P, M4D | Như PhoBERT (S1: cấu hình S1; S3: cấu hình S2/S3). Mô hình thiên lệch: Logistic Regression (C = 1) trên 5 đặc trưng so sánh của M1, học trên tập huấn luyện của từng giai đoạn; khi dự đoán chỉ dùng PhoBERT | Cố định trước theo Clark và cộng sự [22], không chỉnh theo tập kiểm tra |
 
 ### 4.5. Kết quả chính
 
-**Bảng 4.1 – Accuracy / macro-F1 (%) trên các tập test.** M2–M6: trung bình ± độ lệch chuẩn 3 seed.
-M6, M7 không có S1, S3; thay vào đó là S0 (không huấn luyện trên dữ liệu của nhóm), ghi ở cột S1 kèm dấu *. M7 few-shot (6 ví dụ ViANLI train, 3 bộ ví dụ) ghi ở cột S2 kèm dấu †.
+**Bảng 4.4.** *Accuracy / macro-F1 (%) trên các tập kiểm tra.* M2–M6: trung bình ± độ lệch chuẩn qua 3 seed. M6, M7 không có S1, S3; kết quả không huấn luyện trên dữ liệu của nhóm (S0) được đặt ở cột S1 kèm dấu *, kết quả M7 few-shot (6 ví dụ từ ViANLI train, 3 bộ ví dụ) đặt ở cột S2 kèm dấu †. Mức ngẫu nhiên: 33,3%.
 
 | Mô hình | S1 → XNLI | S1 → ViANLI | S1 → ViNLI | S2 → ViANLI | S2 → ViNLI | S3 → ViANLI | S3 → ViNLI |
 |---|---|---|---|---|---|---|---|
@@ -503,66 +490,49 @@ M6, M7 không có S1, S3; thay vào đó là S0 (không huấn luyện trên d�
 | M1-h (chỉ hypothesis) | 53,8 / 53,7 | 33,2 / 31,6 | 44,4 / 43,5 | 31,7 / 30,9 | 42,9 / 42,2 | – | – |
 | M2 embedding + FFNN | 53,3 ± 0,4 / 53,3 ± 0,4 | 27,2 ± 0,8 / 26,4 ± 1,3 | 47,7 ± 0,8 / 46,1 ± 0,8 | 37,0 ± 2,5 / 35,8 ± 1,7 | 33,7 ± 1,3 / 32,0 ± 2,0 | – | – |
 | M3 BiLSTM | 63,5 ± 0,3 / 63,4 ± 0,3 | 25,9 ± 0,3 / 24,6 ± 0,3 | 53,4 ± 0,8 / 52,2 ± 0,4 | 36,8 ± 2,8 / 36,1 ± 2,1 | 38,5 ± 1,3 / 37,4 ± 1,9 | – | – |
-| M4 PhoBERT-base | **76,6 ± 0,6 / 76,7 ± 0,7** | 28,0 ± 0,6 / 27,6 ± 0,5 | **71,2 ± 0,5 / 70,8 ± 0,5** | **44,4 ± 1,6 / 44,1 ± 1,7** | **54,4 ± 1,6 / 54,4 ± 1,5** | **44,6 ± 0,5 / 44,3 ± 0,5** | **69,9 ± 1,4 / 69,6 ± 1,5** |
+| M4 PhoBERT-base | 76,6 ± 0,6 / 76,7 ± 0,7 | 28,0 ± 0,6 / 27,6 ± 0,5 | 71,2 ± 0,5 / 70,8 ± 0,5 | 44,4 ± 1,6 / 44,1 ± 1,7 | 54,4 ± 1,6 / 54,4 ± 1,5 | 44,6 ± 0,5 / 44,3 ± 0,5 | 69,9 ± 1,4 / 69,6 ± 1,5 |
 | M5 XLM-R-base | 75,6 ± 0,6 / 75,6 ± 0,6 | 26,2 ± 0,7 / 25,8 ± 0,8 | 68,2 ± 0,3 / 67,7 ± 0,3 | 43,1 ± 0,4 / 37,1 ± 3,5 | 30,4 ± 2,1 / 24,6 ± 3,6 | 43,3 ± 1,4 / 42,8 ± 1,4 | 63,4 ± 1,2 / 63,2 ± 1,3 |
-| M6 mDeBERTa đã học NLI | 79,3 / 79,4* | 38,7 / 38,0* | 74,1 / 74,1* | **47,7 ± 0,9 / 47,7 ± 0,9** | **70,9 ± 0,5 / 70,8 ± 0,5** | – | – |
-| M7 Qwen2.5-7B (prompt) | 63,0 / 61,4* | 42,7 / 39,8* | 67,4 / 67,3* | 45,9 ± 0,2 / 44,0 ± 0,5† | **72,7 ± 1,0 / 72,7 ± 1,1**† | – | – |
+| M6 mDeBERTa đã học NLI | 79,3 / 79,4* | 38,7 / 38,0* | 74,1 / 74,1* | 47,7 ± 0,9 / 47,7 ± 0,9 | 70,9 ± 0,5 / 70,8 ± 0,5 | – | – |
+| M7 Qwen2.5-7B (prompt) | 63,0 / 61,4* | 42,7 / 39,8* | 67,4 / 67,3* | 45,9 ± 0,2 / 44,0 ± 0,5† | 72,7 ± 1,0 / 72,7 ± 1,1† | – | – |
+| M4P PhoBERT khử thiên lệch (PoE) | 76,0 ± 0,4 / 76,0 ± 0,4 | 32,8 ± 0,9 / 32,1 ± 0,9 | 71,0 ± 0,9 / 70,6 ± 0,9 | – | – | 43,1 ± 0,1 / 43,0 ± 0,1 | 72,3 ± 0,5 / 72,2 ± 0,5 |
+| M4D khử thiên lệch S1, rồi học ViANLI | – | – | – | – | – | 44,8 ± 0,2 / 44,7 ± 0,4 | 71,3 ± 0,8 / 71,1 ± 0,8 |
 | E3 ensemble (M4 + M5 + M6, S2) | – | – | – | 48,5 / 47,9 | 60,0 / 60,1 | – | – |
 | E4 ensemble (M4 S3 + M5 S3 + M6 S2) | – | – | – | – | – | 46,3 / 46,2 | 72,3 / 72,2 |
 
-Nguồn: `results/<mô hình>_<kịch bản>_<tập test>_seed<seed>.json`; bảng tổng hợp `results/summary_bang_acc.csv` (accuracy)
-và `results/summary_bang.csv` (macro-F1), tạo bằng `scripts/make_table.py`. Mức ngẫu nhiên: 33,3%.
-\* M6 S0: chưa fine-tune trên dữ liệu của nhóm. Ensemble: bỏ phiếu đa số, thành viên cố định trước khi xem test (`scripts/ensemble.py`);
-E1, E2 (bỏ phiếu 3 seed PhoBERT) gần như bằng trung bình từng seed nên không đưa vào bảng (xem `docs/ket_qua_m6.md`).
-
-**Hình 4.1 – So sánh accuracy các mô hình trên ViANLI test và ViNLI test** (vẽ bằng `scripts/plot_results.py`).
+Ensemble được tạo bằng bỏ phiếu đa số với thành viên cố định trước khi xem tập kiểm tra. E1, E2 (bỏ phiếu ba seed của PhoBERT) cho kết quả gần bằng trung bình từng seed nên không đưa vào bảng.
 
 ![So sánh accuracy các mô hình](../results/figures/so_sanh_mo_hinh.png)
 
-Nhận xét ngắn cho mục 4 (phân tích chi tiết ở mục 5):
-- Trên XNLI, các mô hình có học đều vượt xa M0 (33,3%), và PhoBERT tốt nhất (76,6%). M1 (59,1%) hơn M2 (53,3%):
-  lấy trung bình vector từ làm mất thông tin từ nào trùng giữa hai câu, còn M1 có sẵn đặc trưng này.
-- **M1-h chỉ nhìn hypothesis mà đạt 53,8% trên XNLI**, hơn M0 20 điểm: XNLI có lộ nhãn qua hypothesis.
-  Trên ViANLI, M1-h chỉ đạt 31,7% (≈ mức ngẫu nhiên), tức cách xây dựng đối kháng đã loại được kiểu lộ nhãn này.
-- Học trên XNLI thì **mọi mô hình đều thấp hơn mức ngẫu nhiên trên ViANLI** (M1 21,4%, các mô hình nơron 25,9–28,0%),
-  nhưng vẫn đạt 48–71% trên ViNLI.
-- Học trên ViANLI (S2), M1 đạt 45,1%, ngang PhoBERT (44,4%), nhưng chỉ đạt 27,9% trên ViNLI, thấp hơn M0.
-  PhoBERT S2 vẫn đạt 54,4% trên ViNLI. M1 học được mẹo riêng của ViANLI chứ không học được suy luận (phân tích ở mục 5).
-- Trên ViANLI, khoảng cách giữa các mô hình nhỏ: mô hình tốt nhất chỉ đạt khoảng 44–45%. Học trước trên XNLI (S3)
-  không tăng điểm ViANLI nhưng giữ được điểm ViNLI (PhoBERT 69,9% so với 54,4% ở S2).
-- **Cải thiện:** M6 (mDeBERTa đã học NLI trên khoảng 2,7 triệu cặp nhiều ngôn ngữ, có dữ liệu đối kháng ANLI) fine-tune thêm trên ViANLI
-  đạt 47,7 ± 0,9%, hơn PhoBERT 3,3 điểm (kiểm định t trên 3 seed: p = 0,049), và vẫn đạt 70,9% trên ViNLI.
-  Chưa fine-tune, M6 đã đạt 38,7% trên ViANLI, là mô hình duy nhất vượt mức ngẫu nhiên khi chưa học ViANLI.
-  Kết hợp M6 với PhoBERT, XLM-R: E3 đạt 48,5% trên ViANLI, chỉ hơn M6 0,8 điểm (trong mức dao động seed của M6), E4 không tăng;
-  hai mô hình yếu hơn thường cùng sai nên bỏ phiếu ít khi sửa được lỗi của M6.
-- **XLM-R S2 không ổn định:** 3 seed cho macro-F1 ViANLI 41,0 / 34,1 / 36,1; seed 123 không đoán đúng câu contradiction nào (F1 contradiction = 0).
-  Accuracy vẫn ổn định (43,1 ± 0,4) vì hai nhãn còn lại bù lại. Học trước trên XNLI (S3) khắc phục được: macro-F1 42,8 ± 1,4, F1 contradiction 36–40.
-- **Khử mẹo trùng từ (M4P):** huấn luyện PhoBERT S1 kèm một mô hình mẹo chỉ dùng 5 đặc trưng bề mặt (product of experts, `src/debias.py`).
-  ViANLI tăng từ 28,0 / 27,6 lên 32,8 ± 0,9 / 32,1 ± 0,9 (accuracy / macro-F1; kiểm định t: p = 0,004), XNLI giảm nhẹ (76,0 so với 76,6), ViNLI không đổi (71,0 so với 71,2).
-  Khử mẹo xác nhận PhoBERT S1 dựa vào mẹo trùng từ, nhưng vẫn dưới mức ngẫu nhiên trên ViANLI (chi tiết `docs/ket_qua_khu_meo.md`).
-  Khi kết hợp với học chuyển tiếp (S3): khử mẹo không tăng ViANLI (44,8% và 43,1% so với 44,6% của PhoBERT S3), nhưng khử mẹo ở cả hai giai đoạn
-  tăng ViNLI lên 72,3 ± 0,5% (hơn PhoBERT S3 2,5 điểm, có ý nghĩa), chủ yếu ở câu trùng nhiều từ (54,7 → 64,0%).
-- **LLM không huấn luyện (M7):** zero-shot thua rõ (XNLI 63,0%, ViANLI 42,7%, lệch về *neutral*), nhưng chỉ cần 6 ví dụ đã đạt 45,9% trên ViANLI
-  (ngang PhoBERT, p = 0,25) và 72,7% trên ViNLI, cao nhất trong các mô hình có dùng dữ liệu ViANLI (chỉ M6 chưa fine-tune đạt cao hơn: 74,1%). Đổi lại, dự đoán chậm hơn PhoBERT khoảng 150 lần.
+**Hình 4.1.** *So sánh accuracy các mô hình trên ViANLI test và ViNLI test.*
 
-**Kiểm định chênh lệch trên từng câu.** Ngoài kiểm định t trên 3 seed, nhóm dùng bootstrap ghép cặp (10.000 lần lấy lại các câu test)
-và McNemar để biết chênh lệch nào không phải do may rủi chọn câu (`scripts/significance.py`, chi tiết `docs/kiem_dinh.md`).
-Có ý nghĩa: PhoBERT > M3 > M2 trên XNLI; S3 > S2 và M6 > PhoBERT trên ViNLI (hơn 15 điểm); khử mẹo +4,8 điểm accuracy trên ViANLI (khoảng tin cậy 95%: 3,3 đến 6,3).
-M6 hơn PhoBERT trên ViANLI 3,3 điểm, khoảng tin cậy [0,1; 6,6]: có ý nghĩa nhưng sát ngưỡng. Không phân biệt được: M7 few-shot với PhoBERT S2,
-S3 với S2 trên ViANLI, E3/E4 với M6, M1 với PhoBERT S2 trên ViANLI. Với 1.000 câu test, chênh lệch dưới khoảng 3 điểm trên ViANLI không kết luận được.
+Trên XNLI, mọi mô hình có huấn luyện đều vượt xa mức ngẫu nhiên, trong đó PhoBERT đạt cao nhất (76,6%). M1 (59,1%) vượt M2 (53,3%) vì phép lấy trung bình vector từ làm mất thông tin về các từ trùng nhau giữa hai câu, trong khi M1 có sẵn đặc trưng này. M1-h, chỉ sử dụng hypothesis, vẫn đạt 53,8% trên XNLI, cao hơn M0 khoảng 20 điểm, cho thấy XNLI tồn tại hiện tượng lộ nhãn qua hypothesis; trên ViANLI, M1-h chỉ đạt 31,7%, xấp xỉ mức ngẫu nhiên.
+
+Khi huấn luyện trên XNLI (S1), mọi mô hình đều đạt dưới mức ngẫu nhiên trên ViANLI (21,4–28,0%), trong khi vẫn đạt 48–71% trên ViNLI. Khi huấn luyện trên ViANLI (S2), M1 đạt 45,1%, ngang PhoBERT (44,4%), nhưng hiệu năng của M1 suy giảm nghiêm trọng trên ViNLI (27,9%, thấp hơn M0), trong khi PhoBERT S2 vẫn đạt 54,4%. Điều này cho thấy M1 khai thác các tương quan bề mặt đặc thù của ViANLI thay vì học được khả năng suy luận (phân tích ở mục 5). Học chuyển tiếp (S3) không làm tăng kết quả trên ViANLI nhưng giữ được kết quả trên ViNLI (PhoBERT 69,9% so với 54,4% ở S2).
+
+Về các hướng cải thiện, M6 (mDeBERTa đã được huấn luyện trên khoảng 2,7 triệu cặp NLI đa ngữ, bao gồm dữ liệu đối kháng ANLI) sau khi tinh chỉnh trên ViANLI đạt 47,7 ± 0,9%, cao hơn PhoBERT 3,3 điểm; ngay cả khi chưa tinh chỉnh, M6 đã đạt 38,7%, là mô hình duy nhất vượt mức ngẫu nhiên trên ViANLI khi chưa học bộ này. Ensemble E3 đạt 48,5%, chỉ cao hơn M6 0,8 điểm, nằm trong mức dao động giữa các seed của M6. M7 không cần huấn luyện: ở chế độ zero-shot đạt 63,0% trên XNLI và 42,7% trên ViANLI, lệch nhiều về nhãn neutral; với 6 ví dụ, M7 đạt 45,9% trên ViANLI và 72,7% trên ViNLI, đổi lại thời gian dự đoán gấp khoảng 150 lần PhoBERT.
+
+XLM-R ở S2 kém ổn định: macro-F1 trên ViANLI của ba seed lần lượt là 41,0, 34,1 và 36,1, trong đó seed 123 không dự đoán đúng mẫu contradiction nào, trong khi accuracy vẫn ổn định (43,1 ± 0,4). Học chuyển tiếp (S3) khắc phục được hiện tượng này (macro-F1 42,8 ± 1,4).
+
+Thí nghiệm khử thiên lệch (M4P, product of experts) huấn luyện PhoBERT S1 kèm một mô hình thiên lệch chỉ dùng 5 đặc trưng bề mặt. Kết quả trên ViANLI tăng từ 28,0 / 27,6 lên 32,8 / 32,1 (accuracy / macro-F1; p = 0,004), XNLI giảm nhẹ (76,0 so với 76,6) và ViNLI không đổi (71,0 so với 71,2). Khi kết hợp với học chuyển tiếp, khử thiên lệch không làm tăng kết quả trên ViANLI (44,8% và 43,1% so với 44,6%), nhưng khử thiên lệch ở cả hai giai đoạn làm ViNLI tăng lên 72,3 ± 0,5%, chủ yếu ở nhóm câu có độ trùng từ cao (54,7% lên 64,0%).
+
+Kiểm định bootstrap trên từng mẫu cho thấy các chênh lệch sau có ý nghĩa thống kê: PhoBERT > M3 > M2 trên XNLI; S3 > S2 và M6 > PhoBERT trên ViNLI (trên 15 điểm); khử thiên lệch ở S1 tăng 4,8 điểm accuracy trên ViANLI (khoảng tin cậy 95%: 3,3 đến 6,3). Chênh lệch giữa M6 và PhoBERT trên ViANLI (3,3 điểm, khoảng tin cậy [0,1; 6,6]) có ý nghĩa nhưng sát ngưỡng. Không phân biệt được M7 few-shot với PhoBERT S2, S3 với S2 trên ViANLI, E3 và E4 với M6, cũng như M1 với PhoBERT S2 trên ViANLI. Với 1.000 mẫu kiểm tra, các chênh lệch dưới khoảng 3 điểm trên ViANLI chưa đủ cơ sở để kết luận.
 
 ### 4.6. So sánh với số liệu công bố
 
+**Bảng 4.5.** *So sánh với số liệu công bố (accuracy, %)*
+
 | Thiết lập | Nhóm | Công bố | Nguồn công bố | Ghi chú |
 |---|---|---|---|---|
-| PhoBERT-base, S2 → ViANLI | 44,4 ± 1,6 | 44,3 | ViANLI, Bảng 10 | Cùng thiết lập, so sánh trực tiếp được |
-| XLM-R-base, S2 → ViANLI | 43,1 ± 0,4 | 44,8 | ViANLI, Bảng 10 | Cùng thiết lập |
-| PhoBERT-base, S1 → XNLI | 76,6 ± 0,6 | 78,5 | PhoBERT, Bảng 3 | Bài báo dùng đủ 392.702 cặp, nhóm dùng 100.000 cặp |
-| XLM-R-base, S1 → XNLI | 75,6 ± 0,6 | 76,5 | XLM-R, Bảng 1 | Bài báo fine-tune trên tiếng Anh, nhóm fine-tune trên tiếng Việt |
+| PhoBERT-base, S2 → ViANLI | 44,4 ± 1,6 | 44,3 | [2], Bảng 10 | Cùng thiết lập |
+| XLM-R-base, S2 → ViANLI | 43,1 ± 0,4 | 44,8 | [2], Bảng 10 | Cùng thiết lập |
+| PhoBERT-base, S1 → XNLI | 76,6 ± 0,6 | 78,5 | [8], Bảng 3 | Bài báo dùng đủ 392.702 cặp, nhóm dùng 100.000 cặp |
+| XLM-R-base, S1 → XNLI | 75,6 ± 0,6 | 76,5 | [9], Bảng 1 | Bài báo tinh chỉnh trên tiếng Anh, nhóm tinh chỉnh trên tiếng Việt |
 
-Kết quả của nhóm khớp với số công bố trong khoảng 1–2 điểm, tức nằm trong mức dao động giữa các seed. Đây là bằng chứng cách cài đặt đúng.
+Kết quả của nhóm khớp với số liệu công bố trong khoảng 1–2 điểm, xấp xỉ mức dao động giữa các seed, cho thấy cách cài đặt và đánh giá là đáng tin cậy.
 
 ### 4.7. Chi phí tính toán
+
+**Bảng 4.6.** *Số tham số và thời gian huấn luyện, dự đoán*
 
 | Mô hình | Số tham số | Thời gian huấn luyện S2 | Thời gian huấn luyện S1 | Dự đoán 1.000 cặp (ViANLI test) | Thiết bị |
 |---|---|---|---|---|---|
@@ -575,17 +545,9 @@ Kết quả của nhóm khớp với số công bố trong khoảng 1–2 điể
 | M6 mDeBERTa | 279 triệu | 21–36 phút (cấu hình B) | – (không chạy S1) | 5,6 giây | GPU T4 |
 | M7 Qwen2.5-7B | 7,6 tỷ (4-bit) | 0 (không huấn luyện) | 0 | 262 giây (zero-shot) | GPU T4 |
 
-Nguồn: trường `train_seconds`, `predict_seconds_vianli_test`, `n_params` trong file kết quả seed 42. File kết quả M0, M1
-không ghi thời gian, nên nhóm đo lại bằng cách chạy lại đúng code của notebook `02_m1.ipynb` trên CPU (dự đoán trùng 100%
-với file kết quả đã lưu). Thời gian M1 tính cả bước tạo đặc trưng TF-IDF; số tham số M1 = số trọng số của Logistic Regression
-(3 nhãn × số đặc trưng, cộng 3 hệ số chặn), phụ thuộc kích thước từ vựng nên khác nhau giữa S1 và S2.
-Thời gian M2 tính cả bước tính vector câu. Thời gian M3 trở đi đo trên GPU nên không so trực tiếp được với M2 (CPU).
+Thời gian được đo ở lần chạy seed 42; thời gian của M0, M1 được đo lại trên CPU với cùng mã nguồn (dự đoán trùng 100% với kết quả đã lưu). Thời gian M1 bao gồm bước tạo đặc trưng TF-IDF; số tham số của M1 là số trọng số của Logistic Regression nên phụ thuộc kích thước từ vựng. Thời gian M2 bao gồm bước tính vector câu; từ M3 trở đi đo trên GPU nên không so sánh trực tiếp được với M2.
 
-- M1 nhỏ và nhanh nhất trong các mô hình có học, huấn luyện trên ViANLI chưa tới 2 giây, mà ngang PhoBERT trên ViANLI test.
-  Nhưng M1 thua PhoBERT 18 điểm trên XNLI và 27 điểm trên ViNLI (S2), nên lợi thế này chỉ có trên ViANLI.
-- PhoBERT tốt hơn M3 khoảng 8 điểm trên ViANLI và 13 điểm trên XNLI, nhưng lớn gấp 15 lần và huấn luyện lâu gấp khoảng 15 lần.
-- XLM-R lớn gấp đôi PhoBERT, huấn luyện chậm hơn 37% (S1) đến 67% (S2), mà kết quả không tốt hơn.
-- Bảng này dùng lại cho bảng ưu/nhược điểm ở mục 5.
+M1 là mô hình có huấn luyện nhỏ và nhanh nhất, huấn luyện trên ViANLI dưới 2 giây và đạt kết quả ngang PhoBERT trên ViANLI, nhưng kém PhoBERT 17,5 điểm trên XNLI và 26,5 điểm trên ViNLI (S2). PhoBERT tốt hơn M3 khoảng 8 điểm trên ViANLI và 13 điểm trên XNLI, đổi lại số tham số và thời gian huấn luyện lớn gấp khoảng 15 lần. XLM-R có số tham số gấp đôi PhoBERT, huấn luyện chậm hơn 37% (S1) đến 67% (S2) nhưng không cho kết quả tốt hơn.
 
 ## 5. Nhận xét kết quả
 
@@ -619,7 +581,7 @@ Bảng 5.1. So sánh tổng hợp các mô hình (độ chính xác, %)
 | PhoBERT-base, S1, XNLI | 76,6 ± 0,6 | 78,5 | [8], Bảng 3 | Nhóm dùng 100.000 cặp, bài báo dùng đủ 392.702 cặp |
 | XLM-R-base, S1, XNLI | 75,6 ± 0,6 | 76,5 | [9], Bảng 1 | Bài báo tinh chỉnh trên tiếng Anh rồi đánh giá trên tiếng Việt; nhóm tinh chỉnh trên dữ liệu tiếng Việt dịch máy |
 
-Như Bảng 5.2 cho thấy, kết quả của nhóm khớp với số liệu công bố trong khoảng 1–2 điểm. Với PhoBERT trên ViANLI, hai kết quả gần như trùng nhau (44,4% so với 44,3%). Các chênh lệch còn lại có thể giải thích bằng lượng dữ liệu huấn luyện hoặc cách thiết lập khác nhau. Điều này cho thấy cách cài đặt và đánh giá của nhóm là đúng, và các nhận xét ở những phần sau, chẳng hạn mô hình học mẹo hay các mô hình ở S1 dưới mức ngẫu nhiên trên ViANLI, không phải do lỗi cài đặt. M6 đạt 47,7%, cao hơn mọi mô hình base trong bài ViANLI (44,3–44,8%), nhưng bài báo không có mô hình nào đã học NLI từ trước nên hai kết quả không so sánh trực tiếp được. 
+Như Bảng 5.2 cho thấy, kết quả của nhóm khớp với số liệu công bố trong khoảng 1–2 điểm. Với PhoBERT trên ViANLI, hai kết quả gần như trùng nhau (44,4% so với 44,3%). Các chênh lệch còn lại có thể giải thích bằng lượng dữ liệu huấn luyện hoặc cách thiết lập khác nhau. Điều này cho thấy cách cài đặt và đánh giá của nhóm là đúng, và các nhận xét ở những phần sau, chẳng hạn mô hình học tương quan bề mặt hay các mô hình ở S1 dưới mức ngẫu nhiên trên ViANLI, không phải do lỗi cài đặt. M6 đạt 47,7%, cao hơn mọi mô hình base trong bài ViANLI (44,3–44,8%), nhưng bài báo không có mô hình nào đã học NLI từ trước nên hai kết quả không so sánh trực tiếp được. 
 
 ### 5.3. Trả lời các câu hỏi nghiên cứu
 
@@ -675,27 +637,26 @@ Hướng thứ hai là kết hợp nhiều mô hình bằng cách bỏ phiếu �
 
 Hướng thứ ba là dùng mô hình ngôn ngữ lớn (M7) mà không huấn luyện. Khi không có ví dụ mẫu, M7 kém các mô hình được tinh chỉnh (63,0% trên XNLI, 42,7% trên ViANLI) và lệch nhiều về nhãn neutral. Khi được cho 6 ví dụ mẫu, M7 đạt 45,9 ± 0,2% trên ViANLI, ngang PhoBERT (p = 0,25; bootstrap cũng không phân biệt được), và 72,7 ± 1,0% trên ViNLI, cao nhất trong các mô hình có dùng dữ liệu ViANLI (M6 chưa tinh chỉnh đạt 74,1%). Đổi lại, M7 dự đoán chậm hơn PhoBERT khoảng 150 lần. Ngoài ra, M7 không dùng quy luật trùng từ của ViANLI: ở nhóm câu trùng ít từ, M7 chỉ đúng 38,6%, trong khi các mô hình học trên ViANLI đạt 47–58% ở nhóm này nhờ quy luật đó.
 
-Hướng thứ tư là khử mẹo: buộc mô hình bỏ quy luật trùng từ thay vì tìm cách tăng điểm trực tiếp. Khi huấn luyện PhoBERT ở S1, nhóm ghép thêm một mô hình mẹo chỉ dùng 5 đặc trưng bề mặt của M1 (product of experts). Mô hình mẹo hấp thụ những câu đoán được nhờ trùng từ, nên PhoBERT phải học từ các câu còn lại; khi dự đoán chỉ dùng PhoBERT. Kết quả trên ViANLI tăng từ 28,0% lên 32,8% (macro-F1 tăng 4,5 điểm, p = 0,004), riêng nhóm câu trùng nhiều từ tăng từ 21,3% lên 27,2%, trong khi XNLI chỉ giảm 0,6 điểm và ViNLI không đổi. Dù vậy, mô hình vẫn dưới mức ngẫu nhiên trên ViANLI. Khi kết hợp với học chuyển tiếp (S3), khử mẹo không làm tăng điểm trên ViANLI (44,8% và 43,1% so với 44,6% của PhoBERT S3). Tuy nhiên, khi khử mẹo ở cả hai giai đoạn, độ chính xác trên ViNLI tăng lên 72,3% (tăng 2,4 điểm, có ý nghĩa thống kê), chủ yếu ở nhóm câu trùng nhiều từ (từ 54,7% lên 64,0%).
+Hướng thứ tư là khử thiên lệch (debiasing): buộc mô hình bỏ quy luật trùng từ thay vì tìm cách tăng điểm trực tiếp. Khi huấn luyện PhoBERT ở S1, nhóm ghép thêm một mô hình thiên lệch chỉ dùng 5 đặc trưng bề mặt của M1 (product of experts). Mô hình thiên lệch hấp thụ những câu đoán được nhờ trùng từ, nên PhoBERT phải học từ các câu còn lại; khi dự đoán chỉ dùng PhoBERT. Kết quả trên ViANLI tăng từ 28,0% lên 32,8% (macro-F1 tăng 4,5 điểm, p = 0,004), riêng nhóm câu trùng nhiều từ tăng từ 21,3% lên 27,2%, trong khi XNLI chỉ giảm 0,6 điểm và ViNLI không đổi. Dù vậy, mô hình vẫn dưới mức ngẫu nhiên trên ViANLI. Khi kết hợp với học chuyển tiếp (S3), khử thiên lệch không làm tăng điểm trên ViANLI (44,8% và 43,1% so với 44,6% của PhoBERT S3). Tuy nhiên, khi khử thiên lệch ở cả hai giai đoạn, độ chính xác trên ViNLI tăng lên 72,3% (tăng 2,4 điểm, có ý nghĩa thống kê), chủ yếu ở nhóm câu trùng nhiều từ (từ 54,7% lên 64,0%).
 
-Từ bốn thử nghiệm trên, nhóm rút ra rằng cách cải thiện hiệu quả là tận dụng kiến thức NLI có sẵn từ dữ liệu lớn và đa dạng (M6), hoặc dùng mô hình ngôn ngữ lớn kèm một vài ví dụ (M7), chứ không phải ghép các mô hình đã có lại với nhau. Thí nghiệm khử mẹo còn xác nhận quy luật trùng từ là một nguyên nhân thật khiến mô hình học trên XNLI làm kém trên ViANLI. Bỏ mẹo giúp mô hình tổng quát tốt hơn sang văn bản tiếng Việt gốc, nhưng không thay được dữ liệu đối kháng.
+Từ bốn thử nghiệm trên, nhóm rút ra rằng cách cải thiện hiệu quả là tận dụng kiến thức NLI có sẵn từ dữ liệu lớn và đa dạng (M6), hoặc dùng mô hình ngôn ngữ lớn kèm một vài ví dụ (M7), chứ không phải ghép các mô hình đã có lại với nhau. Thí nghiệm khử thiên lệch còn xác nhận quy luật trùng từ là một nguyên nhân thật khiến mô hình học trên XNLI làm kém trên ViANLI. Loại bỏ tương quan này giúp mô hình tổng quát tốt hơn sang văn bản tiếng Việt gốc, nhưng không thay được dữ liệu đối kháng.
 
 ### 5.6. Hạn chế và hướng phát triển 
 
 Đồ án còn một số hạn chế. Thứ nhất, do giới hạn GPU trên Google Colab, nhóm chỉ dùng 100.000 trong 392.702 cặp câu huấn luyện của XNLI, nên kết quả ở kịch bản S1 có thể thấp hơn khi dùng toàn bộ dữ liệu. Thứ hai, mỗi mô hình chỉ chạy ba seed và tập kiểm tra ViANLI chỉ có 1.000 câu, nên các chênh lệch dưới khoảng 3 điểm trên ViANLI không kết luận được (kiểm định bootstrap). Thứ ba, các nhóm câu dùng trong phân tích lỗi (có phủ định, có số, độ trùng từ cao hay thấp) được gắn tự động bằng luật chứ chưa được gắn thủ công trên toàn bộ tập kiểm tra. Thứ tư, ViANLI có lỗ hổng trong cách chia dữ liệu (mục 2.2), nên các kết quả trên ViANLI cần được đọc kèm hạn chế này. Cuối cùng, M6 và M7 sử dụng kiến thức và dữ liệu từ bên ngoài, nên việc so sánh chúng với M1–M5 là so sánh cách tiếp cận chứ không chỉ so sánh kiến trúc mô hình.
 
-Từ các kết quả và hạn chế trên, nhóm đề xuất một số hướng phát triển. Một là khử mẹo mạnh hơn: nhóm đã thử product of experts với mô hình mẹo 5 đặc trưng (mục 5.5); có thể dùng mô hình mẹo học được hoặc huấn luyện lâu hơn (M4P S3 vẫn đang tăng ở epoch cuối). Hai là tăng lượng dữ liệu đối kháng tiếng Việt, ví dụ dùng mô hình ngôn ngữ lớn sinh thêm cặp câu rồi kiểm tra thủ công. Ba là tinh chỉnh mô hình ngôn ngữ lớn trên ViANLI bằng các kỹ thuật tiết kiệm tài nguyên như LoRA. Bốn là bổ sung khả năng tính toán (so sánh số, tính tuổi, đổi đơn vị) cho nhóm 53 câu mà mọi mô hình đều dự đoán sai, phần lớn trong số đó cần phép tính hoặc kiến thức nền.
+Từ các kết quả và hạn chế trên, nhóm đề xuất một số hướng phát triển. Một là khử thiên lệch mạnh hơn: nhóm đã thử product of experts với mô hình thiên lệch 5 đặc trưng (mục 5.5); có thể dùng mô hình thiên lệch học được hoặc huấn luyện lâu hơn (M4P S3 vẫn đang tăng ở epoch cuối). Hai là tăng lượng dữ liệu đối kháng tiếng Việt, ví dụ dùng mô hình ngôn ngữ lớn sinh thêm cặp câu rồi kiểm tra thủ công. Ba là tinh chỉnh mô hình ngôn ngữ lớn trên ViANLI bằng các kỹ thuật tiết kiệm tài nguyên như LoRA. Bốn là bổ sung khả năng tính toán (so sánh số, tính tuổi, đổi đơn vị) cho nhóm 53 câu mà mọi mô hình đều dự đoán sai, phần lớn trong số đó cần phép tính hoặc kiến thức nền.
 
 ## Kết luận
 
 Đồ án đã xây dựng và so sánh một loạt mô hình cho bài toán suy luận ngôn ngữ tự nhiên tiếng Việt, từ mô hình nhãn đa số, mô hình phân loại với đặc trưng thủ công, mô hình dùng word embedding, BiLSTM, đến các mô hình Transformer PhoBERT và XLM-R, cùng hai mô hình thử nghiệm thêm là mDeBERTa đã học NLI và mô hình ngôn ngữ lớn Qwen2.5. Các mô hình được huấn luyện trên XNLI tiếng Việt và ViANLI, rồi được đánh giá trên ba tập kiểm tra XNLI, ViANLI và ViNLI theo ba kịch bản. Bên cạnh đó, nhóm phân tích thủ công 50 mẫu để hiểu đặc điểm của dữ liệu.
 
-Kết quả cho thấy ba điểm chính. Thứ nhất, mô hình học trên dữ liệu dịch máy vẫn dùng tốt cho văn bản tiếng Việt gốc (PhoBERT đạt 71,2% trên ViNLI) nhưng thất bại trên dữ liệu đối kháng, thấp hơn cả mức đoán ngẫu nhiên trên ViANLI. Thứ hai, phần lớn hiệu năng trên ViANLI đến từ các quy luật bề mặt như độ trùng từ giữa hai câu, và các quy luật này đảo chiều giữa các bộ dữ liệu, nên một mô hình đạt điểm cao trên một bộ chưa chắc đã thật sự suy luận. Thí nghiệm khử mẹo cho thấy quy luật trùng từ là một nguyên nhân thật: bỏ mẹo giúp tăng điểm trên ViANLI ở kịch bản S1 và tăng điểm trên ViNLI ở kịch bản S3. Thứ ba, học chuyển tiếp từ XNLI giúp mô hình giữ được kiến thức chung nhưng không tăng điểm trên ViANLI; kết quả tốt nhất (47,7% với M6) chỉ đạt được khi tận dụng một lượng lớn dữ liệu NLI đa dạng, có cả dữ liệu đối kháng. Kết quả của nhóm khớp với số liệu công bố trong khoảng 1–2 điểm, cho thấy cách cài đặt và đánh giá là đáng tin cậy.
+Kết quả cho thấy ba điểm chính. Thứ nhất, mô hình học trên dữ liệu dịch máy vẫn dùng tốt cho văn bản tiếng Việt gốc (PhoBERT đạt 71,2% trên ViNLI) nhưng thất bại trên dữ liệu đối kháng, thấp hơn cả mức đoán ngẫu nhiên trên ViANLI. Thứ hai, phần lớn hiệu năng trên ViANLI đến từ các quy luật bề mặt như độ trùng từ giữa hai câu, và các quy luật này đảo chiều giữa các bộ dữ liệu, nên một mô hình đạt điểm cao trên một bộ chưa chắc đã thật sự suy luận. Thí nghiệm khử thiên lệch cho thấy quy luật trùng từ là một nguyên nhân thật: loại bỏ tương quan này giúp tăng điểm trên ViANLI ở kịch bản S1 và tăng điểm trên ViNLI ở kịch bản S3. Thứ ba, học chuyển tiếp từ XNLI giúp mô hình giữ được kiến thức chung nhưng không tăng điểm trên ViANLI; kết quả tốt nhất (47,7% với M6) chỉ đạt được khi tận dụng một lượng lớn dữ liệu NLI đa dạng, có cả dữ liệu đối kháng. Kết quả của nhóm khớp với số liệu công bố trong khoảng 1–2 điểm, cho thấy cách cài đặt và đánh giá là đáng tin cậy.
 
-Các hướng phát triển tiếp theo gồm khử mẹo mạnh hơn trong quá trình huấn luyện, tăng lượng dữ liệu đối kháng tiếng Việt, và bổ sung khả năng tính toán cũng như kiến thức nền cho nhóm câu mà mọi mô hình hiện tại đều dự đoán sai.
+Các hướng phát triển tiếp theo gồm khử thiên lệch mạnh hơn trong quá trình huấn luyện, tăng lượng dữ liệu đối kháng tiếng Việt, và bổ sung khả năng tính toán cũng như kiến thức nền cho nhóm câu mà mọi mô hình hiện tại đều dự đoán sai.
 
 ## Tài liệu tham khảo
 
-*Định dạng IEEE. Ghi đủ: SLP3 (Jurafsky & Martin), các bài ở docs/tom_tat_bai_bao.md, nguồn và giấy phép của 3 bộ dữ liệu.*
 
 [1] S. R. Bowman, G. Angeli, C. Potts, and C. D. Manning, "A large annotated corpus for learning natural language inference," in Proc. EMNLP, 2015.
 
@@ -737,8 +698,27 @@ Các hướng phát triển tiếp theo gồm khử mẹo mạnh hơn trong quá
 
 [20] Qwen Team, "Qwen2.5 technical report," arXiv:2412.15115, 2024.
 
-[21] D. Jurafsky and J. H. Martin, Speech and Language Processing, 3rd ed. draft, 2024. [Online]. Available:[ https://web.stanford.edu/~jurafsky/slp3/](https://web.stanford.edu/~jurafsky/slp3/) 
+[21] D. Jurafsky and J. H. Martin, Speech and Language Processing, 3rd ed. draft, 2024. [Online]. Available: [https://web.stanford.edu/~jurafsky/slp3/](https://web.stanford.edu/~jurafsky/slp3/) 
 
 [22] C. Clark, M. Yatskar, and L. Zettlemoyer, "Don't Take the Easy Way Out: Ensemble Based Methods for Avoiding Known Dataset Biases," in Proc. 2019 Conf. Empirical Methods in Natural Language Processing and 9th Int. Joint Conf. Natural Language Processing (EMNLP-IJCNLP), Hong Kong, China, 2019, pp. 4069–4082, doi: 10.18653/v1/D19-1418.
 
 [23] H. He, S. Zha, and H. Wang, "Unlearn Dataset Bias in Natural Language Inference by Fitting the Residual," in Proc. 2nd Workshop on Deep Learning Approaches for Low-Resource NLP (DeepLo 2019), Hong Kong, China, 2019, pp. 132–142, doi: 10.18653/v1/D19-6115.
+
+[24] J. R. Landis and G. G. Koch, "The Measurement of Observer Agreement for Categorical Data," Biometrics, vol. 33, no. 1, pp. 159–174, 1977, doi: 10.2307/2529310.
+
+## Phụ lục A. Tổ chức mã nguồn và tái lập kết quả
+
+Mã nguồn, dữ liệu đã xử lý và toàn bộ kết quả được lưu tại kho GitHub https://github.com/quanuiter/NLI. Mỗi con số trong báo cáo tương ứng với một bản ghi kết quả có cấu hình, seed và dự đoán cho từng mẫu.
+
+**Bảng A.1.** *Tổ chức mã nguồn*
+
+| Thành phần | Vị trí | Nội dung |
+|---|---|---|
+| Dữ liệu và tiền xử lý | `src/data.py`, `scripts/prepare_data.py`, `scripts/segment_data.py` | Tải ba bộ dữ liệu, chuẩn hóa Unicode NFC, tách từ cho PhoBERT, tập con 100.000 cặp XNLI |
+| Phân tích thủ công | `scripts/sample_manual.py`, `scripts/check_manual.py`, `data/manual/` | Chọn 50 mẫu, bộ thẻ hiện tượng, tính Cohen's kappa |
+| Mô hình | `src/m2.py`, `src/m3.py`, `src/transformer.py`, `src/debias.py`, `src/llm.py`, `notebooks/` | M1 (notebook 02), M2, M3, PhoBERT, XLM-R, mDeBERTa, khử thiên lệch, Qwen2.5 |
+| Đánh giá | `src/evaluate.py`, `scripts/make_table.py`, `scripts/error_analysis.py`, `scripts/significance.py`, `scripts/ensemble.py` | Độ đo, bảng tổng hợp, phân tích lỗi theo nhóm câu, kiểm định bootstrap và McNemar, ensemble |
+| Kết quả | `results/*.json`, `results/preds/`, `results/analysis/`, `results/figures/` | Bản ghi từng lần chạy, dự đoán từng mẫu, kết quả chọn siêu tham số, hình |
+| Kiểm tra tái lập | `scripts/verify_report.py` | Đối chiếu từng số trong bảng kết quả của báo cáo với các bản ghi kết quả |
+
+Các mô hình M0–M2 chạy được trên CPU; M3–M7 được huấn luyện trên Google Colab với GPU T4 theo các notebook đánh số 01–11. Việc chạy lại M0, M1 trên một máy khác cho dự đoán trùng với kết quả đã lưu, và toàn bộ số liệu trong Bảng 4.4 khớp với các bản ghi kết quả.
