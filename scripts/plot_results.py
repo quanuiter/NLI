@@ -19,8 +19,26 @@ import numpy as np
 
 from src.evaluate import RESULTS_DIR, summarize
 
-MODELS = [("M0", "M0"), ("M1", "M1"), ("M1h", "M1-h"), ("M2", "M2"), ("M3", "M3"), ("M4", "PhoBERT"), ("M4P", "PhoBERT khử mẹo"), ("M4D", "PhoBERT khử mẹo → S3"), ("M5", "XLM-R"), ("M6", "mDeBERTa"), ("M7", "Qwen2.5-7B")]
-SCENARIOS = [("S0", "S0: không huấn luyện (M6, M7 zero-shot)"), ("FS", "FS: M7 few-shot"), ("S1", "S1: học XNLI"), ("S2", "S2: học ViANLI"), ("S3", "S3: XNLI → ViANLI")]
+MODELS = [
+    ("M0", "Nhãn\nđa số"),
+    ("M1", "TF-IDF\n+ LR"),
+    ("M1h", "Chỉ\nhypothesis"),
+    ("M2", "fastText\n+ FFNN"),
+    ("M3", "BiLSTM"),
+    ("M4", "PhoBERT"),
+    ("M4P", "PhoBERT\n+ PoE"),
+    ("M4D", "PhoBERT\nPoE→S3"),
+    ("M5", "XLM-R"),
+    ("M6", "mDeBERTa\n-v3"),
+    ("M7", "Qwen2.5\n-7B"),
+]
+SCENARIOS = [
+    ("S0", "S0: không huấn luyện (mDeBERTa-v3, Qwen2.5-7B zero-shot)"),
+    ("FS", "FS: Qwen2.5-7B few-shot (6 ví dụ)"),
+    ("S1", "S1: học XNLI"),
+    ("S2", "S2: học ViANLI"),
+    ("S3", "S3: XNLI → ViANLI"),
+]
 COLORS = {"S0": "#8a6fd1", "FS": "#d4a017", "S1": "#2a78d6", "S2": "#eb6834", "S3": "#1baf7a"}   # bảng màu phân loại, đã kiểm tra khả năng phân biệt màu
 SURFACE, TEXT, TEXT2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 
@@ -28,7 +46,7 @@ SURFACE, TEXT, TEXT2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 def main():
     t = summarize()
     present = [(m, name) for m, name in MODELS if m in set(t["model"])]
-    fig, axes = plt.subplots(1, 2, figsize=(13.5, 4.6), sharey=True, facecolor=SURFACE)
+    fig, axes = plt.subplots(1, 2, figsize=(15.5, 5.2), sharey=True, facecolor=SURFACE)
     width = 0.26
     for ax, (test_set, title) in zip(axes, [("vianli_test", "ViANLI test (đối kháng)"),
                                             ("vinli_test", "ViNLI test (tiếng Việt gốc)")]):
@@ -40,14 +58,14 @@ def main():
                 if row.empty:
                     continue
                 mean, std = row["accuracy_mean"].iloc[0] * 100, row["accuracy_std"].iloc[0] * 100
-                slot = {"S0": 0, "FS": 1, "S1": 0, "S2": 1, "S3": 2}[sc]   # S0, FS chỉ có ở M6, M7: đứng ở chỗ của S1, S2
+                slot = {"S0": 0, "FS": 1, "S1": 0, "S2": 1, "S3": 2}[sc]   # S0, FS chỉ có ở mDeBERTa-v3, Qwen2.5-7B
                 xpos = x[i] + (slot - 1) * width
                 ax.bar(xpos, mean, width - 0.03, color=COLORS[sc], label=label if i == 0 or not ax.containers else None,
                        zorder=3)
                 if not np.isnan(std):
                     ax.errorbar(xpos, mean, yerr=std, color=TEXT, capsize=3, linewidth=1, zorder=4)
         ax.axhline(100 / 3, color=TEXT2, linestyle="--", linewidth=1, zorder=2)
-        ax.set_xticks(x, [name for _, name in present], color=TEXT)
+        ax.set_xticks(x, [name for _, name in present], color=TEXT, fontsize=8.0)
         ax.set_title(title, color=TEXT, fontsize=11)
         ax.set_ylim(0, 80)
         ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
@@ -62,9 +80,9 @@ def main():
     fig.legend(handles, [l for _, l in SCENARIOS] + ["mức ngẫu nhiên 33,3%"], loc="upper center", ncol=3,
                frameon=False, fontsize=9,
                labelcolor=TEXT, bbox_to_anchor=(0.5, 1.0))
-    fig.text(0.5, -0.02, "Mô hình nơron (M2–M6): trung bình ± độ lệch chuẩn qua các seed (42, 123, 2024); M7 few-shot: 3 bộ ví dụ; M0, M1 không phụ thuộc seed.",
+    fig.text(0.5, -0.02, "Các mô hình nơron (từ fastText + FFNN đến mDeBERTa-v3): trung bình ± độ lệch chuẩn qua 3 seed (42, 123, 2024); Qwen2.5-7B few-shot: 3 bộ ví dụ; nhãn đa số và TF-IDF + LR không phụ thuộc seed.",
              ha="center", fontsize=8, color=TEXT2)
-    fig.tight_layout(rect=(0, 0, 1, 0.88))
+    fig.tight_layout(rect=(0, 0.02, 1, 0.88))
     out = RESULTS_DIR / "figures" / "so_sanh_mo_hinh.png"
     fig.savefig(out, dpi=200, bbox_inches="tight", facecolor=SURFACE)
     print("Đã lưu", out)

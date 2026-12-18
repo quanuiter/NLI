@@ -16,8 +16,21 @@ from src.evaluate import summarize  # noqa: E402
 
 COLS = [("S1", "xnli_test"), ("S1", "vianli_test"), ("S1", "vinli_test"), ("S2", "vianli_test"), ("S2", "vinli_test"),
         ("S3", "vianli_test"), ("S3", "vinli_test")]
-ROWS = [("M0", "| M0"), ("M1", "| M1 "), ("M1h", "| M1-h"), ("M2", "| M2"), ("M3", "| M3"), ("M4", "| M4"),
-        ("M5", "| M5"), ("M6", "| M6"), ("M7", "| M7"), ("E3", "| E3"), ("E4", "| E4")]
+ROWS = [
+    ("M0", ("| Nhãn đa số |", "| M0")),
+    ("M1", ("| TF-IDF + LR |", "| M1 ")),
+    ("M1h", ("| Chỉ hypothesis", "| M1-h")),
+    ("M2", ("| fastText + FFNN |", "| M2")),
+    ("M3", ("| BiLSTM |", "| M3")),
+    ("M4", ("| PhoBERT-base |", "| M4")),
+    ("M5", ("| XLM-R-base |", "| M5")),
+    ("M6", ("| mDeBERTa-v3", "| M6")),
+    ("M7", ("| Qwen2.5-7B", "| M7")),
+    ("M4P", ("| PhoBERT + PoE", "| M4P")),
+    ("M4D", ("| PhoBERT (PoE S1", "| M4D")),
+    ("E3", ("| Ensemble (PhoBERT + XLM-R + mDeBERTa-v3, S2)", "| E3")),
+    ("E4", ("| Ensemble (PhoBERT S3 + XLM-R S3 + mDeBERTa-v3 S2)", "| E4")),
+]
 NUM = r"(\d+,\d)(?:\s*±\s*(\d+,\d))?"
 
 
@@ -26,12 +39,12 @@ def fmt(x):
 
 
 def main():
-    path = Path(sys.argv[1] if len(sys.argv) > 1 else "docs/bao_cao_muc4.md")
+    path = Path(sys.argv[1] if len(sys.argv) > 1 else "docs/BaoCao_NLI.md")
     lines = path.read_text(encoding="utf-8").splitlines()
     t = summarize().set_index(["model", "scenario", "test_set"])
     checked, bad = 0, []
-    for model, prefix in ROWS:
-        line = next((l for l in lines if l.startswith(prefix) and l.count("|") >= 9), None)
+    for model, prefixes in ROWS:
+        line = next((l for l in lines if l.startswith(prefixes) and l.count("|") >= 9), None)
         if line is None:
             bad.append(f"{model}: không thấy dòng trong bảng")
             continue

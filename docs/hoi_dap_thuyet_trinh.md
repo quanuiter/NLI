@@ -21,13 +21,14 @@ Neutral là "không đủ thông tin": hypothesis có thể đúng hoặc sai. M
 (thường gặp ở contradiction) hay trùng nhiều từ (thường gặp ở entailment). M7 (LLM) thì ngược lại: đoán neutral quá nhiều (731/1.000 câu ViANLI) khi không chắc.
 
 **5. Phân tích 50 mẫu thủ công cho thấy gì?**
-Mỗi người tự gán nhãn mẫu của người kia khi chưa xem nhãn gốc: kappa so với nhãn gốc thấp (XNLI 0,217; ViANLI 0,167), tức cả hai bộ đều khó với người.
-XNLI: lỗi dịch máy (`TRANS`) ở 13/25 mẫu, là nguyên nhân chính gây lệch (9/13 mẫu lệch). ViANLI: thẻ phổ biến là SPEC 7, QUANT 6, WORLD 5, NUM 4, ROLE 4.
+Sau khi chuẩn hóa hướng dẫn và cho cả hai thành viên gán mù độc lập đủ 50 mẫu xáo trộn (ẩn nguồn & đáp án), độ đồng thuận giữa hai người (IAA) đạt 32/50 (64,0%; κ = 0,464), đồng đều trên cả hai bộ (XNLI-vi: κ = 0,473; ViANLI: κ = 0,457).
+Khi đối chiếu nhãn gốc, XNLI-vi đạt 64,0% (Quân, κ = 0,453) và 68,0% (Quang, κ = 0,522), riêng 16 mẫu hai người đồng thuận khớp nhãn gốc tới 81,2% (κ = 0,716); lỗi dịch máy (`TRANS`, 13/25 mẫu) chiếm 5/9 ca lệch của Quân và 6/8 ca lệch của Quang (trên 12 mẫu không lỗi dịch, Quang đúng 83,3%).
+Ngược lại, trên ViANLI cả hai người cùng dừng ở 48,0% (κ = 0,209–0,219; đồng thuận chung 56,2%, κ = 0,333), phản ánh độ khó đối kháng cao với các thẻ SPEC 7, QUANT 6, WORLD 5, NUM 4, ROLE 4 — tương đồng với vùng 44–48% của các mô hình mạnh.
 XNLI có quy luật thẻ → nhãn rõ (PARA → entailment 11/11, SPEC → neutral 13/15), ViANLI thì không. Chi tiết: `docs/tong_hop_W2-04.md`.
 
-**6. Lỗ hổng chia dữ liệu ViANLI là gì? Nhóm có lợi dụng không?**
-95,6% cặp test có premise đã xuất hiện trong train, nhưng gần như luôn với nhãn khác. Luật "đoán nhãn chưa gặp với premise này" đúng 96,3% trên 564 cặp.
-Nhóm **không** dùng, chỉ báo cáo như một hạn chế; nó giải thích vì sao Naive Bayes S2 chỉ đạt macro-F1 0,08–0,13 trên dev (học thuộc premise thì đoán ngược).
+**6. Đặc điểm chia tập theo cặp câu của ViANLI (95,6% trùng premise) là gì? Nhóm có khai thác không?**
+95,6% cặp test có premise đã xuất hiện trong train, nhưng 95,5% mang nhãn khác — đây là đặc điểm thiết kế chia tập theo cặp câu nhằm kiểm tra khả năng phân biệt giả thuyết trên cùng ngữ cảnh (hạn chế học thuộc premise → nhãn).
+Nhóm **không** khai thác heuristic loại trừ nhãn; đặc điểm này cũng lý giải vì sao Naive Bayes S2 chỉ đạt macro-F1 0,08–0,13 trên dev (học thuộc premise sẽ dự đoán ngược).
 
 ## Mô hình
 
@@ -90,20 +91,20 @@ Kết quả 3 seed: ViANLI macro-F1 27,6 → 32,1 (p = 0,004), câu trùng nhi�
 Kết luận: mẹo trùng từ đúng là một nguyên nhân, nhưng khử mẹo vẫn chưa vượt mức ngẫu nhiên, cần dữ liệu đối kháng (S2, S3) hoặc kiến thức NLI có sẵn (M6).
 Kết hợp với S3 (khử mẹo ở cả hai giai đoạn): ViANLI không tăng (43,1 so với 44,6) nhưng ViNLI tăng lên 72,3% (+2,5 điểm), chủ yếu ở câu trùng nhiều từ: bỏ mẹo của ViANLI giúp tổng quát tốt hơn.
 
-**22. Vì sao ở S2, Naive Bayes chỉ đạt macro-F1 0,08–0,13 trên dev, trong khi Logistic Regression đạt 0,387?**
+**21. Vì sao ở S2, Naive Bayes chỉ đạt macro-F1 0,08–0,13 trên dev, trong khi Logistic Regression đạt 0,387?**
 Do lỗ hổng chia tập của ViANLI: 963/1.000 premise của dev đã có trong train, nhưng gần như luôn mang nhãn khác (nhãn "còn lại").
 Naive Bayes cộng log P(từ | nhãn) của mọi từ; premise dài và chiếm phần lớn số từ, nên dự đoán bị chi phối bởi việc premise đó từng đi với nhãn nào trong train,
 tức là bị đảo ngược một cách có hệ thống trên dev. Logistic Regression với điều chuẩn mạnh (C = 0,01) giữ trọng số các từ của premise nhỏ,
 và dựa nhiều hơn vào các đặc trưng so sánh hai câu (tỉ lệ trùng từ, phủ định), vốn không phụ thuộc premise cụ thể. Bằng chứng: bỏ TF-IDF của premise còn làm M1 tốt lên một chút (ablation),
 và heuristic "đoán nhãn chưa gặp" đúng 96,3%.
 
-**23. M6 đã học 2,7 triệu cặp NLI (có cả bản dịch ANLI đối kháng). So M6 với PhoBERT có công bằng không?**
+**22. M6 đã học 2,7 triệu cặp NLI (có cả bản dịch ANLI đối kháng). So M6 với PhoBERT có công bằng không?**
 Không công bằng nếu coi là so sánh kiến trúc, và nhóm nói rõ điều đó: M6 là so sánh *cách tiếp cận* (dùng kiến thức NLI có sẵn) chứ không phải "mô hình tốt hơn".
 Những gì nhóm kiểm soát được: tập test ViANLI, ViNLI và XNLI test không nằm trong dữ liệu huấn luyện của M6 (theo model card); M6 được fine-tune với đúng cấu hình,
 cùng dev, cùng 3 seed như PhoBERT. So sánh công bằng hơn là M6 chưa fine-tune (38,7% ViANLI) với PhoBERT S1 (28,0%): cả hai đều chưa thấy ViANLI.
 Kết luận rút ra là về giá trị của dữ liệu NLI lớn và đa dạng, không phải về kiến trúc DeBERTa. Ngoài ra chênh lệch trên ViANLI (3,3 điểm) chỉ vừa đủ ý nghĩa thống kê.
 
-**24. Product of Experts giảm phụ thuộc vào đặc trưng bề mặt như thế nào về mặt toán học? Vì sao ViANLI tăng mà vẫn dưới 33,3%?**
+**23. Product of Experts giảm phụ thuộc vào đặc trưng bề mặt như thế nào về mặt toán học? Vì sao ViANLI tăng mà vẫn dưới 33,3%?**
 Phân phối kết hợp khi huấn luyện: p(y) ∝ p_PhoBERT(y) · p_thiên lệch(y), tức softmax(z + log p_thiên lệch), với z là logits của PhoBERT và mô hình thiên lệch cố định.
 Loss = −log p(y*). Đạo hàm theo logits của PhoBERT: ∂L/∂z_k = p(k) − 1[k = y*]. Nếu mô hình thiên lệch đã gán xác suất cao cho nhãn đúng
 (mẫu "giải được bằng trùng từ"), p(y*) đã gần 1 nên gradient vào PhoBERT rất nhỏ; nếu mô hình thiên lệch sai, gradient lớn. PhoBERT vì vậy học chủ yếu từ các mẫu không giải được bằng đặc trưng bề mặt.
@@ -111,5 +112,5 @@ Khi dự đoán chỉ dùng PhoBERT. Vẫn dưới 33,3% vì: (1) mô hình thi�
 (2) khử thiên lệch chỉ bớt đi một nguồn sai, không bổ sung kiến thức mà XNLI không có, trong khi ViANLI được viết để đánh bại cả mô hình mạnh và đòi hỏi tính toán, kiến thức nền, đổi vai;
 (3) ViANLI có tương quan ngược với XNLI, nên phần thiên lệch còn sót lại vẫn kéo dự đoán về phía sai. Kết quả này cho thấy khử thiên lệch hữu ích nhưng không thay được dữ liệu đối kháng (S2, S3) hay kiến thức NLI có sẵn (M6).
 
-**25. Mỗi người làm phần nào?**
+**24. Mỗi người làm phần nào?**
 Theo bảng phân công trong báo cáo và sheet kế hoạch. Mỗi người chuẩn bị trả lời được cả phần của người kia ở mức ý chính.

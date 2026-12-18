@@ -81,3 +81,25 @@ Ma trận nhầm lẫn (dòng = nhãn gốc, cột = nhãn tự gán; C = contra
 
 - **ViANLI:** chấp nhận suy luận theo lẽ thường và kiến thức phổ thông (người đọc bình thường sẽ hiểu như vậy), không đòi tiền đề phải nói thẳng ra.
 - **XNLI (theo MultiNLI):** hai câu mô tả hai sự việc khác hẳn nhau về cùng một tình huống thì gán contradiction, không gán neutral.
+
+---
+
+## Cập nhật Vòng 2 — Gán nhãn mù độc lập 2 người × 50 mẫu (sau chuẩn hóa hướng dẫn)
+
+Nguồn số liệu: `python scripts/evaluate_manual_v2.py` trên dữ liệu tổng hợp `data/manual/gan_nhan_v2_tong_hop.csv` (cả Quân và Quang gán mù độc lập đủ 50/50 mẫu được xáo trộn riêng theo 2 thứ tự khác nhau, ẩn hoàn toàn nguồn `XNLI-vi`/`ViANLI`, mã `id` và nhãn gốc).
+
+### Bảng 1b – Độ đồng thuận giữa 2 người gán (IAA) và đối chiếu nhãn gốc (Vòng 2)
+
+| Đối chiếu | Tổng thể (50 mẫu) | XNLI-vi (25 mẫu) | ViANLI (25 mẫu) |
+|---|---|---|---|
+| **Quân vs Quang (IAA)** | **32/50 (64,0%), κ = 0,464** | 16/25 (64,0%), κ = 0,473 | 16/25 (64,0%), κ = 0,457 |
+| **Quân vs Nhãn gốc** | 28/50 (56,0%), κ = 0,331 | 16/25 (64,0%), κ = 0,453 | 12/25 (48,0%), κ = 0,209 |
+| **Quang vs Nhãn gốc** | 29/50 (58,0%), κ = 0,371 | 17/25 (68,0%), κ = 0,522 | 12/25 (48,0%), κ = 0,219 |
+| **Mẫu 2 người đồng thuận vs Nhãn gốc** | 22/32 (68,8%), κ = 0,525 | **13/16 (81,2%), κ = 0,716** | **9/16 (56,2%), κ = 0,333** |
+
+### Nhận xét chính từ Vòng 2
+
+1. **Tính nhất quán nội bộ cao (IAA ổn định):** Độ đồng thuận giữa 2 người đạt **64,0% (κ = 0,464)** và gần như tương đương nhau trên cả XNLI-vi (κ = 0,473) lẫn ViANLI (κ = 0,457).
+2. **XNLI-vi tăng mạnh sau chuẩn hóa, phần lệch chủ yếu do lỗi dịch (`TRANS`):** Độ khớp nhãn gốc tăng từ 48,0% (Vòng 1) lên **64,0% (Quân)** và **68,0% (Quang)**; khi hai người đồng thuận đạt **81,2% (13/16, κ = 0,716)**. Lỗi dịch máy chiếm 5/9 ca lệch của Quân và 6/8 ca lệch của Quang; trên 12 mẫu XNLI không có lỗi dịch, Quang đạt **10/12 (83,3%)** và Quân đạt **8/12 (66,7%)**. Trong 3 mẫu XNLI cả hai đồng thuận nhưng khác nhãn gốc, có 1 mẫu nghi sai nhãn (`stt 1`) và 2 mẫu lỗi dịch máy (`stt 5`, `stt 6`).
+3. **ViANLI giữ độ khó đối kháng cao ngay cả với 2 người đã chuẩn hóa:** Cả Quân và Quang đều dừng đúng ở **48,0%** (κ = 0,209 và 0,219), thấp hơn XNLI-vi 16–20 điểm ngay trong cùng một lượt gán mù; tập đồng thuận chung cũng chỉ khớp **9/16 (56,2%, κ = 0,333)**. 7 mẫu ViANLI hai người đồng ý với nhau nhưng khác nhãn gốc gồm 1 mẫu nghi sai nhãn gốc rõ rệt (`stt 40`) và 6 mẫu nằm trên ranh giới tinh vi giữa suy luận lẽ thường với biến đổi đối kháng về tên thực thể, thời thì hoặc phạm vi (`stt 32, 34, 41, 45, 48, 49`).
+

@@ -102,23 +102,12 @@ MATH = [
      "trung bình cộng F1 của ba nhãn:"
      + eq(r"\text{macro-F1}=\tfrac{1}{3}\left(\mathrm{F1}_{\text{entailment}}+\mathrm{F1}_{\text{neutral}}+\mathrm{F1}_{\text{contradiction}}\right).")),
     ("Ma trận nhầm lẫn (confusion matrix) là bảng 3 × 3", "Ma trận nhầm lẫn (confusion matrix) là bảng " + m(r"3\times 3")),
-    # 4.3
-    ("Với mỗi nhãn c, gọi TP_c là số mẫu nhãn c được dự đoán đúng, FP_c là số mẫu nhãn khác bị dự đoán thành c, FN_c là số mẫu nhãn c bị dự đoán thành nhãn khác. Khi đó:",
-     "Với mỗi nhãn " + m("c") + ", gọi " + m(r"\mathrm{TP}_c") + " là số mẫu nhãn " + m("c") + " được dự đoán đúng, "
-     + m(r"\mathrm{FP}_c") + " là số mẫu nhãn khác bị dự đoán thành " + m("c") + ", " + m(r"\mathrm{FN}_c")
-     + " là số mẫu nhãn " + m("c") + " bị dự đoán thành nhãn khác. Các độ đo được tính như ở mục 3.4:"),
-    ("- Precision_c = TP_c / (TP_c + FP_c); Recall_c = TP_c / (TP_c + FN_c); F1_c = 2 · Precision_c · Recall_c / (Precision_c + Recall_c).\n- Macro-F1 = (F1_entailment + F1_neutral + F1_contradiction) / 3; Accuracy = số mẫu dự đoán đúng / tổng số mẫu.",
-     raw(r"\begin{align*}\mathrm{Precision}_c&=\frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FP}_c}, &"
-         r"\mathrm{Recall}_c&=\frac{\mathrm{TP}_c}{\mathrm{TP}_c+\mathrm{FN}_c}, &"
-         r"\mathrm{F1}_c&=\frac{2\,\mathrm{Precision}_c\,\mathrm{Recall}_c}{\mathrm{Precision}_c+\mathrm{Recall}_c},\\"
-         r"\text{Macro-F1}&=\tfrac{1}{3}\textstyle\sum_{c}\mathrm{F1}_c, &"
-         r"\text{Accuracy}&=\frac{\text{số mẫu dự đoán đúng}}{\text{tổng số mẫu}}. &&\end{align*}")),
     # Lũy thừa
     ("3·10⁻⁴", m(r"3\cdot 10^{-4}")), ("2·10⁻⁵", m(r"2\cdot 10^{-5}")),
     ("10⁻⁵", m(r"10^{-5}")), ("10⁻³", m(r"10^{-3}")),
     ("1990 − 1984 = 6", m("1990-1984=6")), ("100% − 37% = 63%", m(r"100\%-37\%=63\%")),
     ("*SEM", raw("*SEM")),
-    ('ký tự HTML như " thành', raw(r"ký tự HTML như \texttt{\&quot;} thành")),
+    ('ký tự HTML như `&quot;` thành', raw(r"ký tự HTML như \texttt{\&quot;} thành")),
     ('có dạng "từ ."', raw(r"có dạng ``\texttt{từ .}''")),
     ("[u, v, |u − v|, u * v]", m(r"[\mathbf{u},\mathbf{v},|\mathbf{u}-\mathbf{v}|,\mathbf{u}*\mathbf{v}]")),
 ]
@@ -251,8 +240,9 @@ def table(lines, num, caption):
     tot = sum(wts.values())
     wts = {j: w * len(xs) / tot for j, w in wts.items()}
     spec = [rf">{{\raggedright\arraybackslash\hsize={wts[j]:.2f}\hsize}}X" if isx[j] else "l" for j in range(n)]
-    if land:  # cột đầu giữ nguyên độ rộng, các cột số căn giữa
-        spec = ["l"] + [r">{\centering\arraybackslash}X"] * (n - 1)
+    if land:  # cột đầu: cho phép xuống dòng ở bảng 4.4 có tên mô hình dài; các cột số căn giữa
+        col0 = r">{\raggedright\arraybackslash}p{4.6cm}" if num == "4.4" else "l"
+        spec = [col0] + [r">{\centering\arraybackslash}X"] * (n - 1)
         if num == "4.4":  # accuracy trên, macro-F1 dưới
             rows = [[c.replace(" / ", " /@@BR@@") if j else c for j, c in enumerate(r)] for r in rows]
     short, full = split_caption(caption) if caption else (None, None)
@@ -314,6 +304,9 @@ def main():
         first = b[0]
         text = " ".join(b)
         i += 1
+        if first.startswith("#### "):
+            out.append(f"\\subsubsection{{{inline(first[5:].strip())}}}\n")
+            continue
         if first.startswith("## ") or first.startswith("### "):
             title = first.lstrip("#").strip()
             in_refs = False
