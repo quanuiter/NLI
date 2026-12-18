@@ -112,5 +112,13 @@ Khi dự đoán chỉ dùng PhoBERT. Vẫn dưới 33,3% vì: (1) mô hình thi�
 (2) khử thiên lệch chỉ bớt đi một nguồn sai, không bổ sung kiến thức mà XNLI không có, trong khi ViANLI được viết để đánh bại cả mô hình mạnh và đòi hỏi tính toán, kiến thức nền, đổi vai;
 (3) ViANLI có tương quan ngược với XNLI, nên phần thiên lệch còn sót lại vẫn kéo dự đoán về phía sai. Kết quả này cho thấy khử thiên lệch hữu ích nhưng không thay được dữ liệu đối kháng (S2, S3) hay kiến thức NLI có sẵn (M6).
 
-**24. Mỗi người làm phần nào?**
+**24. Sao phải huấn luyện mô hình, trong khi có thể đưa prompt cho một LLM trên cloud phân tích trong vài phút?**
+Nhóm đã thử hướng này ở M7 (Qwen2.5-7B, chỉ dùng prompt, không huấn luyện); số liệu ở câu 17. Tóm lại: zero-shot thua PhoBERT 13,6 điểm trên XNLI (63,0% so với 76,6%) và lệch về neutral;
+6 ví dụ thì ngang PhoBERT trên ViANLI (45,9% so với 44,4%, p = 0,25) nhưng dự đoán chậm hơn khoảng 150 lần (262 giây so với 1,8 giây cho 1.000 cặp); M6 nhỏ hơn khoảng 27 lần lại cao nhất (47,7%).
+Ngoài độ chính xác còn bốn lý do: (1) chi phí và tốc độ khi chạy số lượng lớn (NLI thường là một bước trong hệ thống kiểm chứng tin, kiểm tra câu trả lời của chatbot);
+(2) dữ liệu không phải gửi ra ngoài; (3) tái lập được: mô hình cố định seed và trọng số, còn mô hình cloud có thể đổi phiên bản bất kỳ lúc nào;
+(4) XNLI, ViANLI công khai trên mạng nên LLM có thể đã thấy tập kiểm tra khi huấn luyện, khó biết điểm cao là do suy luận hay do nhớ. Mục tiêu đồ án là tìm hiểu mô hình học được gì từ dữ liệu (dịch máy, đối kháng, thiên lệch), điều mà một LLM dùng prompt không trả lời được.
+Hạn chế cần nói thẳng: nhóm mới thử LLM 7 tỷ tham số chạy được trên Colab, chưa thử các mô hình cloud lớn hơn; chúng có thể làm tốt hơn trên ViANLI, đây là hướng phát triển.
+
+**25. Mỗi người làm phần nào?**
 Theo bảng phân công trong báo cáo và sheet kế hoạch. Mỗi người chuẩn bị trả lời được cả phần của người kia ở mức ý chính.
