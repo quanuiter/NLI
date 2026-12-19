@@ -98,9 +98,9 @@ MATH = [
      + "Precision " + m(r"\mathrm{P}_k") + " cho biết trong các mẫu mô hình đoán là " + m("k")
      + ", bao nhiêu phần trăm đúng; recall " + m(r"\mathrm{R}_k") + " cho biết trong các mẫu thật sự thuộc " + m("k")
      + ", mô hình tìm ra được bao nhiêu phần trăm; " + m(r"\mathrm{F1}_k") + " là trung bình điều hòa của hai đại lượng trên."),
-    ("trung bình cộng F1 của ba nhãn: macro-F1 = (F1_entailment + F1_neutral + F1_contradiction) / 3.",
+    ("trung bình cộng F1 của ba nhãn: macro F1 = (F1_entailment + F1_neutral + F1_contradiction) / 3.",
      "trung bình cộng F1 của ba nhãn:"
-     + eq(r"\text{macro-F1}=\tfrac{1}{3}\left(\mathrm{F1}_{\text{entailment}}+\mathrm{F1}_{\text{neutral}}+\mathrm{F1}_{\text{contradiction}}\right).")),
+     + eq(r"\text{macro F1}=\tfrac{1}{3}\left(\mathrm{F1}_{\text{entailment}}+\mathrm{F1}_{\text{neutral}}+\mathrm{F1}_{\text{contradiction}}\right).")),
     ("Ma trận nhầm lẫn (confusion matrix) là bảng 3 × 3", "Ma trận nhầm lẫn (confusion matrix) là bảng " + m(r"3\times 3")),
     # Lũy thừa
     ("3·10⁻⁴", m(r"3\cdot 10^{-4}")), ("2·10⁻⁵", m(r"2\cdot 10^{-5}")),
@@ -139,7 +139,6 @@ UNICODE_TEX = r"""
 \newunicodechar{†}{\textsuperscript{\dag}}
 \newunicodechar{…}{\ldots}
 \newunicodechar{Ł}{\L}
-\newunicodechar{�}{\fbox{\scriptsize ?}}
 """
 
 ESC = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_",
@@ -180,8 +179,8 @@ def inline(s, cell=False):
             return f"{mo.group(1)}~\\ref{{{kind}:{key}}}" if key in LABELS[kind] else mo.group(0)
         return f
 
-    s = re.sub(r"(Bảng) ([0-9A]\.\d+)(?![\d,])", ref("tab", "Bảng"), s)
-    s = re.sub(r"(Hình) (\d\.\d+)(?![\d,])", ref("fig", "Hình"), s)
+    s = re.sub(r"(Bảng) ([0-9A-B]\.\d+)(?!\d)", ref("tab", "Bảng"), s)
+    s = re.sub(r"(Hình) (\d\.\d+)(?!\d)", ref("fig", "Hình"), s)
     s = re.sub(r"([Mm]ục) (\d(?:\.\d)?)(?![\d.,]\d)", ref("sec", "mục"), s)
     for _ in range(3):
         s = re.sub(r"@@K(\d+)@@", lambda mo: keep[int(mo.group(1))], s)
@@ -194,7 +193,7 @@ def unraw(s):
     return s
 
 
-CAP_TAB = re.compile(r"^\*{0,2}Bảng ([0-9A]\.\d+)\.\*{0,2}\s*(.*)$")
+CAP_TAB = re.compile(r"^\*{0,2}Bảng ([0-9A-B]\.\d+)\.\*{0,2}\s*(.*)$")
 CAP_FIG = re.compile(r"^\*{0,2}Hình (\d\.\d+)\.\*{0,2}\s*(.*)$")
 
 
@@ -218,11 +217,26 @@ def cells(line):
     return [c.strip() for c in line.split("|")]
 
 
+def parse_two_tier_header(head):
+    """Nhận diện bảng kết quả có cặp cột '<Tập> (Acc)' và '<Tập> (Macro F1)' để dựng header 2 tầng."""
+    if len(head) < 5 or (len(head) - 1) % 2 != 0:
+        return None
+    groups = []
+    for idx in range(1, len(head), 2):
+        m1 = re.fullmatch(r"(.+?)\s*\((Acc)\)", head[idx])
+        m2 = re.fullmatch(r"(.+?)\s*\((Macro F1)\)", head[idx + 1])
+        if not (m1 and m2 and m1.group(1).strip() == m2.group(1).strip()):
+            return None
+        groups.append((m1.group(1).strip(), idx + 1, idx + 2))
+    return groups
+
+
 def table(lines, num, caption):
     head = cells(lines[0])
     rows = [cells(l) for l in lines[2:]]
     n = len(head)
     rows = [(r + [""] * n)[:n] for r in rows]
+    two_tier = parse_two_tier_header(head)
     plain = lambda c: re.sub(r"[*`]", "", c)
     width = [max(len(plain(r[j])) for r in [head] + rows) for j in range(n)]
     land = num in ("4.4", "5.1")  # bảng rộng: đặt ngang trang
@@ -240,19 +254,32 @@ def table(lines, num, caption):
     tot = sum(wts.values())
     wts = {j: w * len(xs) / tot for j, w in wts.items()}
     spec = [rf">{{\raggedright\arraybackslash\hsize={wts[j]:.2f}\hsize}}X" if isx[j] else "l" for j in range(n)]
-    if land:  # cột đầu: cho phép xuống dòng ở bảng 4.4 có tên mô hình dài; các cột số căn giữa
-        col0 = r">{\raggedright\arraybackslash}p{4.6cm}" if num == "4.4" else "l"
+    if two_tier:
+        col0 = r">{\raggedright\arraybackslash}p{5.2cm}" if land else r">{\raggedright\arraybackslash}p{5.0cm}"
         spec = [col0] + [r">{\centering\arraybackslash}X"] * (n - 1)
-        if num == "4.4":  # accuracy trên, macro-F1 dưới
-            rows = [[c.replace(" / ", " /@@BR@@") if j else c for j, c in enumerate(r)] for r in rows]
+    elif land:
+        spec = ["l"] + [r">{\centering\arraybackslash}X"] * (n - 1)
+    elif num == "3.6":
+        spec = [r">{\raggedright\arraybackslash}X"] + ["c"] * (n - 1)
     short, full = split_caption(caption) if caption else (None, None)
     out = ([r"\begin{landscape}"] if land else []) + ["\\begingroup" + size + r"\setstretch{1.05}\setlength{\tabcolsep}{" + ("3pt" if wide else "4pt") + "}",
            r"\begin{xltabular}{\linewidth}{" + "".join(spec) + "}"]
     if caption:
         out.append(f"\\caption[{inline(short)}]{{{inline(full)}}}\\label{{tab:{num}}}\\\\")
-    hdr = " & ".join(r"\textbf{" + inline(c, True) + "}" if c else "" for c in head) + r" \\"
-    out += [r"\toprule", hdr, r"\midrule", r"\endfirsthead",
-            r"\multicolumn{" + str(n) + r"}{l}{\textit{(tiếp theo trang trước)}}\\", r"\toprule", hdr, r"\midrule", r"\endhead",
+    if two_tier:
+        top_hdr = (
+            r"\multirow{2}{*}{\textbf{" + inline(head[0], True) + "}} & "
+            + " & ".join(r"\multicolumn{2}{c}{\textbf{" + inline(g, True) + "}}" for g, _, _ in two_tier)
+            + r" \\"
+        )
+        cmids = "".join(f"\\cmidrule(lr){{{a}-{b}}}" for _, a, b in two_tier)
+        sub_hdr = " & " + " & ".join(r"\textbf{Acc} & \textbf{Macro F1}" for _ in two_tier) + r" \\"
+        hdr_block = [r"\toprule", top_hdr, cmids, sub_hdr, r"\midrule"]
+    else:
+        hdr = " & ".join(r"\textbf{" + inline(c, True) + "}" if c else "" for c in head) + r" \\"
+        hdr_block = [r"\toprule", hdr, r"\midrule"]
+    out += hdr_block + [r"\endfirsthead",
+            r"\multicolumn{" + str(n) + r"}{l}{\textit{(tiếp theo trang trước)}}\\"] + hdr_block + [r"\endhead",
             r"\midrule\multicolumn{" + str(n) + r"}{r}{\textit{(còn tiếp)}}\\", r"\endfoot", r"\bottomrule", r"\endlastfoot"]
     for r in rows:
         out.append(" & ".join(inline(c, True).replace(r"\_", r"\_\allowbreak{}") for c in r) + r" \\")
@@ -319,8 +346,10 @@ def main():
             elif title.startswith("Tài liệu tham khảo"):
                 in_refs = True
                 out.append("\\clearpage\n\\begin{thebibliography}{99}\n\\addcontentsline{toc}{section}{Tài liệu tham khảo}\n\\markboth{Tài liệu tham khảo}{}\n")
-            elif title.startswith("Phụ lục A."):
-                out.append("\\clearpage\n\\appendix\n\\section{" + inline(title.split(". ", 1)[1]) + "}\\label{sec:A}\n")
+            elif (mo := re.match(r"^Phụ lục ([A-Z])\. (.+)$", title)):
+                letter = mo.group(1)
+                prefix = "\\clearpage\n\\appendix\n" if letter == "A" else "\\clearpage\n"
+                out.append(f"{prefix}\\section{{{inline(mo.group(2))}}}\\label{{sec:{letter}}}\n")
             else:
                 sec = title
                 out.append(("\\clearpage\n" if title == "Kết luận" else "") + f"\\section*{{{inline(title)}}}\\addcontentsline{{toc}}{{section}}{{{inline(title)}}}\\markboth{{{inline(title)}}}{{}}\n")
@@ -357,6 +386,10 @@ def main():
         if all(l.startswith("- ") for l in b):
             out.append("\\begin{itemize}\n" + "\n".join("\\item " + inline(l[2:]) for l in b) + "\n\\end{itemize}\n")
             continue
+        if all(re.match(r"^\d+\.\s+", l) for l in b):
+            items = [re.sub(r"^\d+\.\s+", "", l) for l in b]
+            out.append("\\begin{enumerate}\n" + "\n".join("\\item " + inline(it) for it in items) + "\n\\end{enumerate}\n")
+            continue
         if re.fullmatch(r"@@RAW\d+@@", text.strip()):
             out.append(text.strip() + "\n")
             continue
@@ -375,8 +408,8 @@ def main():
             out.append(f"\\textbf{{{mo.group(1)}.}} \\emph{{{inline(mo.group(2))}}} {inline(mo.group(3))}\n")
             continue
         if sec in LEAD:
-            mo = re.match(r"^([^.:?!]{3,70}?)\. (?=[A-ZĐÀ-Ỹ])(.*)$", text)
-            if mo and len(mo.group(1).split()) <= 9 and len(text) > 200 and "," not in mo.group(1) or \
+            mo = re.match(r"^([^.:?!]{3,80}?)\. (?=[A-ZĐÀ-Ỹ])(.*)$", text)
+            if mo and len(mo.group(1).split()) <= 12 and len(text) > 200 and "," not in mo.group(1) or \
                     (mo and mo.group(1).startswith(("Logistic Regression,", "Precision, recall"))):
                 out.append(f"\\paragraph{{{inline(mo.group(1))}.}} {inline(mo.group(2))}\n")
                 continue

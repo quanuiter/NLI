@@ -1,4 +1,4 @@
-% Báo cáo đồ án CS221 – Suy luận ngôn ngữ tự nhiên tiếng Việt trên XNLI-vi và ViANLI
+% Báo cáo đồ án CS221 - Suy luận ngôn ngữ tự nhiên tiếng Việt trên XNLI, ViANLI và ViNLI
 % Biên dịch: pdfLaTeX (mặc định của Overleaf), chạy 2 lần để cập nhật mục lục và tham chiếu.
 \documentclass[12pt,a4paper]{article}
 
@@ -24,7 +24,7 @@
 % ---------- Gói khác ----------
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
-\usepackage{booktabs,array,xltabular}
+\usepackage{booktabs,array,xltabular,multirow}
 \usepackage{caption}
 \usepackage{float}
 \usepackage{pdflscape}
@@ -77,7 +77,7 @@
 % ---------- Đầu trang, chân trang ----------
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\itshape CS221 -- Xử lý ngôn ngữ tự nhiên}
+\fancyhead[L]{\small\itshape CS221 - Xử lý ngôn ngữ tự nhiên}
 \fancyhead[R]{\small\itshape Suy luận ngôn ngữ tự nhiên tiếng Việt}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
@@ -85,7 +85,7 @@
 
 \setlist{itemsep=2pt,topsep=4pt}
 
-\hypersetup{pdftitle={Suy luận ngôn ngữ tự nhiên tiếng Việt trên XNLI-vi và ViANLI},
+\hypersetup{pdftitle={Suy luận ngôn ngữ tự nhiên tiếng Việt trên XNLI, ViANLI và ViNLI},
             pdfauthor={Ngô Nhật Quân, Trương Thanh Quang}}
 
 \begin{document}
@@ -100,7 +100,7 @@
 \setstretch{1.2}
 {\large ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\par}
 {\large\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN\par}
-{\large\bfseries KHOA KHOA HỌC MÁY TÍNH\par}
+{\large\bfseries KHOA HỆ THỐNG THÔNG TIN\par}
 \vspace{0.4cm}
 \rule{0.35\linewidth}{0.8pt}\par
 \vspace{2.2cm}
@@ -108,14 +108,14 @@
 % \includegraphics[width=3.2cm]{figures/logo_uit.png}\par\vspace{1cm}
 {\Large\bfseries ĐỒ ÁN MÔN HỌC\par}
 \vspace{0.3cm}
-{\large XỬ LÝ NGÔN NGỮ TỰ NHIÊN -- CS221\par}
+{\large XỬ LÝ NGÔN NGỮ TỰ NHIÊN - CS221\par}
 \vspace{1.6cm}
-{\LARGE\bfseries SUY LUẬN NGÔN NGỮ TỰ NHIÊN TIẾNG VIỆT\\[4pt] TRÊN XNLI-vi VÀ ViANLI\par}
+{\LARGE\bfseries SUY LUẬN NGÔN NGỮ TỰ NHIÊN TIẾNG VIỆT\\[4pt] TRÊN XNLI, ViANLI VÀ ViNLI\par}
 \vspace{2.4cm}
 \begin{tabular}{@{}ll@{}}
 \textbf{Giảng viên hướng dẫn:} & TS. Nguyễn Trọng Chỉnh \\[8pt]
-\textbf{Sinh viên thực hiện:}  & Ngô Nhật Quân -- 23521258 \\
-                               & Trương Thanh Quang -- 23521295 \\
+\textbf{Sinh viên thực hiện:}  & Ngô Nhật Quân - 23521258 \\
+                               & Trương Thanh Quang - 23521295 \\
 \end{tabular}
 \vfill
 {\large TP. Hồ Chí Minh, năm 2026\par}
