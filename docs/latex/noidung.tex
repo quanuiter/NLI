@@ -104,18 +104,12 @@ Mục tiêu của đồ án là xây dựng và so sánh nhiều mô hình từ 
 \item mô hình có tổng quát tốt sang dữ liệu tiếng Việt gốc (ViNLI) hay không?
 \item mô hình hoạt động thế nào trên dữ liệu đối kháng (ViANLI)?
 \end{enumerate}
-\end{itemize}
-
-\begin{itemize}
 \item CH2 (S2): Khi chỉ có một lượng nhỏ dữ liệu đối kháng (8.012 cặp câu trong tập huấn luyện ViANLI):
 \begin{enumerate}[label=(\alph*)]
 \item các mô hình đạt hiệu năng đến mức nào?
 \item mô hình thật sự suy luận hay chủ yếu học các quy luật bề mặt?
 \item mức độ lộ nhãn qua hypothesis giữa XNLI và ViANLI khác nhau ra sao?
 \end{enumerate}
-\end{itemize}
-
-\begin{itemize}
 \item CH3 (S3): Trong thiết lập học chuyển giao (transfer learning) từ XNLI sang ViANLI:
 \begin{enumerate}[label=(\alph*)]
 \item học chuyển giao có tốt hơn chỉ huấn luyện trên ViANLI hay không?
@@ -411,12 +405,12 @@ Gắn kết thẻ - nhãn (trên cả 50 mẫu) & PARA → E: 11/11 · SPEC → 
 
 Từ Bảng~\ref{tab:2.5} đến Bảng~\ref{tab:2.8}, nhóm rút ra bốn nhận xét chính:
 
-\begin{itemize}
-\item Thứ nhất, lỗi dịch máy là nguyên nhân chính gây bất đồng trên XNLI: khi loại bỏ các mẫu có thẻ TRANS, độ khớp trên 12 mẫu XNLI sạch dịch tăng lên tới 83,3\% ở Thành viên A.
-\item Thứ hai, ViANLI khó hơn XNLI rõ rệt ngay cả với cùng hai thành viên trong cùng lượt gán mù, khi cả hai chỉ khớp 48,0\% so với 64,0-68,0\% trên XNLI.
-\item Thứ ba, ngưỡng khớp của người đọc trên ViANLI (48,0\% cá nhân và 56,2\% ở tập đồng thuận) giúp giải thích một phần vì sao các mô hình mạnh ở mục~\ref{sec:4} cũng hội tụ quanh vùng 44-48\%.
-\item Thứ tư, các thẻ hiện tượng gắn khá chặt với nhãn ở XNLI (như NEG đi với contradiction ở 5/6 mẫu), còn ở ViANLI thì không; điều này khớp với kết quả mô hình chỉ dùng hypothesis ở mục~\ref{sec:4} (macro F1 đạt 53,7\% trên XNLI nhưng chỉ 30,9\% trên ViANLI).
-\end{itemize}
+\begin{enumerate}
+\item Lỗi dịch máy là nguyên nhân chính gây bất đồng trên XNLI: khi loại bỏ các mẫu có thẻ TRANS, độ khớp trên 12 mẫu XNLI sạch dịch tăng lên tới 83,3\% ở Thành viên A.
+\item ViANLI khó hơn XNLI rõ rệt ngay cả với cùng hai thành viên trong cùng lượt gán mù, khi cả hai chỉ khớp 48,0\% so với 64,0-68,0\% trên XNLI.
+\item Ngưỡng khớp của người đọc trên ViANLI (48,0\% cá nhân và 56,2\% ở tập đồng thuận) giúp giải thích một phần vì sao các mô hình mạnh ở mục~\ref{sec:4} cũng hội tụ quanh vùng 44-48\%.
+\item Các thẻ hiện tượng gắn khá chặt với nhãn ở XNLI (như NEG đi với contradiction ở 5/6 mẫu), còn ở ViANLI thì không; điều này khớp với kết quả mô hình chỉ dùng hypothesis ở mục~\ref{sec:4} (macro F1 đạt 53,7\% trên XNLI nhưng chỉ 30,9\% trên ViANLI).
+\end{enumerate}
 
 \clearpage
 \section{Phương pháp}\label{sec:3}
@@ -1018,28 +1012,28 @@ Như Bảng~\ref{tab:5.2} cho thấy, kết quả của nhóm khớp với số 
 
 \noindent\textit{Trả lời:} \textbf{Có} với dữ liệu tiếng Việt gốc (ViNLI), nhưng \textbf{không} với dữ liệu đối kháng (ViANLI).
 
-\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
-\item \textit{Tổng quát sang ViNLI.} PhoBERT-base huấn luyện ở S1 đạt 71,2\% trên ViNLI, không thấp hơn nhiều so với 76,6\% trên XNLI (XLM-R-base đạt 68,2\% so với 75,6\%). Việc huấn luyện trên câu dịch máy không làm mô hình suy giảm mạnh khi đánh giá trên văn bản tiếng Việt gốc không đối kháng.
-\item \textit{Hiệu năng trên ViANLI.} Mọi mô hình ở S1 đều đạt thấp hơn mức ngẫu nhiên trên ViANLI (21,4-28,0\%). Phân tích lỗi cho thấy nguyên nhân là mô hình học từ XNLI quy luật ``hai câu trùng nhiều từ thì là entailment'': ở nhóm câu trùng nhiều từ của ViANLI, PhoBERT-base S1 chỉ đúng 21,3\%, và trên toàn tập kiểm tra mô hình đoán entailment cho khoảng 150/333 câu neutral cùng 140/333 câu contradiction (trung bình 3 seed), đúng vào quy luật bề mặt mà ViANLI được thiết kế để vô hiệu hóa (mục~\ref{sec:2.3}).
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Tổng quát sang ViNLI:} PhoBERT-base huấn luyện ở S1 đạt 71,2\% trên ViNLI, không thấp hơn nhiều so với 76,6\% trên XNLI (XLM-R-base đạt 68,2\% so với 75,6\%). Việc huấn luyện trên câu dịch máy không làm mô hình suy giảm mạnh khi đánh giá trên văn bản tiếng Việt gốc không đối kháng.
+\item \textbf{Hiệu năng trên ViANLI:} Mọi mô hình ở S1 đều đạt thấp hơn mức ngẫu nhiên trên ViANLI (21,4-28,0\%). Phân tích lỗi cho thấy nguyên nhân là mô hình học từ XNLI quy luật ``hai câu trùng nhiều từ thì là entailment'': ở nhóm câu trùng nhiều từ của ViANLI, PhoBERT-base S1 chỉ đúng 21,3\%, và trên toàn tập kiểm tra mô hình đoán entailment cho khoảng 150/333 câu neutral cùng 140/333 câu contradiction (trung bình 3 seed), đúng vào quy luật bề mặt mà ViANLI được thiết kế để vô hiệu hóa (mục~\ref{sec:2.3}).
 \end{enumerate}
 
 \medskip\noindent\textbf{CH2 (S2)}\quad\textit{Khi chỉ có một lượng nhỏ dữ liệu đối kháng (8.012 cặp câu trong tập huấn luyện ViANLI): (a) các mô hình đạt hiệu năng đến mức nào? (b) mô hình thật sự suy luận hay chủ yếu học các quy luật bề mặt? (c) mức độ lộ nhãn qua hypothesis giữa XNLI và ViANLI khác nhau ra sao?}
 
 \noindent\textit{Trả lời:} Với 8.012 cặp câu ViANLI, các mô hình chỉ đạt quanh 37-48\% và phần lớn hiệu năng vẫn đến từ các quy luật bề mặt thay vì suy luận thực sự; trong khi đó, hiện tượng lộ nhãn qua hypothesis rất rõ rệt ở XNLI nhưng gần như không còn ở ViANLI.
 
-\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
-\item \textit{Mức hiệu năng đạt được.} Độ chính xác ở S2 dao động từ khoảng 37\% (fastText + FFNN, BiLSTM) lên 43-45\% (XLM-R-base, PhoBERT-base, TF-IDF + LR) và cao nhất ở mô hình đơn là 47,7\% với mDeBERTa-v3 (48,5\% với ensemble S2), còn rất xa mức đạt được trên XNLI và ViNLI.
-\item \textit{Suy luận thực sự hay quy luật bề mặt.} Phần lớn hiệu năng trên ViANLI đến từ tương quan bề mặt. TF-IDF + LR đạt 45,1\% trên ViANLI nhưng tụt xuống chỉ còn 27,9\% trên ViNLI. PhoBERT-base S2 học một quy luật đảo chiều so với S1 (``trùng nhiều từ thì không phải entailment''), khiến nhóm câu trùng nhiều từ trên ViNLI chỉ đúng 40,1\%. Ngoài ra, đặc điểm chia tập chính thức theo cặp câu của ViANLI (mục~\ref{sec:2.2}) khiến mô hình học thuộc quan hệ ``premise → nhãn'' bị dự đoán ngược trên tập kiểm tra.
-\item \textit{Mức độ lộ nhãn qua hypothesis.} Mô hình chỉ dùng hypothesis (TF-IDF + LR) đạt 53,8\% trên XNLI (cao hơn mô hình nhãn đa số hơn 20 điểm), xác nhận hiện tượng lộ nhãn qua hypothesis rõ rệt ở XNLI; ngược lại, trên ViANLI mô hình này chỉ đạt 31,7\% (S2), xấp xỉ mức đoán ngẫu nhiên.
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Mức hiệu năng đạt được:} Độ chính xác ở S2 dao động từ khoảng 37\% (fastText + FFNN, BiLSTM) lên 43-45\% (XLM-R-base, PhoBERT-base, TF-IDF + LR) và cao nhất ở mô hình đơn là 47,7\% với mDeBERTa-v3 (48,5\% với ensemble S2), còn rất xa mức đạt được trên XNLI và ViNLI.
+\item \textbf{Suy luận thực sự hay quy luật bề mặt:} Phần lớn hiệu năng trên ViANLI đến từ tương quan bề mặt. TF-IDF + LR đạt 45,1\% trên ViANLI nhưng tụt xuống chỉ còn 27,9\% trên ViNLI. PhoBERT-base S2 học một quy luật đảo chiều so với S1 (``trùng nhiều từ thì không phải entailment''), khiến nhóm câu trùng nhiều từ trên ViNLI chỉ đúng 40,1\%. Ngoài ra, đặc điểm chia tập chính thức theo cặp câu của ViANLI (mục~\ref{sec:2.2}) khiến mô hình học thuộc quan hệ ``premise → nhãn'' bị dự đoán ngược trên tập kiểm tra.
+\item \textbf{Mức độ lộ nhãn qua hypothesis:} Mô hình chỉ dùng hypothesis (TF-IDF + LR) đạt 53,8\% trên XNLI (cao hơn mô hình nhãn đa số hơn 20 điểm), xác nhận hiện tượng lộ nhãn qua hypothesis rõ rệt ở XNLI; ngược lại, trên ViANLI mô hình này chỉ đạt 31,7\% (S2), xấp xỉ mức đoán ngẫu nhiên.
 \end{enumerate}
 
 \medskip\noindent\textbf{CH3 (S3)}\quad\textit{Trong thiết lập học chuyển giao (transfer learning) từ XNLI sang ViANLI: (a) học chuyển giao có tốt hơn chỉ huấn luyện trên ViANLI hay không? (b) mô hình đơn ngữ PhoBERT và mô hình đa ngữ XLM-R khác nhau thế nào về hiệu năng và độ ổn định?}
 
 \noindent\textit{Trả lời:} Học chuyển giao từ XNLI không làm tăng điểm tổng trên ViANLI nhưng giúp giữ lại kiến thức tổng quát trên ViNLI và cải thiện độ ổn định; đồng thời PhoBERT-base vượt trội hoặc ngang XLM-R-base ở mọi kịch bản dù chỉ có khoảng một nửa số tham số.
 
-\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
-\item \textit{Tác động của học chuyển giao.} Trên ViANLI, S3 gần như ngang S2 (PhoBERT-base 44,6\% so với 44,4\%), nhưng cải thiện rõ ở nhóm câu trùng nhiều từ (49,9\% so với 44,3\%) và nhóm câu có từ phủ định trong hypothesis (43,3\% so với 36,4\%). Trên ViNLI, S3 giữ lại được gần hết hiệu năng của S1 (69,9\% so với 71,2\%), trong khi S2 chỉ đạt 54,4\%. Chỉ khi học chuyển giao từ nguồn dữ liệu NLI lớn hơn nhiều và có dữ liệu đối kháng (như mDeBERTa-v3) thì kết quả trên ViANLI mới tăng lên 47,7\%.
-\item \textit{So sánh PhoBERT-base và XLM-R-base.} PhoBERT-base (135 triệu tham số) đạt kết quả cao hơn hoặc tương đương XLM-R-base (278 triệu tham số) ở mọi kịch bản. Đặc biệt, ở S2 trên ViANLI, XLM-R-base mất ổn định nặng ở nhãn contradiction (F1 trung bình ba seed chỉ 8,8\%, riêng seed 123 không đoán contradiction câu nào); học chuyển giao ở S3 khắc phục được hiện tượng này (đưa F1 nhãn contradiction lên 37,8\% và macro F1 chung lên 42,8~±~1,4\%).
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Tác động của học chuyển giao:} Trên ViANLI, S3 gần như ngang S2 (PhoBERT-base 44,6\% so với 44,4\%), nhưng cải thiện rõ ở nhóm câu trùng nhiều từ (49,9\% so với 44,3\%) và nhóm câu có từ phủ định trong hypothesis (43,3\% so với 36,4\%). Trên ViNLI, S3 giữ lại được gần hết hiệu năng của S1 (69,9\% so với 71,2\%), trong khi S2 chỉ đạt 54,4\%. Chỉ khi học chuyển giao từ nguồn dữ liệu NLI lớn hơn nhiều và có dữ liệu đối kháng (như mDeBERTa-v3) thì kết quả trên ViANLI mới tăng lên 47,7\%.
+\item \textbf{So sánh PhoBERT-base và XLM-R-base:} PhoBERT-base (135 triệu tham số) đạt kết quả cao hơn hoặc tương đương XLM-R-base (278 triệu tham số) ở mọi kịch bản. Đặc biệt, ở S2 trên ViANLI, XLM-R-base mất ổn định nặng ở nhãn contradiction (F1 trung bình ba seed chỉ 8,8\%, riêng seed 123 không đoán contradiction câu nào); học chuyển giao ở S3 khắc phục được hiện tượng này (đưa F1 nhãn contradiction lên 37,8\% và macro F1 chung lên 42,8~±~1,4\%).
 \end{enumerate}
 
 \subsection{Diễn giải các mẫu dự đoán đúng và sai}\label{sec:5.4}
@@ -1130,7 +1124,7 @@ Sau khi nhận thấy các mô hình từ TF-IDF + LR đến PhoBERT-base và XL
 \item \textbf{Khử thiên lệch bằng Product of Experts (PoE):} Thay vì chỉ tối ưu điểm số, nhóm ghép thêm mô hình thiên lệch 5 đặc trưng bề mặt của TF-IDF + LR lúc huấn luyện PhoBERT-base để buộc mô hình chính không phụ thuộc quy luật trùng từ (khi dự đoán chỉ dùng PhoBERT-base). Ở S1, PoE đưa kết quả ViANLI từ 28,0\% lên 32,8\% (macro F1 tăng 4,5 điểm, p = 0,004; riêng nhóm câu trùng nhiều từ tăng từ 21,3\% lên 27,2\%), trong khi XNLI chỉ giảm 0,6 điểm và ViNLI giữ nguyên - dù vẫn dưới mức ngẫu nhiên. Khi kết hợp với học chuyển giao (S3), PoE không tăng điểm trên ViANLI (44,8\% ở PoE S1 → ViANLI và 43,1\% ở PoE cả hai giai đoạn, so với 44,6\% của PhoBERT-base S3), nhưng PoE cả hai giai đoạn nâng kết quả ViNLI lên 72,3\% (tăng 2,4 điểm, có ý nghĩa thống kê), chủ yếu ở nhóm câu trùng nhiều từ (54,7\% lên 64,0\%).
 \end{enumerate}
 
-\textbf{Tổng kết bốn hướng thử nghiệm:} Hướng cải thiện hiệu quả nhất trên dữ liệu đối kháng là tận dụng kiến thức NLI đã học từ nguồn dữ liệu lớn và đa dạng (mDeBERTa-v3) hoặc dùng mô hình ngôn ngữ lớn kèm vài ví dụ mẫu (Qwen2.5-7B), thay vì ghép các mô hình hiện có bằng bỏ phiếu đa số. Đồng thời, thí nghiệm PoE xác nhận quy luật trùng từ là một nguyên nhân thật khiến mô hình huấn luyện trên XNLI kém trên ViANLI: loại bỏ tương quan này cải thiện khả năng tổng quát hóa sang văn bản tiếng Việt gốc, nhưng chưa thể thay thế dữ liệu huấn luyện đối kháng.
+\paragraph{Tổng kết bốn hướng thử nghiệm.} Hướng cải thiện hiệu quả nhất trên dữ liệu đối kháng là tận dụng kiến thức NLI đã học từ nguồn dữ liệu lớn và đa dạng (mDeBERTa-v3) hoặc dùng mô hình ngôn ngữ lớn kèm vài ví dụ mẫu (Qwen2.5-7B), thay vì ghép các mô hình hiện có bằng bỏ phiếu đa số. Đồng thời, thí nghiệm PoE xác nhận quy luật trùng từ là một nguyên nhân thật khiến mô hình huấn luyện trên XNLI kém trên ViANLI: loại bỏ tương quan này cải thiện khả năng tổng quát hóa sang văn bản tiếng Việt gốc, nhưng chưa thể thay thế dữ liệu huấn luyện đối kháng.
 
 \subsection{Hạn chế và hướng phát triển}\label{sec:5.6}
 
