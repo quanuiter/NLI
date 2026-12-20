@@ -99,7 +99,11 @@ Mục tiêu của đồ án là xây dựng và so sánh nhiều mô hình từ 
 Đồ án tập trung trả lời ba câu hỏi nghiên cứu, mỗi câu gắn với một kịch bản thí nghiệm được mô tả ở mục~\ref{sec:3} và báo cáo kết quả ở mục~\ref{sec:4}:
 
 \begin{itemize}
-\item CH1 (S1): Khi huấn luyện trên dữ liệu dịch máy (XNLI tiếng Việt): (a) mô hình có tổng quát tốt sang dữ liệu tiếng Việt gốc (ViNLI) hay không? (b) mô hình hoạt động thế nào trên dữ liệu đối kháng (ViANLI)?
+\item CH1 (S1): Khi huấn luyện trên dữ liệu dịch máy (XNLI tiếng Việt):
+\begin{enumerate}[label=(\alph*)]
+\item mô hình có tổng quát tốt sang dữ liệu tiếng Việt gốc (ViNLI) hay không?
+\item mô hình hoạt động thế nào trên dữ liệu đối kháng (ViANLI)?
+\end{enumerate}
 \end{itemize}
 
 \begin{itemize}
@@ -125,25 +129,30 @@ ViANLI. ViANLI \cite{r2} là bộ dữ liệu chính, được dùng trong cả 
 
 ViNLI. ViNLI \cite{r6} là bộ dữ liệu NLI được xây dựng trực tiếp từ văn bản tiếng Việt và không mang tính đối kháng. Nhóm sử dụng bản đăng lại trên Hugging Face (presencesw/vinli\_4\_label), chỉ lấy tập kiểm tra và loại bỏ 727 mẫu có nhãn other để đưa về ba nhãn giống hai bộ còn lại, còn lại 2.264 cặp câu. Bộ dữ liệu chỉ được phép dùng cho mục đích nghiên cứu. ViNLI không được dùng để huấn luyện mà chỉ dùng để đánh giá xem mô hình có tổng quát hóa được sang văn bản tiếng Việt gốc hay không. Nhóm đã kiểm tra trùng lặp giữa ViNLI và ViANLI và không tìm thấy cặp câu nào trùng.
 
-\begingroup\footnotesize\setstretch{1.05}\setlength{\tabcolsep}{4pt}
-\begin{xltabular}{\linewidth}{llll>{\raggedright\arraybackslash\hsize=1.18\hsize}X>{\raggedright\arraybackslash\hsize=0.95\hsize}X>{\raggedright\arraybackslash\hsize=0.86\hsize}X}
+\begingroup\footnotesize\setstretch{1.05}\setlength{\tabcolsep}{3pt}
+\begin{xltabular}{\linewidth}{l*{3}{r}*{2}{c}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{1.9cm}}
 \caption[Thông tin ba bộ dữ liệu]{Thông tin ba bộ dữ liệu}\label{tab:2.1}\\
 \toprule
-\textbf{Bộ dữ liệu} & \textbf{Train} & \textbf{Dev} & \textbf{Test} & \textbf{Tỉ lệ E / N / C} & \textbf{Nguồn văn bản} & \textbf{Giấy phép} \\
+\textbf{Bộ dữ liệu} & \multicolumn{3}{c}{\textbf{Số cặp câu}} & \multicolumn{2}{c}{\textbf{Tỉ lệ nhãn E / N / C (\%)}} & \textbf{Nguồn văn bản} & \textbf{Giấy phép} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+ & \textbf{Train} & \textbf{Dev} & \textbf{Test} & \textbf{Train} & \textbf{Test} & & \\
 \midrule
 \endfirsthead
-\multicolumn{7}{l}{\textit{(tiếp theo trang trước)}}\\
+\multicolumn{8}{l}{\textit{(tiếp theo trang trước)}}\\
 \toprule
-\textbf{Bộ dữ liệu} & \textbf{Train} & \textbf{Dev} & \textbf{Test} & \textbf{Tỉ lệ E / N / C} & \textbf{Nguồn văn bản} & \textbf{Giấy phép} \\
+\textbf{Bộ dữ liệu} & \multicolumn{3}{c}{\textbf{Số cặp câu}} & \multicolumn{2}{c}{\textbf{Tỉ lệ nhãn E / N / C (\%)}} & \textbf{Nguồn văn bản} & \textbf{Giấy phép} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+ & \textbf{Train} & \textbf{Dev} & \textbf{Test} & \textbf{Train} & \textbf{Test} & & \\
 \midrule
 \endhead
-\midrule\multicolumn{7}{r}{\textit{(còn tiếp)}}\\
+\midrule\multicolumn{8}{r}{\textit{(còn tiếp)}}\\
 \endfoot
 \bottomrule
+\multicolumn{8}{l}{\scriptsize E / N / C: entailment / neutral / contradiction. \textsuperscript{a}Lấy mẫu phân tầng từ 392.702 cặp của tập huấn luyện gốc.}\\
 \endlastfoot
-XNLI tiếng Việt & 100.000 (từ 392.702) & 2.490 & 5.010 & 33,3 / 33,3 / 33,3 (cân bằng ở mọi tập) & MultiNLI dịch sang tiếng Việt & CC BY-NC 4.0 \\
-ViANLI & 8.012 & 1.000 & 1.000 & Train: 32,6 / 36,5 / 30,9 · Test: 33,4 / 33,3 / 33,3 & VnExpress, 13 chủ đề & CC BY-NC-SA 4.0 / MIT \\
-ViNLI & - & - & 2.264 & Test: 33,1 / 34,3 / 32,6 & Văn bản tiếng Việt gốc & Chỉ dùng cho nghiên cứu \\
+XNLI tiếng Việt & 100.000\textsuperscript{a} & 2.490 & 5.010 & 33,3 / 33,3 / 33,3 & 33,3 / 33,3 / 33,3 & MultiNLI dịch sang tiếng Việt & CC BY-NC 4.0 \\
+ViANLI & 8.012 & 1.000 & 1.000 & 32,6 / 36,5 / 30,9 & 33,4 / 33,3 / 33,3 & VnExpress, 13 chủ đề & CC BY-NC-SA 4.0 / MIT \\
+ViNLI & - & - & 2.264 & - & 33,1 / 34,3 / 32,6 & Văn bản tiếng Việt gốc & Chỉ dùng cho nghiên cứu \\
 \end{xltabular}
 \endgroup
 
@@ -312,7 +321,7 @@ Theo thang Landis \& Koch \cite{r24}, độ đồng thuận giữa hai thành vi
 Tần suất các thẻ hiện tượng được tổng hợp ở Bảng~\ref{tab:2.6}. Hai bộ dữ liệu có đặc điểm khác nhau rõ rệt. Ở XNLI, thẻ phổ biến nhất là TRANS (13/25 mẫu), tức hơn một nửa số mẫu có lỗi dịch, tiếp theo là SPEC (8) và PARA (7). Ở ViANLI, không có lỗi dịch nhưng các hiện tượng đòi hỏi suy luận xuất hiện nhiều hơn hẳn: QUANT (6), WORLD (5), NUM (4) và ROLE (4), trong khi NUM không xuất hiện ở XNLI và ROLE chỉ xuất hiện một lần.
 
 \begingroup\footnotesize\setstretch{1.05}\setlength{\tabcolsep}{4pt}
-\begin{xltabular}{\linewidth}{lllll>{\raggedright\arraybackslash\hsize=1.00\hsize}X}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm}*{5}{>{\centering\arraybackslash}X}}
 \caption[Tần suất thẻ hiện tượng theo bộ dữ liệu và theo nhãn gốc (50 mẫu)]{Tần suất thẻ hiện tượng theo bộ dữ liệu và theo nhãn gốc (50 mẫu)}\label{tab:2.6}\\
 \toprule
 \textbf{Thẻ} & \textbf{ViANLI} & \textbf{XNLI} & \textbf{entailment} & \textbf{neutral} & \textbf{contradiction} \\
@@ -359,9 +368,9 @@ Bảng~\ref{tab:2.7} trình bày bốn mẫu tiêu biểu. Hai mẫu XNLI cho th
 \endfoot
 \bottomrule
 \endlastfoot
-XNLI (mẫu 8) & Luật sư gọi nó là công việc chuyên nghiệp, một cụm từ latin có nghĩa là, cho công chúng tốt. & Luật sư gọi nó là Pro bono. & entailment & TRANS & Câu gốc tiếng Anh là ``pro bono, cụm từ Latin nghĩa là vì lợi ích công chúng''. Bản dịch đã thay ``pro bono'' bằng ``công việc chuyên nghiệp'', nên khi đọc bản tiếng Việt thì không còn căn cứ để suy ra hypothesis. Lỗi dịch làm mất căn cứ của nhãn. \\
-XNLI (mẫu 1) & Nó là loại gì vậy. & Đó là loại đó. & entailment & LEX, COREF & ``Đó'' chỉ lại ``nó'' và hai câu lặp lại từ ``loại''. Tuy nhiên premise là câu hỏi, không khẳng định điều gì, nên không đủ căn cứ để suy ra hypothesis. Nhóm nghi nhãn gốc bị sai. \\
-ViANLI (mẫu 43) & Người phụ nữ 33 tuổi xét nghiệm PCR âm tính, xét nghiệm kháng thể dương tính nCoV, là trường hợp tiếp xúc gần ``bệnh nhân 4780'' (bà chủ quán bánh canh O Thanh). & Bà chủ quán bánh canh O Thanh là trường hợp tiếp xúc gần ``bệnh nhân 4780''. & contradiction & ROLE & Phần trong ngoặc cho biết bà chủ quán chính là bệnh nhân 4780. Người tiếp xúc gần là người phụ nữ 33 tuổi, còn hypothesis gán vai đó cho chính bệnh nhân. Hypothesis dùng lại gần như toàn bộ cụm từ của premise, nên mô hình dựa vào trùng từ sẽ đoán entailment. \\
+XNLI (mẫu 8) & Luật sư gọi nó là công việc chuyên nghiệp, một cụm từ latin có nghĩa là, cho công chúng tốt. & Luật sư gọi nó là Pro bono. & entailment & TRANS & Câu gốc tiếng Anh là ``pro bono, cụm từ Latin nghĩa là vì lợi ích công chúng''. Bản dịch đã thay ``pro bono'' bằng ``công việc chuyên nghiệp'', nên khi đọc bản tiếng Việt thì không còn căn cứ để suy ra hypothesis. Lỗi dịch làm mất căn cứ của nhãn. \\ \addlinespace[6pt]
+XNLI (mẫu 1) & Nó là loại gì vậy. & Đó là loại đó. & entailment & LEX, COREF & ``Đó'' chỉ lại ``nó'' và hai câu lặp lại từ ``loại''. Tuy nhiên premise là câu hỏi, không khẳng định điều gì, nên không đủ căn cứ để suy ra hypothesis. Nhóm nghi nhãn gốc bị sai. \\ \addlinespace[6pt]
+ViANLI (mẫu 43) & Người phụ nữ 33 tuổi xét nghiệm PCR âm tính, xét nghiệm kháng thể dương tính nCoV, là trường hợp tiếp xúc gần ``bệnh nhân 4780'' (bà chủ quán bánh canh O Thanh). & Bà chủ quán bánh canh O Thanh là trường hợp tiếp xúc gần ``bệnh nhân 4780''. & contradiction & ROLE & Phần trong ngoặc cho biết bà chủ quán chính là bệnh nhân 4780. Người tiếp xúc gần là người phụ nữ 33 tuổi, còn hypothesis gán vai đó cho chính bệnh nhân. Hypothesis dùng lại gần như toàn bộ cụm từ của premise, nên mô hình dựa vào trùng từ sẽ đoán entailment. \\ \addlinespace[6pt]
 ViANLI (mẫu 36) & Nhiều khả năng mảnh vỡ nặng 21 tấn sẽ vỡ ở tầng cao của khí quyển và cháy rụi phần lớn. & Mảnh vụng nặng 21000kg sẽ bị cháy trước khi va chạm với mặt đất do ma sát. & entailment & WORLD, NUM & Cần đổi đơn vị 21 tấn = 21.000 kg và biết rằng vật cháy rụi ở tầng cao khí quyển thì cháy trước khi chạm đất. Hai con số ở hai đơn vị khác nhau dễ khiến mô hình đoán contradiction. \\
 \end{xltabular}
 \endgroup
@@ -730,8 +739,8 @@ Mọi mô hình nơron được huấn luyện hoặc tinh chỉnh (từ fastTex
 Mọi siêu tham số được chọn theo macro F1 trên tập phát triển của kịch bản tương ứng, vì độ đo này đánh giá đồng đều cả ba lớp và tránh chọn cấu hình bỏ qua một nhãn. Bảng~\ref{tab:4.3} liệt kê từng siêu tham số, lưới tìm kiếm và giá trị được chọn ở S1 và S2.
 
 \begingroup\small\setstretch{1.05}\setlength{\tabcolsep}{4pt}
-\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash\hsize=1.04\hsize}X>{\raggedright\arraybackslash\hsize=1.04\hsize}X>{\raggedright\arraybackslash\hsize=0.93\hsize}Xll}
-\caption[Siêu tham số và giá trị được chọn trên tập phát triển]{Siêu tham số và giá trị được chọn trên tập phát triển}\label{tab:4.3}\\
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash\hsize=1.1\hsize}X>{\raggedright\arraybackslash\hsize=0.9\hsize}Xll}
+\caption[Siêu tham số và giá trị được chọn trên tập phát triển]{Siêu tham số của từng mô hình:\newline lưới tìm kiếm và giá trị được chọn trên tập phát triển}\label{tab:4.3}\\
 \toprule
 \textbf{Mô hình} & \textbf{Siêu tham số} & \textbf{Lưới tìm} & \textbf{Giá trị S1} & \textbf{Giá trị S2} \\
 \midrule
@@ -745,26 +754,33 @@ Mọi siêu tham số được chọn theo macro F1 trên tập phát triển c�
 \endfoot
 \bottomrule
 \endlastfoot
-TF-IDF + LR & Bộ phân loại & \{Logistic Regression; Naive Bayes\} & Logistic Regression & Logistic Regression \\
-TF-IDF + LR & Hệ số điều chuẩn C (LR) & \{0,01; 0,1; 1; 10\} & 0,1 & 0,01 \\
-TF-IDF + LR & Hệ số làm mịn alpha (Naive Bayes) & \{0,1; 0,5; 1\} & Không chọn (thua LR) & Không chọn (thua LR) \\
+\multirow[t]{3}{=}{TF-IDF + LR} & Bộ phân loại & \{Logistic Regression; Naive Bayes\} & Logistic Regression & Logistic Regression \\
+ & Hệ số điều chuẩn C (LR) & \{0,01; 0,1; 1; 10\} & 0,1 & 0,01 \\
+ & Hệ số làm mịn alpha (Naive Bayes) & \{0,1; 0,5; 1\} & Không chọn (thua LR) & Không chọn (thua LR) \\
+\midrule
 Chỉ hypothesis (TF-IDF + LR) & Hệ số điều chuẩn C & \{0,1; 1; 10\} & 1 & 1 \\
-fastText + FFNN & Số lớp ẩn & \{1; 2\} & 2 & 2 \\
-fastText + FFNN & Kích thước lớp ẩn & \{256; 512\} & 512 & 512 \\
-fastText + FFNN & Dropout & \{0,3; 0,5\} & 0,5 & 0,5 \\
-fastText + FFNN & Tốc độ học (Adam) & \{$10^{-3}$; $3\cdot 10^{-4}$\} & $3\cdot 10^{-4}$ & $3\cdot 10^{-4}$ \\
-BiLSTM & Kích thước ẩn mỗi chiều & \{128; 256\} & 128 & 128 \\
-BiLSTM & Dropout & \{0,3; 0,5\} & 0,3 & 0,3 \\
-BiLSTM & Đóng băng embedding fastText & \{có; không\} & Có & Có \\
-PhoBERT-base, XLM-R-base & Tốc độ học (AdamW) & \{$2\cdot 10^{-5}$; $10^{-5}$\} & $2\cdot 10^{-5}$ & $10^{-5}$ \\
-PhoBERT-base, XLM-R-base & Kích thước batch & \{32; 16\} & 32 & 16 \\
-PhoBERT-base, XLM-R-base & Số epoch & \{3; 7\} & 3 & 7 \\
-PhoBERT-base, XLM-R-base & Dropout lớp phân loại & \{0,1; 0,4\} & 0,1 & 0,4 \\
-mDeBERTa-v3 (đã học NLI) & Tốc độ học (AdamW) & \{$2\cdot 10^{-5}$; $10^{-5}$\} & - & $10^{-5}$ \\
-mDeBERTa-v3 (đã học NLI) & Kích thước batch & \{32; 16\} & - & 16 \\
-mDeBERTa-v3 (đã học NLI) & Số epoch & \{3; 7\} & - & 7 \\
-mDeBERTa-v3 (đã học NLI) & Dropout lớp phân loại & \{0,1; 0,4\} & - & 0,4 \\
+\midrule
+\multirow[t]{4}{=}{fastText + FFNN} & Số lớp ẩn & \{1; 2\} & 2 & 2 \\
+ & Kích thước lớp ẩn & \{256; 512\} & 512 & 512 \\
+ & Dropout & \{0,3; 0,5\} & 0,5 & 0,5 \\
+ & Tốc độ học (Adam) & \{$10^{-3}$; $3\cdot 10^{-4}$\} & $3\cdot 10^{-4}$ & $3\cdot 10^{-4}$ \\
+\midrule
+\multirow[t]{3}{=}{BiLSTM} & Kích thước ẩn mỗi chiều & \{128; 256\} & 128 & 128 \\
+ & Dropout & \{0,3; 0,5\} & 0,3 & 0,3 \\
+ & Đóng băng embedding fastText & \{có; không\} & Có & Có \\
+\midrule
+\multirow[t]{4}{=}{PhoBERT-base, XLM-R-base} & Tốc độ học (AdamW) & \{$2\cdot 10^{-5}$; $10^{-5}$\} & $2\cdot 10^{-5}$ & $10^{-5}$ \\
+ & Kích thước batch & \{32; 16\} & 32 & 16 \\
+ & Số epoch & \{3; 7\} & 3 & 7 \\
+ & Dropout lớp phân loại & \{0,1; 0,4\} & 0,1 & 0,4 \\
+\midrule
+\multirow[t]{4}{=}{mDeBERTa-v3 (đã học NLI)} & Tốc độ học (AdamW) & \{$2\cdot 10^{-5}$; $10^{-5}$\} & - & $10^{-5}$ \\
+ & Kích thước batch & \{32; 16\} & - & 16 \\
+ & Số epoch & \{3; 7\} & - & 7 \\
+ & Dropout lớp phân loại & \{0,1; 0,4\} & - & 0,4 \\
+\midrule
 Qwen2.5-7B (prompting) & Số ví dụ mẫu (k) & Cố định trước & 0 (zero-shot, S0) & 6 (few-shot, 2/nhãn) \\
+\midrule
 PhoBERT + PoE & Hệ số C mô hình thiên lệch (LR) & Cố định theo \cite{r22} & 1 (5 đặc trưng) & 1 (5 đặc trưng, S3) \\
 \end{xltabular}
 \endgroup
@@ -989,33 +1005,33 @@ Như Bảng~\ref{tab:5.2} cho thấy, kết quả của nhóm khớp với số 
 
 \subsection{Trả lời các câu hỏi nghiên cứu}\label{sec:5.3}
 
-\textbf{CH1 (S1): Khi huấn luyện trên dữ liệu dịch máy (XNLI tiếng Việt): (a) mô hình có tổng quát tốt sang dữ liệu tiếng Việt gốc (ViNLI) hay không? (b) mô hình hoạt động thế nào trên dữ liệu đối kháng (ViANLI)?}
+\medskip\noindent\textbf{CH1 (S1)}\quad\textit{Khi huấn luyện trên dữ liệu dịch máy (XNLI tiếng Việt): (a) mô hình có tổng quát tốt sang dữ liệu tiếng Việt gốc (ViNLI) hay không? (b) mô hình hoạt động thế nào trên dữ liệu đối kháng (ViANLI)?}
 
-Câu trả lời ngắn gọn là \textbf{có} với dữ liệu tiếng Việt gốc (ViNLI), nhưng \textbf{không} với dữ liệu đối kháng (ViANLI).
+\noindent\textit{Trả lời:} \textbf{Có} với dữ liệu tiếng Việt gốc (ViNLI), nhưng \textbf{không} với dữ liệu đối kháng (ViANLI).
 
-\begin{itemize}
-\item \textbf{(a) Tổng quát sang ViNLI:} PhoBERT-base huấn luyện ở S1 đạt 71,2\% trên ViNLI, không thấp hơn nhiều so với 76,6\% trên XNLI (XLM-R-base đạt 68,2\% so với 75,6\%). Việc huấn luyện trên câu dịch máy không làm mô hình suy giảm mạnh khi đánh giá trên văn bản tiếng Việt gốc không đối kháng.
-\item \textbf{(b) Hiệu năng trên ViANLI:} Mọi mô hình ở S1 đều đạt thấp hơn mức ngẫu nhiên trên ViANLI (21,4-28,0\%). Phân tích lỗi cho thấy nguyên nhân là mô hình học từ XNLI quy luật ``hai câu trùng nhiều từ thì là entailment'': ở nhóm câu trùng nhiều từ của ViANLI, PhoBERT-base S1 chỉ đúng 21,3\%, và trên toàn tập kiểm tra mô hình đoán entailment cho khoảng 150/333 câu neutral cùng 140/333 câu contradiction (trung bình 3 seed), đúng vào quy luật bề mặt mà ViANLI được thiết kế để vô hiệu hóa (mục~\ref{sec:2.3}).
-\end{itemize}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+\item \textit{Tổng quát sang ViNLI.} PhoBERT-base huấn luyện ở S1 đạt 71,2\% trên ViNLI, không thấp hơn nhiều so với 76,6\% trên XNLI (XLM-R-base đạt 68,2\% so với 75,6\%). Việc huấn luyện trên câu dịch máy không làm mô hình suy giảm mạnh khi đánh giá trên văn bản tiếng Việt gốc không đối kháng.
+\item \textit{Hiệu năng trên ViANLI.} Mọi mô hình ở S1 đều đạt thấp hơn mức ngẫu nhiên trên ViANLI (21,4-28,0\%). Phân tích lỗi cho thấy nguyên nhân là mô hình học từ XNLI quy luật ``hai câu trùng nhiều từ thì là entailment'': ở nhóm câu trùng nhiều từ của ViANLI, PhoBERT-base S1 chỉ đúng 21,3\%, và trên toàn tập kiểm tra mô hình đoán entailment cho khoảng 150/333 câu neutral cùng 140/333 câu contradiction (trung bình 3 seed), đúng vào quy luật bề mặt mà ViANLI được thiết kế để vô hiệu hóa (mục~\ref{sec:2.3}).
+\end{enumerate}
 
-\textbf{CH2 (S2): Khi chỉ có một lượng nhỏ dữ liệu đối kháng (8.012 cặp câu trong tập huấn luyện ViANLI): (a) các mô hình đạt hiệu năng đến mức nào? (b) mô hình thật sự suy luận hay chủ yếu học các quy luật bề mặt? (c) mức độ lộ nhãn qua hypothesis giữa XNLI và ViANLI khác nhau ra sao?}
+\medskip\noindent\textbf{CH2 (S2)}\quad\textit{Khi chỉ có một lượng nhỏ dữ liệu đối kháng (8.012 cặp câu trong tập huấn luyện ViANLI): (a) các mô hình đạt hiệu năng đến mức nào? (b) mô hình thật sự suy luận hay chủ yếu học các quy luật bề mặt? (c) mức độ lộ nhãn qua hypothesis giữa XNLI và ViANLI khác nhau ra sao?}
 
-Với 8.012 cặp câu ViANLI, các mô hình chỉ đạt quanh 37-48\% và phần lớn hiệu năng vẫn đến từ các quy luật bề mặt thay vì suy luận thực sự; trong khi đó, hiện tượng lộ nhãn qua hypothesis rất rõ rệt ở XNLI nhưng gần như không còn ở ViANLI.
+\noindent\textit{Trả lời:} Với 8.012 cặp câu ViANLI, các mô hình chỉ đạt quanh 37-48\% và phần lớn hiệu năng vẫn đến từ các quy luật bề mặt thay vì suy luận thực sự; trong khi đó, hiện tượng lộ nhãn qua hypothesis rất rõ rệt ở XNLI nhưng gần như không còn ở ViANLI.
 
-\begin{itemize}
-\item \textbf{(a) Mức hiệu năng đạt được:} Độ chính xác ở S2 dao động từ khoảng 37\% (fastText + FFNN, BiLSTM) lên 43-45\% (XLM-R-base, PhoBERT-base, TF-IDF + LR) và cao nhất ở mô hình đơn là 47,7\% với mDeBERTa-v3 (48,5\% với ensemble S2), còn rất xa mức đạt được trên XNLI và ViNLI.
-\item \textbf{(b) Suy luận thực sự hay quy luật bề mặt:} Phần lớn hiệu năng trên ViANLI đến từ tương quan bề mặt. TF-IDF + LR đạt 45,1\% trên ViANLI nhưng tụt xuống chỉ còn 27,9\% trên ViNLI. PhoBERT-base S2 học một quy luật đảo chiều so với S1 (``trùng nhiều từ thì không phải entailment''), khiến nhóm câu trùng nhiều từ trên ViNLI chỉ đúng 40,1\%. Ngoài ra, đặc điểm chia tập chính thức theo cặp câu của ViANLI (mục~\ref{sec:2.2}) khiến mô hình học thuộc quan hệ ``premise → nhãn'' bị dự đoán ngược trên tập kiểm tra.
-\item \textbf{(c) Mức độ lộ nhãn qua hypothesis:} Mô hình chỉ dùng hypothesis (TF-IDF + LR) đạt 53,8\% trên XNLI (cao hơn mô hình nhãn đa số hơn 20 điểm), xác nhận hiện tượng lộ nhãn qua hypothesis rõ rệt ở XNLI; ngược lại, trên ViANLI mô hình này chỉ đạt 31,7\% (S2), xấp xỉ mức đoán ngẫu nhiên.
-\end{itemize}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+\item \textit{Mức hiệu năng đạt được.} Độ chính xác ở S2 dao động từ khoảng 37\% (fastText + FFNN, BiLSTM) lên 43-45\% (XLM-R-base, PhoBERT-base, TF-IDF + LR) và cao nhất ở mô hình đơn là 47,7\% với mDeBERTa-v3 (48,5\% với ensemble S2), còn rất xa mức đạt được trên XNLI và ViNLI.
+\item \textit{Suy luận thực sự hay quy luật bề mặt.} Phần lớn hiệu năng trên ViANLI đến từ tương quan bề mặt. TF-IDF + LR đạt 45,1\% trên ViANLI nhưng tụt xuống chỉ còn 27,9\% trên ViNLI. PhoBERT-base S2 học một quy luật đảo chiều so với S1 (``trùng nhiều từ thì không phải entailment''), khiến nhóm câu trùng nhiều từ trên ViNLI chỉ đúng 40,1\%. Ngoài ra, đặc điểm chia tập chính thức theo cặp câu của ViANLI (mục~\ref{sec:2.2}) khiến mô hình học thuộc quan hệ ``premise → nhãn'' bị dự đoán ngược trên tập kiểm tra.
+\item \textit{Mức độ lộ nhãn qua hypothesis.} Mô hình chỉ dùng hypothesis (TF-IDF + LR) đạt 53,8\% trên XNLI (cao hơn mô hình nhãn đa số hơn 20 điểm), xác nhận hiện tượng lộ nhãn qua hypothesis rõ rệt ở XNLI; ngược lại, trên ViANLI mô hình này chỉ đạt 31,7\% (S2), xấp xỉ mức đoán ngẫu nhiên.
+\end{enumerate}
 
-\textbf{CH3 (S3): Trong thiết lập học chuyển giao (transfer learning) từ XNLI sang ViANLI: (a) học chuyển giao có tốt hơn chỉ huấn luyện trên ViANLI hay không? (b) mô hình đơn ngữ PhoBERT và mô hình đa ngữ XLM-R khác nhau thế nào về hiệu năng và độ ổn định?}
+\medskip\noindent\textbf{CH3 (S3)}\quad\textit{Trong thiết lập học chuyển giao (transfer learning) từ XNLI sang ViANLI: (a) học chuyển giao có tốt hơn chỉ huấn luyện trên ViANLI hay không? (b) mô hình đơn ngữ PhoBERT và mô hình đa ngữ XLM-R khác nhau thế nào về hiệu năng và độ ổn định?}
 
-Học chuyển giao từ XNLI không làm tăng điểm tổng trên ViANLI nhưng giúp giữ lại kiến thức tổng quát trên ViNLI và cải thiện độ ổn định; đồng thời PhoBERT-base vượt trội hoặc ngang XLM-R-base ở mọi kịch bản dù chỉ có khoảng một nửa số tham số.
+\noindent\textit{Trả lời:} Học chuyển giao từ XNLI không làm tăng điểm tổng trên ViANLI nhưng giúp giữ lại kiến thức tổng quát trên ViNLI và cải thiện độ ổn định; đồng thời PhoBERT-base vượt trội hoặc ngang XLM-R-base ở mọi kịch bản dù chỉ có khoảng một nửa số tham số.
 
-\begin{itemize}
-\item \textbf{(a) Tác động của học chuyển giao:} Trên ViANLI, S3 gần như ngang S2 (PhoBERT-base 44,6\% so với 44,4\%), nhưng cải thiện rõ ở nhóm câu trùng nhiều từ (49,9\% so với 44,3\%) và nhóm câu có từ phủ định trong hypothesis (43,3\% so với 36,4\%). Trên ViNLI, S3 giữ lại được gần hết hiệu năng của S1 (69,9\% so với 71,2\%), trong khi S2 chỉ đạt 54,4\%. Chỉ khi học chuyển giao từ nguồn dữ liệu NLI lớn hơn nhiều và có dữ liệu đối kháng (như mDeBERTa-v3) thì kết quả trên ViANLI mới tăng lên 47,7\%.
-\item \textbf{(b) So sánh PhoBERT-base và XLM-R-base:} PhoBERT-base (135 triệu tham số) đạt kết quả cao hơn hoặc tương đương XLM-R-base (278 triệu tham số) ở mọi kịch bản. Đặc biệt, ở S2 trên ViANLI, XLM-R-base mất ổn định nặng ở nhãn contradiction (F1 trung bình ba seed chỉ 8,8\%, riêng seed 123 không đoán contradiction câu nào); học chuyển giao ở S3 khắc phục được hiện tượng này (đưa F1 nhãn contradiction lên 37,8\% và macro F1 chung lên 42,8~±~1,4\%).
-\end{itemize}
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+\item \textit{Tác động của học chuyển giao.} Trên ViANLI, S3 gần như ngang S2 (PhoBERT-base 44,6\% so với 44,4\%), nhưng cải thiện rõ ở nhóm câu trùng nhiều từ (49,9\% so với 44,3\%) và nhóm câu có từ phủ định trong hypothesis (43,3\% so với 36,4\%). Trên ViNLI, S3 giữ lại được gần hết hiệu năng của S1 (69,9\% so với 71,2\%), trong khi S2 chỉ đạt 54,4\%. Chỉ khi học chuyển giao từ nguồn dữ liệu NLI lớn hơn nhiều và có dữ liệu đối kháng (như mDeBERTa-v3) thì kết quả trên ViANLI mới tăng lên 47,7\%.
+\item \textit{So sánh PhoBERT-base và XLM-R-base.} PhoBERT-base (135 triệu tham số) đạt kết quả cao hơn hoặc tương đương XLM-R-base (278 triệu tham số) ở mọi kịch bản. Đặc biệt, ở S2 trên ViANLI, XLM-R-base mất ổn định nặng ở nhãn contradiction (F1 trung bình ba seed chỉ 8,8\%, riêng seed 123 không đoán contradiction câu nào); học chuyển giao ở S3 khắc phục được hiện tượng này (đưa F1 nhãn contradiction lên 37,8\% và macro F1 chung lên 42,8~±~1,4\%).
+\end{enumerate}
 
 \subsection{Diễn giải các mẫu dự đoán đúng và sai}\label{sec:5.4}
 
