@@ -1,0 +1,69 @@
+% ================= LỜI CẢM ƠN =================
+\chapter*{Lời cảm ơn}
+
+Nhóm xin gửi lời cảm ơn chân thành đến TS. Nguyễn Trọng Chỉnh, giảng viên hướng dẫn môn Xử lý ngôn ngữ tự nhiên (CS221), đã truyền đạt kiến thức nền tảng và định hướng cho nhóm trong quá trình thực hiện đồ án.
+
+Nhóm cũng xin cảm ơn các tác giả của XNLI, ViANLI và ViNLI đã công bố dữ liệu phục vụ nghiên cứu, cùng các tác giả của những mô hình tiền huấn luyện được sử dụng trong đồ án.
+
+Dù đã cố gắng, báo cáo khó tránh khỏi thiếu sót. Nhóm rất mong nhận được ý kiến góp ý để hoàn thiện hơn.
+
+\vspace{1cm}
+\begin{flushright}
+\begin{minipage}{8.5cm}\centering
+TP. Hồ Chí Minh, năm 2026\\
+Nhóm sinh viên thực hiện\\[1.6cm]
+Ngô Nhật Quân\qquad Trương Thanh Quang
+\end{minipage}
+\end{flushright}
+
+% ================= MỤC LỤC, DANH MỤC =================
+\begingroup\setstretch{1.15}\setlength{\parskip}{0pt}
+\tableofcontents\clearpage
+\listoffigures\clearpage
+\listoftables\clearpage
+\endgroup
+
+\chapter*{Danh mục từ viết tắt}
+\begingroup\small\setstretch{1.05}\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{>{\bfseries}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+Viết tắt & \textbf{Viết đầy đủ} & \textbf{Nghĩa tiếng Việt} \\
+\midrule\endhead
+\bottomrule\endlastfoot
+ANLI & Adversarial Natural Language Inference & Bộ dữ liệu NLI đối kháng tiếng Anh \\
+BERT & Bidirectional Encoder Representations from Transformers & Mô hình biểu diễn mã hóa hai chiều dựa trên Transformer \\
+BiLSTM & Bidirectional Long Short-Term Memory & Mạng LSTM hai chiều \\
+CH1--CH3 & -- & Ba câu hỏi nghiên cứu của đồ án (mục~\ref{sec:1.5}) \\
+EDA & Exploratory Data Analysis & Phân tích thống kê mô tả dữ liệu \\
+FFNN & Feed-Forward Neural Network & Mạng nơron truyền thẳng \\
+GPU & Graphics Processing Unit & Bộ xử lý đồ họa \\
+IAA & Inter-Annotator Agreement & Mức đồng thuận giữa những người gán nhãn \\
+LR & Logistic Regression & Hồi quy logistic \\
+LSTM & Long Short-Term Memory & Mạng bộ nhớ dài ngắn hạn \\
+NLI & Natural Language Inference & Suy luận ngôn ngữ tự nhiên \\
+PoE & Product of Experts & Phương pháp khử thiên lệch bằng tích các mô hình \\
+S0 & -- & Đánh giá trực tiếp, không huấn luyện thêm \\
+S1 & -- & Kịch bản huấn luyện trên XNLI tiếng Việt \\
+S2 & -- & Kịch bản huấn luyện trên ViANLI \\
+S3 & -- & Kịch bản học chuyển giao từ XNLI sang ViANLI \\
+SNLI & Stanford Natural Language Inference & Bộ dữ liệu NLI tiếng Anh của Đại học Stanford \\
+TF-IDF & Term Frequency -- Inverse Document Frequency & Tần suất từ -- nghịch đảo tần suất văn bản \\
+XNLI & Cross-lingual Natural Language Inference & Bộ dữ liệu NLI đa ngôn ngữ \\
+\end{xltabular}
+\endgroup
+\clearpage
+
+% ================= TÓM TẮT: bắt đầu đánh số trang =================
+\pagenumbering{arabic}
+\hypersetup{pageanchor=true}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\normalsize\thepage}}
+\pagestyle{coso}
+\chapter*{Tóm tắt}\addcontentsline{toc}{chapter}{Tóm tắt}
+
+Suy luận ngôn ngữ tự nhiên (Natural Language Inference -- NLI) là bài toán xác định quan hệ entailment, neutral hoặc contradiction giữa một câu tiền đề và một câu giả thuyết. Với tiếng Việt, dữ liệu huấn luyện lớn chủ yếu được dịch máy, còn dữ liệu đối kháng viết trực tiếp bằng tiếng Việt vẫn ít. Đồ án khảo sát khả năng tổng quát hóa của các mô hình NLI giữa ba loại dữ liệu này và mức độ mô hình dựa vào quy luật bề mặt thay vì suy luận.
+
+Đồ án so sánh các mô hình thuộc nhiều hướng tiếp cận: TF-IDF kết hợp đặc trưng thủ công với Logistic Regression, fastText kết hợp mạng truyền thẳng, BiLSTM, PhoBERT-base, XLM-R-base, mDeBERTa-v3 đã học NLI và Qwen2.5-7B qua prompting. Thí nghiệm gồm ba kịch bản: huấn luyện trên 100.000 cặp câu XNLI tiếng Việt (S1), huấn luyện trên 8.012 cặp câu ViANLI (S2) và học chuyển giao từ XNLI sang ViANLI (S3). Các mô hình được đánh giá trên tập kiểm tra của XNLI, ViANLI và ViNLI. Nhóm cũng phân tích thủ công 50 mẫu và thử nghiệm khử thiên lệch bằng Product of Experts (PoE).
+
+Kết quả cho thấy PhoBERT-base huấn luyện trên XNLI đạt độ chính xác 76,6\% trên XNLI và 71,2\% trên ViNLI, nhưng chỉ đạt 28,0\% trên ViANLI, dưới mức ngẫu nhiên. Khi huấn luyện trên ViANLI, PhoBERT-base đạt 44,4\% trên bộ này, gần với 45,1\% của TF-IDF kết hợp Logistic Regression; tuy nhiên, mô hình sau chỉ còn 27,9\% trên ViNLI, cho thấy phần lớn hiệu năng đến từ tương quan bề mặt. Học chuyển giao không làm tăng đáng kể kết quả trên ViANLI (44,6\%) nhưng giữ được 69,9\% trên ViNLI. Khử thiên lệch bằng PoE ở kịch bản S1 nâng kết quả trên ViANLI từ 28,0\% lên 32,8\%, xác nhận quy luật trùng từ là một nguyên nhân gây suy giảm. Mô hình đơn tốt nhất trên ViANLI là mDeBERTa-v3 sau tinh chỉnh (47,7\%).
+
+\medskip\noindent\textbf{Từ khóa:} suy luận ngôn ngữ tự nhiên, tiếng Việt, dữ liệu đối kháng, học chuyển giao, khử thiên lệch.

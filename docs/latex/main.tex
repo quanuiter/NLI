@@ -1,6 +1,7 @@
 % Báo cáo đồ án CS221 - Suy luận ngôn ngữ tự nhiên tiếng Việt trên XNLI, ViANLI và ViNLI
 % Biên dịch: pdfLaTeX (mặc định của Overleaf), chạy 2 lần để cập nhật mục lục và tham chiếu.
-\documentclass[12pt,a4paper]{article}
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[fontsize=13pt]{fontsize}
 
 % ---------- Tiếng Việt ----------
 \usepackage[T5]{fontenc}
@@ -13,11 +14,11 @@
 \usepackage{courier}
 
 % ---------- Trang và dòng ----------
-\usepackage[left=3cm,right=2cm,top=2.5cm,bottom=2.5cm,headheight=15pt]{geometry}
+\usepackage[left=3.5cm,right=2cm,top=3cm,bottom=3.5cm,footskip=1.2cm]{geometry}
 \usepackage{setspace}
-\setstretch{1.25}
+\setstretch{1.44} % tương đương 1.5 lines của Word
 \setlength{\parindent}{1cm}
-\setlength{\parskip}{4pt}
+\setlength{\parskip}{3pt}
 \emergencystretch=3em
 \usepackage{indentfirst}
 
@@ -27,7 +28,8 @@
 \usepackage{booktabs,array,xltabular,multirow}
 \usepackage{caption}
 \usepackage{float}
-\usepackage{pdflscape}
+\usepackage{etoolbox,needspace}
+\usepackage[figuresright]{rotating}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
@@ -38,11 +40,8 @@
 \usepackage{url}
 \urlstyle{same}
 
-% ---------- Đánh số bảng, hình, công thức theo mục ----------
-\numberwithin{table}{section}
-\numberwithin{figure}{section}
-\numberwithin{equation}{section}
-\setcounter{secnumdepth}{3}
+% ---------- Đánh số bảng, hình, công thức theo chương ----------
+\setcounter{secnumdepth}{2}
 \setcounter{tocdepth}{2}
 
 % ---------- Tên gọi ----------
@@ -50,7 +49,8 @@
   \renewcommand{\contentsname}{Mục lục}%
   \renewcommand{\listtablename}{Danh mục bảng}%
   \renewcommand{\listfigurename}{Danh mục hình}%
-  \renewcommand{\refname}{Tài liệu tham khảo}%
+  \renewcommand{\bibname}{Tài liệu tham khảo}%
+  \renewcommand{\chaptername}{Chương}%
   \renewcommand{\tablename}{Bảng}%
   \renewcommand{\figurename}{Hình}%
   \renewcommand{\appendixname}{Phụ lục}}
@@ -59,83 +59,69 @@
 \captionsetup[figure]{skip=6pt}
 
 % ---------- Tiêu đề mục ----------
-\titleformat{\section}{\large\bfseries}{\thesection.}{0.5em}{}
+\newcommand{\cochuong}{\fontsize{14}{21}\selectfont\bfseries}
+\titleformat{\chapter}{\cochuong}{\chaptertitlename~\thechapter.}{0.5em}{\MakeUppercase}
+\titleformat{name=\chapter,numberless}{\cochuong\centering}{}{0pt}{\MakeUppercase}
+\titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
-\titleformat{\subsubsection}{\normalsize\bfseries\itshape}{\thesubsubsection.}{0.5em}{}
 \titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0pt}{}
-\titlespacing*{\section}{0pt}{14pt}{8pt}
-\titlespacing*{\subsection}{0pt}{10pt}{6pt}
-\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+\titlespacing*{\chapter}{0pt}{0pt}{14pt}
+\titlespacing*{\section}{0pt}{10pt}{5pt}
+\titlespacing*{\subsection}{0pt}{8pt}{4pt}
 \titlespacing*{\paragraph}{\parindent}{4pt}{0.5em}
-\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
-% Phụ lục: "Phụ lục A. ..."
-\makeatletter
-\g@addto@macro\appendix{%
-  \titleformat{\section}{\large\bfseries}{\appendixname~\thesection.}{0.5em}{}}
-\makeatother
+\usepackage{titletoc}
+\titlecontents{chapter}[0pt]{\addvspace{5pt}\bfseries}{\contentspush{\chuongtoc~\thecontentslabel.\ }}{}{\titlerule*[0.6pc]{.}\contentspage}
+\newcommand{\chuongtoc}{Chương}
 
-% ---------- Đầu trang, chân trang ----------
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\itshape CS221 - Xử lý ngôn ngữ tự nhiên}
-\fancyhead[R]{\small\itshape Suy luận ngôn ngữ tự nhiên tiếng Việt}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{0.4pt}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+% ---------- Số trang: giữa, bên dưới; phần đầu không đánh số ----------
+\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{coso}{\fancyhf{}\fancyfoot[C]{\normalsize\thepage}}
+\fancypagestyle{plain}{\fancyhf{}}
+\pagestyle{empty}
 
-\setlist{itemsep=2pt,topsep=4pt}
+\setlist{itemsep=2pt,topsep=4pt,parsep=2pt}
+\makeatletter\patchcmd{\thebibliography}{\sloppy}{\setlength{\itemsep}{0pt}\sloppy}{}{}\makeatother
 
 \hypersetup{pdftitle={Suy luận ngôn ngữ tự nhiên tiếng Việt trên XNLI, ViANLI và ViNLI},
             pdfauthor={Ngô Nhật Quân, Trương Thanh Quang}}
 
-\begin{document}
+\makeatletter
+\g@addto@macro\appendix{\addtocontents{toc}{\protect\renewcommand{\protect\chuongtoc}{Phụ lục}}}
+\makeatother
 
-% ================= TRANG BÌA =================
+\begin{document}
+\hypersetup{pageanchor=false}
+
+\newcommand{\bia}[2]{%
+\begingroup\setlength{\parindent}{0pt}%
 \begin{titlepage}
 \begin{tikzpicture}[remember picture,overlay]
-  \draw[line width=2pt]   ($(current page.north west)+(2.2cm,-1.6cm)$) rectangle ($(current page.south east)+(-1.4cm,1.6cm)$);
-  \draw[line width=0.6pt] ($(current page.north west)+(2.35cm,-1.75cm)$) rectangle ($(current page.south east)+(-1.55cm,1.75cm)$);
+  \draw[line width=2pt]   ($(current page.north west)+(2.5cm,-2cm)$) rectangle ($(current page.south east)+(-1.2cm,2cm)$);
+  \draw[line width=0.6pt] ($(current page.north west)+(2.65cm,-2.15cm)$) rectangle ($(current page.south east)+(-1.35cm,2.15cm)$);
 \end{tikzpicture}
-\centering
-\setstretch{1.2}
-{\large ĐẠI HỌC QUỐC GIA THÀNH PHỐ HỒ CHÍ MINH\par}
-{\large\bfseries TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN\par}
-{\large\bfseries KHOA HỆ THỐNG THÔNG TIN\par}
-\vspace{0.4cm}
-\rule{0.35\linewidth}{0.8pt}\par
+\centering\setstretch{1.2}\bfseries\par
+{\fontsize{14}{18}\selectfont ĐẠI HỌC QUỐC GIA TP. HỒ CHÍ MINH\par}
+{\fontsize{16}{20}\selectfont TRƯỜNG ĐẠI HỌC CÔNG NGHỆ THÔNG TIN\par}
+{\fontsize{16}{20}\selectfont KHOA HỆ THỐNG THÔNG TIN\par}
 \vspace{2.2cm}
-% Nếu có logo trường, tải lên thư mục figures/ rồi bỏ dấu % ở dòng dưới:
-% \includegraphics[width=3.2cm]{figures/logo_uit.png}\par\vspace{1cm}
-{\Large\bfseries ĐỒ ÁN MÔN HỌC\par}
-\vspace{0.3cm}
-{\large XỬ LÝ NGÔN NGỮ TỰ NHIÊN - CS221\par}
-\vspace{1.6cm}
-{\LARGE\bfseries SUY LUẬN NGÔN NGỮ TỰ NHIÊN TIẾNG VIỆT\\[4pt] TRÊN XNLI, ViANLI VÀ ViNLI\par}
-\vspace{2.4cm}
-\begin{tabular}{@{}ll@{}}
-\textbf{Giảng viên hướng dẫn:} & TS. Nguyễn Trọng Chỉnh \\[8pt]
-\textbf{Sinh viên thực hiện:}  & Ngô Nhật Quân - 23521258 \\
-                               & Trương Thanh Quang - 23521295 \\
-\end{tabular}
-\vfill
-{\large TP. Hồ Chí Minh, năm 2026\par}
+{\fontsize{14}{20}\selectfont #1\par}
+\vspace{2cm}
+{\fontsize{16}{20}\selectfont ĐỒ ÁN MÔN HỌC\par}
+\vspace{1cm}
+{\fontsize{20}{26}\selectfont SUY LUẬN NGÔN NGỮ TỰ NHIÊN\\ TIẾNG VIỆT TRÊN XNLI, ViANLI\\ VÀ ViNLI\par}
+\vspace{0.6cm}
+{\fontsize{15}{20}\selectfont VIETNAMESE NATURAL LANGUAGE INFERENCE\\ ON XNLI, ViANLI AND ViNLI\par}
 \vspace{1.2cm}
-\end{titlepage}
+{\fontsize{14}{20}\selectfont MÔN HỌC: XỬ LÝ NGÔN NGỮ TỰ NHIÊN – CS221\par}
+#2
+\vfill
+{\fontsize{13}{16}\selectfont TP. HỒ CHÍ MINH, 2026\par}
+\end{titlepage}\endgroup}
+\bia{NGÔ NHẬT QUÂN\\ TRƯƠNG THANH QUANG}{}
+\bia{NGÔ NHẬT QUÂN – 23521258\\ TRƯƠNG THANH QUANG – 23521295}{\vspace{1.4cm}{\fontsize{14}{20}\selectfont GIẢNG VIÊN HƯỚNG DẪN\\ TS. NGUYỄN TRỌNG CHỈNH\par}}
 
-% ================= MỤC LỤC =================
-\pagenumbering{roman}
-\begingroup
-\setstretch{1.1}
-\tableofcontents
-\clearpage
-\listoftables
-\clearpage
-\listoffigures
-\endgroup
-\clearpage
-\pagenumbering{arabic}
+\input{phandau.tex}
 
-% ================= NỘI DUNG =================
 \input{noidung.tex}
 
 \end{document}
