@@ -18,7 +18,7 @@
 \usepackage{setspace}
 \setstretch{1.44} % tương đương 1.5 lines của Word
 \setlength{\parindent}{1cm}
-\setlength{\parskip}{3pt}
+\setlength{\parskip}{4pt}
 \emergencystretch=3em
 \usepackage{indentfirst}
 
@@ -29,7 +29,7 @@
 \usepackage{caption}
 \usepackage{float}
 \usepackage{etoolbox,needspace}
-\usepackage[figuresright]{rotating}
+\usepackage{pdflscape}
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage{fancyhdr}
@@ -60,7 +60,7 @@
 
 % ---------- Tiêu đề mục ----------
 \newcommand{\cochuong}{\fontsize{14}{21}\selectfont\bfseries}
-\titleformat{\chapter}{\cochuong}{\chaptertitlename~\thechapter.}{0.5em}{\MakeUppercase}
+\titleformat{\chapter}{\cochuong}{\chaptertitlename~\thechapter.}{0.5em}{}
 \titleformat{name=\chapter,numberless}{\cochuong\centering}{}{0pt}{\MakeUppercase}
 \titleformat{\section}{\normalsize\bfseries}{\thesection.}{0.5em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection.}{0.5em}{}
@@ -79,7 +79,7 @@
 \fancypagestyle{plain}{\fancyhf{}}
 \pagestyle{empty}
 
-\setlist{itemsep=2pt,topsep=4pt,parsep=2pt}
+\setlist{itemsep=2pt,topsep=4pt}
 \makeatletter\patchcmd{\thebibliography}{\sloppy}{\setlength{\itemsep}{0pt}\sloppy}{}{}\makeatother
 
 \hypersetup{pdftitle={Suy luận ngôn ngữ tự nhiên tiếng Việt trên XNLI, ViANLI và ViNLI},

@@ -33,7 +33,6 @@ Viết tắt & \textbf{Viết đầy đủ} & \textbf{Nghĩa tiếng Việt} \\
 ANLI & Adversarial Natural Language Inference & Bộ dữ liệu NLI đối kháng tiếng Anh \\
 BERT & Bidirectional Encoder Representations from Transformers & Mô hình biểu diễn mã hóa hai chiều dựa trên Transformer \\
 BiLSTM & Bidirectional Long Short-Term Memory & Mạng LSTM hai chiều \\
-CH1--CH3 & -- & Ba câu hỏi nghiên cứu của đồ án (mục~\ref{sec:1.5}) \\
 EDA & Exploratory Data Analysis & Phân tích thống kê mô tả dữ liệu \\
 FFNN & Feed-Forward Neural Network & Mạng nơron truyền thẳng \\
 GPU & Graphics Processing Unit & Bộ xử lý đồ họa \\
@@ -42,10 +41,6 @@ LR & Logistic Regression & Hồi quy logistic \\
 LSTM & Long Short-Term Memory & Mạng bộ nhớ dài ngắn hạn \\
 NLI & Natural Language Inference & Suy luận ngôn ngữ tự nhiên \\
 PoE & Product of Experts & Phương pháp khử thiên lệch bằng tích các mô hình \\
-S0 & -- & Đánh giá trực tiếp, không huấn luyện thêm \\
-S1 & -- & Kịch bản huấn luyện trên XNLI tiếng Việt \\
-S2 & -- & Kịch bản huấn luyện trên ViANLI \\
-S3 & -- & Kịch bản học chuyển giao từ XNLI sang ViANLI \\
 SNLI & Stanford Natural Language Inference & Bộ dữ liệu NLI tiếng Anh của Đại học Stanford \\
 TF-IDF & Term Frequency -- Inverse Document Frequency & Tần suất từ -- nghịch đảo tần suất văn bản \\
 XNLI & Cross-lingual Natural Language Inference & Bộ dữ liệu NLI đa ngôn ngữ \\
@@ -60,10 +55,10 @@ XNLI & Cross-lingual Natural Language Inference & Bộ dữ liệu NLI đa ngôn
 \pagestyle{coso}
 \chapter*{Tóm tắt}\addcontentsline{toc}{chapter}{Tóm tắt}
 
-Suy luận ngôn ngữ tự nhiên (Natural Language Inference -- NLI) là bài toán xác định quan hệ entailment, neutral hoặc contradiction giữa một câu tiền đề và một câu giả thuyết. Với tiếng Việt, dữ liệu huấn luyện lớn chủ yếu được dịch máy, còn dữ liệu đối kháng viết trực tiếp bằng tiếng Việt vẫn ít. Đồ án khảo sát khả năng tổng quát hóa của các mô hình NLI giữa ba loại dữ liệu này và mức độ mô hình dựa vào quy luật bề mặt thay vì suy luận.
+Suy luận ngôn ngữ tự nhiên (Natural Language Inference -- NLI) là bài toán xác định quan hệ entailment, neutral hoặc contradiction giữa một câu tiền đề và một câu giả thuyết. Đối với tiếng Việt, dữ liệu huấn luyện quy mô lớn chủ yếu được dịch máy, trong khi dữ liệu đối kháng được viết trực tiếp bằng tiếng Việt còn hạn chế. Đồ án khảo sát khả năng tổng quát hóa của các mô hình NLI giữa dữ liệu dịch máy, dữ liệu tiếng Việt gốc và dữ liệu đối kháng, cũng như mức độ các mô hình dựa vào quy luật bề mặt.
 
-Đồ án so sánh các mô hình thuộc nhiều hướng tiếp cận: TF-IDF kết hợp đặc trưng thủ công với Logistic Regression, fastText kết hợp mạng truyền thẳng, BiLSTM, PhoBERT-base, XLM-R-base, mDeBERTa-v3 đã học NLI và Qwen2.5-7B qua prompting. Thí nghiệm gồm ba kịch bản: huấn luyện trên 100.000 cặp câu XNLI tiếng Việt (S1), huấn luyện trên 8.012 cặp câu ViANLI (S2) và học chuyển giao từ XNLI sang ViANLI (S3). Các mô hình được đánh giá trên tập kiểm tra của XNLI, ViANLI và ViNLI. Nhóm cũng phân tích thủ công 50 mẫu và thử nghiệm khử thiên lệch bằng Product of Experts (PoE).
+Đồ án so sánh các mô hình thuộc nhiều hướng tiếp cận: TF-IDF kết hợp đặc trưng thủ công với Logistic Regression, fastText kết hợp mạng truyền thẳng, BiLSTM, PhoBERT-base, XLM-R-base, mDeBERTa-v3 đã học NLI và mô hình ngôn ngữ lớn Qwen2.5-7B sử dụng qua prompting. Thực nghiệm được thiết kế theo ba kịch bản: huấn luyện trên 100.000 cặp câu XNLI tiếng Việt, huấn luyện trên 8.012 cặp câu ViANLI, và học chuyển giao từ XNLI sang ViANLI. Nhóm cũng phân tích thủ công 50 mẫu và khảo sát phương pháp khử thiên lệch Product of Experts.
 
-Kết quả cho thấy PhoBERT-base huấn luyện trên XNLI đạt độ chính xác 76,6\% trên XNLI và 71,2\% trên ViNLI, nhưng chỉ đạt 28,0\% trên ViANLI, dưới mức ngẫu nhiên. Khi huấn luyện trên ViANLI, PhoBERT-base đạt 44,4\% trên bộ này, gần với 45,1\% của TF-IDF kết hợp Logistic Regression; tuy nhiên, mô hình sau chỉ còn 27,9\% trên ViNLI, cho thấy phần lớn hiệu năng đến từ tương quan bề mặt. Học chuyển giao không làm tăng đáng kể kết quả trên ViANLI (44,6\%) nhưng giữ được 69,9\% trên ViNLI. Khử thiên lệch bằng PoE ở kịch bản S1 nâng kết quả trên ViANLI từ 28,0\% lên 32,8\%, xác nhận quy luật trùng từ là một nguyên nhân gây suy giảm. Mô hình đơn tốt nhất trên ViANLI là mDeBERTa-v3 sau tinh chỉnh (47,7\%).
+Kết quả cho thấy mô hình huấn luyện trên dữ liệu dịch máy tổng quát hóa tốt sang văn bản tiếng Việt gốc, với độ chính xác 71,2\% của PhoBERT-base trên ViNLI, nhưng không vượt được mức ngẫu nhiên trên dữ liệu đối kháng. Khi huấn luyện trên ViANLI, PhoBERT-base chỉ đạt kết quả tương đương mô hình TF-IDF kết hợp Logistic Regression trên bộ này, trong khi mô hình sau suy giảm mạnh trên ViNLI, cho thấy phần lớn hiệu năng bắt nguồn từ tương quan bề mặt. Học chuyển giao chủ yếu giúp bảo toàn khả năng tổng quát hóa trên ViNLI. Khử thiên lệch khi huấn luyện trên XNLI nâng kết quả trên ViANLI từ 28,0\% lên 32,8\%. Mô hình đơn tốt nhất trên ViANLI là mDeBERTa-v3 (47,7\%).
 
 \medskip\noindent\textbf{Từ khóa:} suy luận ngôn ngữ tự nhiên, tiếng Việt, dữ liệu đối kháng, học chuyển giao, khử thiên lệch.
