@@ -2,7 +2,7 @@
 
 \section{Bài toán suy luận ngôn ngữ tự nhiên}\label{sec:1.1}
 
-Suy luận ngôn ngữ tự nhiên (Natural Language Inference - NLI) là bài toán xác định quan hệ ngữ nghĩa giữa hai câu. Đầu vào của bài toán là một cặp câu gồm câu tiền đề (premise) và câu giả thuyết (hypothesis). Đầu ra là một nhãn cho biết, dựa trên nội dung của premise, có thể kết luận gì về tính đúng sai của hypothesis.
+Suy luận ngôn ngữ tự nhiên (Natural Language Inference -- NLI) là bài toán xác định quan hệ ngữ nghĩa giữa hai câu. Đầu vào của bài toán là một cặp câu gồm câu tiền đề (premise) và câu giả thuyết (hypothesis). Đầu ra là một nhãn cho biết, dựa trên nội dung của premise, có thể kết luận gì về tính đúng sai của hypothesis.
 
 Theo định nghĩa được dùng khi xây dựng bộ dữ liệu SNLI (Bowman và cộng sự, 2015) \cite{r1}, nếu một người đọc coi premise là đúng thì quan hệ giữa hai câu thuộc một trong ba trường hợp. Kéo theo (entailment): hypothesis chắc chắn hoặc gần như chắc chắn đúng. Mâu thuẫn (contradiction): hypothesis chắc chắn sai, tức là hai câu không thể cùng đúng. Trung lập (neutral): thông tin trong premise không đủ để khẳng định hypothesis đúng hay sai.
 
@@ -35,7 +35,7 @@ contradiction & Báo chí vài năm trước từng đăng tin Zhang bỏ mức 
 
 \section{Ứng dụng}\label{sec:1.2}
 
-NLI được xem là một năng lực nền của hiểu ngôn ngữ, vì nhiều bài toán thực tế có thể quy về câu hỏi ``từ văn bản này có suy ra được phát biểu kia hay không''. Thứ nhất, trong hệ thống hỏi đáp (question answering), NLI cho phép kiểm tra câu trả lời có thực sự được suy ra từ đoạn văn chứa thông tin hay không, thay vì chỉ trùng từ khóa với câu hỏi. Thứ hai, trong kiểm chứng thông tin (fact-checking), một phát biểu cần kiểm tra được đối chiếu với các bằng chứng thu thập được; nếu bằng chứng kéo theo phát biểu thì phát biểu được ủng hộ, còn nếu bằng chứng mâu thuẫn với phát biểu thì phát biểu bị bác bỏ. Thứ ba, NLI được dùng để kiểm tra mức độ trung thành của văn bản do mô hình sinh ra. Khi một mô hình ngôn ngữ lớn trả lời dựa trên tài liệu truy xuất được (Retrieval-Augmented Generation - RAG) hoặc khi tóm tắt văn bản, mỗi câu trong kết quả có thể được xem như một hypothesis và tài liệu gốc là premise; những câu không được tài liệu gốc kéo theo là dấu hiệu mô hình sinh thông tin không có cơ sở (hallucination). Cuối cùng, NLI còn cho phép phân loại văn bản không cần dữ liệu gán nhãn cho từng lớp (zero-shot classification): mỗi nhãn được viết thành một hypothesis, chẳng hạn ``Văn bản này nói về thể thao'', và nhãn nào được dự đoán là entailment với xác suất cao nhất sẽ được chọn.
+NLI được xem là một năng lực nền của hiểu ngôn ngữ, vì nhiều bài toán thực tế có thể quy về câu hỏi ``từ văn bản này có suy ra được phát biểu kia hay không''. Thứ nhất, trong hệ thống hỏi đáp (question answering), NLI cho phép kiểm tra câu trả lời có thực sự được suy ra từ đoạn văn chứa thông tin hay không, thay vì chỉ trùng từ khóa với câu hỏi. Thứ hai, trong kiểm chứng thông tin (fact-checking), một phát biểu cần kiểm tra được đối chiếu với các bằng chứng thu thập được; nếu bằng chứng kéo theo phát biểu thì phát biểu được ủng hộ, còn nếu bằng chứng mâu thuẫn với phát biểu thì phát biểu bị bác bỏ. Thứ ba, NLI được dùng để kiểm tra mức độ trung thành của văn bản do mô hình sinh ra. Khi một mô hình ngôn ngữ lớn trả lời dựa trên tài liệu truy xuất được (Retrieval-Augmented Generation -- RAG) hoặc khi tóm tắt văn bản, mỗi câu trong kết quả có thể được xem như một hypothesis và tài liệu gốc là premise; những câu không được tài liệu gốc kéo theo là dấu hiệu mô hình sinh thông tin không có cơ sở (hallucination). Cuối cùng, NLI còn cho phép phân loại văn bản không cần dữ liệu gán nhãn cho từng lớp (zero-shot classification): mỗi nhãn được viết thành một hypothesis, chẳng hạn ``Văn bản này nói về thể thao'', và nhãn nào được dự đoán là entailment với xác suất cao nhất sẽ được chọn.
 
 \section{Thách thức}\label{sec:1.3}
 
@@ -59,30 +59,27 @@ Mục tiêu của đồ án là xây dựng và so sánh nhiều mô hình từ 
 
 Đồ án tập trung trả lời ba câu hỏi nghiên cứu, mỗi câu tương ứng với một kịch bản thí nghiệm được mô tả ở chương~\ref{sec:3} và báo cáo kết quả ở chương~\ref{sec:4}:
 
-\begin{itemize}
-\item \textbf{Câu hỏi 1.} Khi huấn luyện trên dữ liệu dịch máy (XNLI tiếng Việt):
-\begin{enumerate}[label=(\alph*)]
+\paragraph{Câu hỏi 1.} Khi huấn luyện trên dữ liệu dịch máy (XNLI tiếng Việt):
+
+\begin{ycon}
 \item mô hình có tổng quát hóa tốt sang dữ liệu tiếng Việt gốc (ViNLI) hay không?
 \item mô hình đạt hiệu năng như thế nào trên dữ liệu đối kháng (ViANLI)?
-\end{enumerate}
-\end{itemize}
+\end{ycon}
 
-\begin{itemize}
-\item \textbf{Câu hỏi 2.} Khi chỉ có một lượng nhỏ dữ liệu đối kháng (8.012 cặp câu trong tập huấn luyện ViANLI):
-\begin{enumerate}[label=(\alph*)]
+\paragraph{Câu hỏi 2.} Khi chỉ có một lượng nhỏ dữ liệu đối kháng (8.012 cặp câu trong tập huấn luyện ViANLI):
+
+\begin{ycon}
 \item các mô hình đạt hiệu năng đến mức nào?
 \item mô hình thực sự suy luận hay chủ yếu học các quy luật bề mặt?
 \item mức độ lộ nhãn qua hypothesis giữa XNLI và ViANLI khác nhau ra sao?
-\end{enumerate}
-\end{itemize}
+\end{ycon}
 
-\begin{itemize}
-\item \textbf{Câu hỏi 3.} Trong thiết lập học chuyển giao (transfer learning) từ XNLI sang ViANLI:
-\begin{enumerate}[label=(\alph*)]
+\paragraph{Câu hỏi 3.} Trong thiết lập học chuyển giao (transfer learning) từ XNLI sang ViANLI:
+
+\begin{ycon}
 \item học chuyển giao có tốt hơn chỉ huấn luyện trên ViANLI hay không?
 \item mô hình đơn ngữ PhoBERT và mô hình đa ngữ XLM-R khác nhau như thế nào về hiệu năng và độ ổn định?
-\end{enumerate}
-\end{itemize}
+\end{ycon}
 
 \section{Đối tượng và phạm vi nghiên cứu}\label{sec:pv}
 
@@ -262,7 +259,7 @@ Ngược lại, ở ViANLI, tín hiệu này gần như không còn: tỉ lệ c
 
 \section{Phân tích thủ công 50 mẫu}\label{sec:2.4}
 
-Để hiểu rõ đặc điểm và độ khó của dữ liệu, nhóm phân tích thủ công 50 mẫu. Các mẫu được chọn ngẫu nhiên phân tầng từ tập huấn luyện, không lấy từ tập kiểm tra để không ảnh hưởng đến việc đánh giá mô hình: 25 mẫu từ XNLI và 25 mẫu từ ViANLI, mỗi bộ chia đều cho ba nhãn (9 entailment, 8 neutral và 8 contradiction), với seed cố định (seed 42) để có thể tái lập. Quy trình gồm hai bước. Ở bước thứ nhất, hai thành viên của nhóm gán nhãn độc lập cho toàn bộ 50 mẫu theo hình thức gán nhãn mù. Các mẫu được trộn ngẫu nhiên theo hai thứ tự khác nhau, đồng thời ẩn hoàn toàn nguồn dữ liệu, mã mẫu và nhãn gốc. Từ đó, nhóm đo mức đồng thuận giữa hai người gán (inter-annotator agreement - IAA) và mức đồng thuận với nhãn gốc bằng hệ số Cohen's kappa. Ở bước thứ hai, mỗi thành viên phụ trách 25 mẫu, xem nhãn gốc, gắn từ 1 đến 3 thẻ hiện tượng ngôn ngữ cho mỗi mẫu và giải thích lý do. Bộ 11 thẻ hiện tượng được trình bày ở Bảng~\ref{tab:2.4}.
+Để hiểu rõ đặc điểm và độ khó của dữ liệu, nhóm phân tích thủ công 50 mẫu. Các mẫu được chọn ngẫu nhiên phân tầng từ tập huấn luyện, không lấy từ tập kiểm tra để không ảnh hưởng đến việc đánh giá mô hình: 25 mẫu từ XNLI và 25 mẫu từ ViANLI, mỗi bộ chia đều cho ba nhãn (9 entailment, 8 neutral và 8 contradiction), với seed cố định (seed 42) để có thể tái lập. Quy trình gồm hai bước. Ở bước thứ nhất, hai thành viên của nhóm gán nhãn độc lập cho toàn bộ 50 mẫu theo hình thức gán nhãn mù. Các mẫu được trộn ngẫu nhiên theo hai thứ tự khác nhau, đồng thời ẩn hoàn toàn nguồn dữ liệu, mã mẫu và nhãn gốc. Từ đó, nhóm đo mức đồng thuận giữa hai người gán (inter-annotator agreement -- IAA) và mức đồng thuận với nhãn gốc bằng hệ số Cohen's kappa. Ở bước thứ hai, mỗi thành viên phụ trách 25 mẫu, xem nhãn gốc, gắn từ 1 đến 3 thẻ hiện tượng ngôn ngữ cho mỗi mẫu và giải thích lý do. Bộ 11 thẻ hiện tượng được trình bày ở Bảng~\ref{tab:2.4}.
 
 \begingroup\small\setstretch{1.05}\setlength{\tabcolsep}{4pt}
 \begin{xltabular}{\linewidth}{ll>{\raggedright\arraybackslash\hsize=1.00\hsize}X}
@@ -409,12 +406,12 @@ Gắn kết thẻ - nhãn (trên cả 50 mẫu) & PARA → E: 11/11 · SPEC → 
 
 Từ Bảng~\ref{tab:2.5} đến Bảng~\ref{tab:2.8}, nhóm rút ra bốn nhận xét chính:
 
-\begin{itemize}
-\item Thứ nhất, lỗi dịch máy là nguyên nhân chính dẫn đến sai lệch so với nhãn gốc trên XNLI. Khi chỉ xét 12 mẫu không có lỗi dịch, độ khớp với nhãn gốc của Thành viên A tăng từ 68,0\% lên 83,3\%.
-\item Thứ hai, ViANLI khó hơn XNLI rõ rệt ngay cả khi xét cùng hai thành viên trong cùng một lượt gán nhãn mù: cả hai chỉ khớp với nhãn gốc ở gần một nửa số mẫu, thấp hơn đáng kể so với XNLI.
-\item Thứ ba, mức khớp hạn chế của người đọc trên ViANLI góp phần lý giải vì sao các mô hình mạnh ở chương~\ref{sec:4} cũng chỉ hội tụ trong khoảng 44-48\%.
-\item Thứ tư, các hiện tượng ngôn ngữ có liên hệ khá chặt với nhãn ở XNLI, tiêu biểu là phủ định thường đi kèm contradiction, nhưng mối liên hệ này yếu hơn nhiều ở ViANLI. Nhận xét này phù hợp với kết quả của mô hình chỉ dùng hypothesis ở chương~\ref{sec:4}: mô hình vượt xa mức ngẫu nhiên trên XNLI nhưng không vượt được mức này trên ViANLI.
-\end{itemize}
+\begin{enumerate}
+\item Lỗi dịch máy là nguyên nhân chính dẫn đến sai lệch so với nhãn gốc trên XNLI. Khi chỉ xét 12 mẫu không có lỗi dịch, độ khớp với nhãn gốc của Thành viên A tăng từ 68,0\% lên 83,3\%.
+\item ViANLI khó hơn XNLI rõ rệt ngay cả khi xét cùng hai thành viên trong cùng một lượt gán nhãn mù: cả hai chỉ khớp với nhãn gốc ở gần một nửa số mẫu, thấp hơn đáng kể so với XNLI.
+\item Mức khớp hạn chế của người đọc trên ViANLI góp phần lý giải vì sao các mô hình mạnh ở chương~\ref{sec:4} cũng chỉ hội tụ trong khoảng 44-48\%.
+\item Các hiện tượng ngôn ngữ có liên hệ khá chặt với nhãn ở XNLI, tiêu biểu là phủ định thường đi kèm contradiction, nhưng mối liên hệ này yếu hơn nhiều ở ViANLI. Nhận xét này phù hợp với kết quả của mô hình chỉ dùng hypothesis ở chương~\ref{sec:4}: mô hình vượt xa mức ngẫu nhiên trên XNLI nhưng không vượt được mức này trên ViANLI.
+\end{enumerate}
 
 \chapter{Phương pháp}\label{sec:3}
 
@@ -543,7 +540,7 @@ Mô hình chỉ dùng hypothesis (TF-IDF + LR) giống mô hình TF-IDF + LR đ�
 
 \subsection{Kiến trúc chung của fastText + FFNN và BiLSTM}
 
-Hai mô hình fastText + FFNN và BiLSTM đều theo cách tiếp cận của InferSent \cite{r7}: mã hóa riêng từng câu thành một vector, $\mathbf{u}$ cho premise và $\mathbf{v}$ cho hypothesis, rồi ghép thành vector đặc trưng của cặp câu:\begin{equation}\mathbf{x}=[\mathbf{u};\mathbf{v};|\mathbf{u}-\mathbf{v}|;\mathbf{u}\odot \mathbf{v}],\end{equation}trong đó dấu ``;'' là phép ghép vector, $|\mathbf{u}-\mathbf{v}|$ là trị tuyệt đối hiệu từng thành phần và $\odot$ là phép nhân từng thành phần. Thành phần $|\mathbf{u}-\mathbf{v}|$ có giá trị nhỏ ở những chiều mà hai câu giống nhau và lớn ở những chiều khác nhau, còn $\mathbf{u}\odot \mathbf{v}$ lớn khi cả hai câu cùng có giá trị lớn ở một chiều. Nhờ đó, phép so sánh hai câu được đưa sẵn vào đặc trưng, bộ phân loại không phải tự học cách so sánh. Vector $\mathbf{x}$ đi qua mạng nơron truyền thẳng (Feedforward Neural Network - FFNN) với hàm kích hoạt ReLU: $\mathbf{h}=\mathrm{ReLU}(W_1\mathbf{x}+\mathbf{b}_1)$, rồi qua lớp softmax để ra xác suất ba nhãn. Mô hình được huấn luyện bằng hàm mất mát cross-entropy (mục~\ref{sec:3.1}) với thuật toán tối ưu Adam. Sau mỗi epoch, nhóm tính macro F1 trên tập phát triển; nếu ba epoch liên tiếp không cải thiện thì dừng huấn luyện (early stopping) và giữ trọng số tốt nhất. Cả hai mô hình dùng word embedding fastText 300 chiều; khoảng 0,4-1\% lượt âm tiết không có vector được gán vector 0.
+Hai mô hình fastText + FFNN và BiLSTM đều theo cách tiếp cận của InferSent \cite{r7}: mã hóa riêng từng câu thành một vector, $\mathbf{u}$ cho premise và $\mathbf{v}$ cho hypothesis, rồi ghép thành vector đặc trưng của cặp câu:\begin{equation}\mathbf{x}=[\mathbf{u};\mathbf{v};|\mathbf{u}-\mathbf{v}|;\mathbf{u}\odot \mathbf{v}],\end{equation}trong đó dấu ``;'' là phép ghép vector, $|\mathbf{u}-\mathbf{v}|$ là trị tuyệt đối hiệu từng thành phần và $\odot$ là phép nhân từng thành phần. Thành phần $|\mathbf{u}-\mathbf{v}|$ có giá trị nhỏ ở những chiều mà hai câu giống nhau và lớn ở những chiều khác nhau, còn $\mathbf{u}\odot \mathbf{v}$ lớn khi cả hai câu cùng có giá trị lớn ở một chiều. Nhờ đó, phép so sánh hai câu được đưa sẵn vào đặc trưng, bộ phân loại không phải tự học cách so sánh. Vector $\mathbf{x}$ đi qua mạng nơron truyền thẳng (Feedforward Neural Network -- FFNN) với hàm kích hoạt ReLU: $\mathbf{h}=\mathrm{ReLU}(W_1\mathbf{x}+\mathbf{b}_1)$, rồi qua lớp softmax để ra xác suất ba nhãn. Mô hình được huấn luyện bằng hàm mất mát cross-entropy (mục~\ref{sec:3.1}) với thuật toán tối ưu Adam. Sau mỗi epoch, nhóm tính macro F1 trên tập phát triển; nếu ba epoch liên tiếp không cải thiện thì dừng huấn luyện (early stopping) và giữ trọng số tốt nhất. Cả hai mô hình dùng word embedding fastText 300 chiều; khoảng 0,4-1\% lượt âm tiết không có vector được gán vector 0.
 
 \subsection{fastText trung bình kết hợp FFNN}
 
@@ -1022,33 +1019,33 @@ Sự phù hợp này củng cố độ tin cậy của quy trình cài đặt v�
 
 \section{Trả lời các câu hỏi nghiên cứu}\label{sec:5.3}
 
-\medskip\noindent\textbf{Câu hỏi 1.}\quad\textit{Khi huấn luyện trên dữ liệu dịch máy (XNLI tiếng Việt): (a) mô hình có tổng quát hóa tốt sang dữ liệu tiếng Việt gốc (ViNLI) hay không? (b) mô hình đạt hiệu năng như thế nào trên dữ liệu đối kháng (ViANLI)?}
+\paragraph{Câu hỏi 1.} \textit{Khi huấn luyện trên dữ liệu dịch máy (XNLI tiếng Việt): (a) mô hình có tổng quát hóa tốt sang dữ liệu tiếng Việt gốc (ViNLI) hay không? (b) mô hình đạt hiệu năng như thế nào trên dữ liệu đối kháng (ViANLI)?}
 
-\noindent\textit{Trả lời:} Mô hình tổng quát hóa \textbf{tốt} sang dữ liệu tiếng Việt gốc, nhưng \textbf{không} tổng quát hóa được sang dữ liệu đối kháng.
+\textit{Trả lời:} Mô hình tổng quát hóa \textbf{tốt} sang dữ liệu tiếng Việt gốc, nhưng \textbf{không} tổng quát hóa được sang dữ liệu đối kháng.
 
-\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+\begin{ycon}
 \item \textit{Tổng quát hóa sang dữ liệu tiếng Việt gốc.} PhoBERT-base huấn luyện trên XNLI đạt 71,2\% trên ViNLI, chỉ thấp hơn khoảng 5 điểm so với kết quả trên chính XNLI; XLM-R-base cho xu hướng tương tự. Như vậy, mặc dù tập huấn luyện chứa nhiều lỗi dịch, kiến thức mà mô hình học được vẫn có thể áp dụng cho văn bản tiếng Việt gốc không mang tính đối kháng. Kết quả này cho thấy dữ liệu dịch máy là một nguồn huấn luyện có giá trị thực tiễn khi dữ liệu tiếng Việt gốc còn khan hiếm.
 \item \textit{Hiệu năng trên dữ liệu đối kháng.} Trên ViANLI, mọi mô hình huấn luyện trên XNLI đều không vượt được mức ngẫu nhiên. Phân tích lỗi cho thấy nguyên nhân chính là mô hình đã học từ XNLI quy luật ``hai câu trùng nhiều từ thì là entailment''. Ở nhóm câu có độ trùng từ cao của ViANLI, PhoBERT-base chỉ dự đoán đúng 21,3\%; xét trên toàn tập kiểm tra, mô hình dự đoán entailment cho hơn 40\% số câu thực chất mang nhãn neutral hoặc contradiction. Đây chính là quy luật bề mặt mà ViANLI được thiết kế để vô hiệu hóa (mục~\ref{sec:2.3}), do đó kết quả dưới mức ngẫu nhiên phản ánh một sai lệch có hệ thống chứ không phải sự thiếu ổn định của mô hình.
-\end{enumerate}
+\end{ycon}
 
-\medskip\noindent\textbf{Câu hỏi 2.}\quad\textit{Khi chỉ có một lượng nhỏ dữ liệu đối kháng (8.012 cặp câu trong tập huấn luyện ViANLI): (a) các mô hình đạt hiệu năng đến mức nào? (b) mô hình thực sự suy luận hay chủ yếu học các quy luật bề mặt? (c) mức độ lộ nhãn qua hypothesis giữa XNLI và ViANLI khác nhau ra sao?}
+\paragraph{Câu hỏi 2.} \textit{Khi chỉ có một lượng nhỏ dữ liệu đối kháng (8.012 cặp câu trong tập huấn luyện ViANLI): (a) các mô hình đạt hiệu năng đến mức nào? (b) mô hình thực sự suy luận hay chủ yếu học các quy luật bề mặt? (c) mức độ lộ nhãn qua hypothesis giữa XNLI và ViANLI khác nhau ra sao?}
 
-\noindent\textit{Trả lời:} Các mô hình chỉ đạt khoảng 37-48\% trên ViANLI và phần lớn hiệu năng này bắt nguồn từ các quy luật bề mặt. Hiện tượng lộ nhãn qua hypothesis thể hiện rõ rệt ở XNLI nhưng gần như không còn ở ViANLI.
+\textit{Trả lời:} Các mô hình chỉ đạt khoảng 37-48\% trên ViANLI và phần lớn hiệu năng này bắt nguồn từ các quy luật bề mặt. Hiện tượng lộ nhãn qua hypothesis thể hiện rõ rệt ở XNLI nhưng gần như không còn ở ViANLI.
 
-\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+\begin{ycon}
 \item \textit{Mức hiệu năng đạt được.} Các mô hình được phân thành ba nhóm. fastText + FFNN và BiLSTM chỉ cao hơn mức ngẫu nhiên vài điểm; TF-IDF + LR, PhoBERT-base và XLM-R-base đạt khoảng 43-45\%; mDeBERTa-v3 đạt 47,7\%, cao nhất trong các mô hình đơn. Kể cả kết quả tốt nhất cũng thấp hơn nhiều so với mức mà các mô hình Transformer đạt được trên XNLI, cho thấy hơn 8.000 cặp câu đối kháng chưa đủ để các mô hình giải quyết tốt bài toán.
 \item \textit{Suy luận thực sự hay quy luật bề mặt.} Ba quan sát cho thấy quy luật bề mặt đóng vai trò chủ đạo. Thứ nhất, TF-IDF + LR đạt 45,1\% trên ViANLI nhưng giảm xuống dưới mức ngẫu nhiên trên ViNLI, nghĩa là các quy luật học được chỉ có hiệu lực trong phạm vi ViANLI. Thứ hai, PhoBERT-base học một quy luật ngược chiều so với khi huấn luyện trên XNLI, ``trùng nhiều từ thì không phải entailment'', khiến kết quả suy giảm mạnh ở nhóm câu có độ trùng từ cao của ViNLI. Thứ ba, do cách phân chia tập dữ liệu của ViANLI (mục~\ref{sec:2.2}), việc ghi nhớ quan hệ ``premise → nhãn'' dẫn đến dự đoán ngược trên tập kiểm tra, tạo thêm một nguồn sai lệch không liên quan đến năng lực suy luận.
 \item \textit{Mức độ lộ nhãn qua hypothesis.} Mô hình chỉ dùng hypothesis đạt 53,8\% trên XNLI, cao hơn mô hình nhãn đa số hơn 20 điểm, mặc dù không tiếp cận premise. Trên ViANLI, cùng mô hình chỉ đạt 31,7\%, xấp xỉ mức ngẫu nhiên. Sự khác biệt này cho thấy quy trình thu thập đối kháng của ViANLI đã kiểm soát hiệu quả hiện tượng lộ nhãn, qua đó khiến bộ dữ liệu trở thành thước đo phù hợp hơn cho năng lực suy luận.
-\end{enumerate}
+\end{ycon}
 
-\medskip\noindent\textbf{Câu hỏi 3.}\quad\textit{Trong thiết lập học chuyển giao (transfer learning) từ XNLI sang ViANLI: (a) học chuyển giao có tốt hơn chỉ huấn luyện trên ViANLI hay không? (b) mô hình đơn ngữ PhoBERT và mô hình đa ngữ XLM-R khác nhau như thế nào về hiệu năng và độ ổn định?}
+\paragraph{Câu hỏi 3.} \textit{Trong thiết lập học chuyển giao (transfer learning) từ XNLI sang ViANLI: (a) học chuyển giao có tốt hơn chỉ huấn luyện trên ViANLI hay không? (b) mô hình đơn ngữ PhoBERT và mô hình đa ngữ XLM-R khác nhau như thế nào về hiệu năng và độ ổn định?}
 
-\noindent\textit{Trả lời:} Học chuyển giao không làm tăng kết quả tổng thể trên ViANLI, nhưng giúp mô hình bảo toàn khả năng tổng quát hóa trên ViNLI và cải thiện độ ổn định. PhoBERT-base đạt kết quả cao hơn hoặc tương đương XLM-R-base ở mọi kịch bản, dù chỉ có khoảng một nửa số tham số.
+\textit{Trả lời:} Học chuyển giao không làm tăng kết quả tổng thể trên ViANLI, nhưng giúp mô hình bảo toàn khả năng tổng quát hóa trên ViNLI và cải thiện độ ổn định. PhoBERT-base đạt kết quả cao hơn hoặc tương đương XLM-R-base ở mọi kịch bản, dù chỉ có khoảng một nửa số tham số.
 
-\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=3pt]
+\begin{ycon}
 \item \textit{Tác động của học chuyển giao.} Xét trên toàn bộ tập kiểm tra ViANLI, kết quả của PhoBERT-base gần như không thay đổi so với khi chỉ huấn luyện trên ViANLI. Tuy nhiên, sự thay đổi trở nên rõ ràng khi xét theo nhóm câu: mô hình cải thiện ở nhóm có độ trùng từ cao và nhóm có từ phủ định trong hypothesis, đồng thời suy giảm ở nhóm có độ trùng từ thấp, vốn là nhóm được hưởng lợi từ quy luật bề mặt của ViANLI (Phụ lục~\ref{sec:D}). Trên ViNLI, học chuyển giao duy trì được 69,9\%, gần bằng mức của mô hình huấn luyện trên XNLI, trong khi mô hình chỉ huấn luyện trên ViANLI đạt 54,4\%. Như vậy, lợi ích của học chuyển giao nằm ở khả năng tổng quát hóa hơn là ở kết quả trên dữ liệu đối kháng. Kết quả trên ViANLI chỉ được nâng lên khi mô hình khởi đầu đã học từ nguồn dữ liệu NLI lớn và đa dạng hơn nhiều, như trường hợp mDeBERTa-v3.
 \item \textit{So sánh mô hình đơn ngữ và mô hình đa ngữ.} Khi huấn luyện trên XNLI, PhoBERT-base cao hơn XLM-R-base trên cả ba tập kiểm tra. Trên ViANLI, độ chính xác của hai mô hình tương đương nhau, song XLM-R-base kém ổn định hơn rõ rệt khi chỉ huấn luyện trên bộ dữ liệu này: F1 trung bình của nhãn contradiction chỉ đạt 8,8\%. Học chuyển giao nâng chỉ số này lên 37,8\%, cho thấy giai đoạn huấn luyện trên XNLI cung cấp một điểm khởi đầu giúp mô hình đa ngữ phân biệt đủ ba nhãn.
-\end{enumerate}
+\end{ycon}
 
 \section{Diễn giải các mẫu dự đoán đúng và sai}\label{sec:5.4}
 
@@ -1162,18 +1159,18 @@ Do các mô hình từ TF-IDF + LR đến PhoBERT-base và XLM-R-base đều đ�
 
 \chapter{Kết luận}\label{sec:kl}
 
-Đồ án đã xây dựng và so sánh các mô hình cho bài toán suy luận ngôn ngữ tự nhiên tiếng Việt, từ mô hình nhãn đa số, TF-IDF + LR, fastText + FFNN và BiLSTM đến các mô hình Transformer PhoBERT-base và XLM-R-base, cùng hai mô hình khảo sát thêm là mDeBERTa-v3 đã học NLI và mô hình ngôn ngữ lớn Qwen2.5-7B. Các mô hình được đánh giá trên ba tập kiểm tra XNLI, ViANLI và ViNLI theo ba kịch bản: huấn luyện trên XNLI, huấn luyện trên ViANLI và học chuyển giao. Bên cạnh đó, nhóm đã phân tích thủ công 50 mẫu dữ liệu và diễn giải 20 mẫu dự đoán.
+Đồ án đã xây dựng và so sánh các mô hình cho bài toán suy luận ngôn ngữ tự nhiên tiếng Việt, từ mô hình nhãn đa số, TF-IDF + LR, fastText + FFNN và BiLSTM đến các mô hình Transformer PhoBERT-base và XLM-R-base, cùng hai mô hình khảo sát thêm là mDeBERTa-v3 đã học NLI và mô hình ngôn ngữ lớn Qwen2.5-7B. Các mô hình được đánh giá trên ba tập kiểm tra XNLI, ViANLI và ViNLI theo ba kịch bản thí nghiệm. Bên cạnh đó, nhóm đã phân tích thủ công 50 mẫu dữ liệu và diễn giải 20 mẫu dự đoán.
 
 Các kết quả chính của đồ án gồm:
 
 \begin{enumerate}
 \item Mô hình huấn luyện trên dữ liệu dịch máy tổng quát hóa tốt sang văn bản tiếng Việt gốc, với 71,2\% của PhoBERT-base trên ViNLI, nhưng không vượt được mức ngẫu nhiên trên dữ liệu đối kháng ViANLI.
 \item Phần lớn hiệu năng trên ViANLI bắt nguồn từ các quy luật bề mặt như độ trùng từ giữa hai câu. Các quy luật này đảo chiều giữa các bộ dữ liệu, do đó kết quả cao trên một bộ dữ liệu không đồng nghĩa với năng lực suy luận.
-\item Học chuyển giao từ XNLI giúp mô hình bảo toàn khả năng tổng quát hóa nhưng không cải thiện kết quả trên ViANLI. Mô hình đơn tốt nhất trên bộ này là mDeBERTa-v3 với 47,7\%, nhờ tận dụng nguồn dữ liệu NLI lớn và đa dạng.
+\item Học chuyển giao từ XNLI giúp mô hình bảo toàn khả năng tổng quát hóa nhưng không cải thiện kết quả trên ViANLI. Mô hình đơn tốt nhất trên bộ này là mDeBERTa-v3 với 47,7\%.
 \item Khử thiên lệch bằng Product of Experts cải thiện kết quả trên ViANLI khi huấn luyện trên XNLI và cải thiện kết quả trên ViNLI khi kết hợp với học chuyển giao, qua đó xác nhận quy luật trùng từ là một nguyên nhân gây suy giảm hiệu năng.
 \end{enumerate}
 
-Về đóng góp, đồ án cung cấp một so sánh thống nhất giữa các mô hình cổ điển, mô hình nơron và mô hình ngôn ngữ lớn trên ba loại dữ liệu NLI tiếng Việt, kèm theo phân tích dữ liệu, phân tích lỗi và mã nguồn phục vụ việc tái lập kết quả.
+Về đóng góp, đồ án cung cấp một so sánh thống nhất giữa các mô hình cổ điển, mô hình nơron và mô hình ngôn ngữ lớn trên ba loại dữ liệu NLI tiếng Việt, kèm phân tích lỗi và mã nguồn để tái lập kết quả.
 
 \clearpage
 \chapter{Hướng phát triển}\label{sec:hpt}
