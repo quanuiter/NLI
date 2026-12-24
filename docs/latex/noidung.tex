@@ -210,7 +210,7 @@ UID của ViANLI chứa mã nhãn & 100\% tập dev và test & Không đưa UID 
 Câu rỗng hoàn toàn & 0 & Không cần xử lý \\
 Câu rất ngắn (premise < 3 hoặc hypothesis < 2 âm tiết) & 286 mẫu, đều ở XNLI train & Giữ nguyên: phần lớn là câu hội thoại hợp lệ, chỉ chiếm 0,3\% \\
 Ký tự lỗi mã hóa (U+FFFD) & 1 mẫu (XNLI train) & Giữ nguyên: nằm trong tên riêng, không ảnh hưởng nhãn \\
-Cặp câu trùng lặp trong cùng một tập & XNLI train: 19 cặp; ViANLI test: 1 cặp & Giữ nguyên, do chiếm dưới 0,04\%. \\
+Cặp câu trùng lặp trong cùng một tập & XNLI train: 19 cặp; ViANLI test: 1 cặp & Giữ nguyên, do chiếm không quá 0,1\% mỗi tập \\
 Cặp câu trùng nhưng khác nhãn & 15 cặp (XNLI train) & Giữ nguyên, ghi nhận là nhiễu nhãn của bản dịch máy \\
 Cặp câu test xuất hiện trong train & XNLI 0/5.010; ViANLI 2/1.000; ViNLI 0/2.264 & Giữ nguyên (0,2\%), báo cáo minh bạch \\
 Premise test xuất hiện trong train & XNLI 0; ViANLI 956/1.000; ViNLI 29/2.264 & Giữ nguyên, phân tích ở đoạn dưới \\
@@ -397,20 +397,20 @@ Các chỉ số chi tiết tách theo nguyên nhân lệch nhãn của hai thàn
 \endfoot
 \bottomrule
 \endlastfoot
-Tỉ lệ ca lệch XNLI có lỗi dịch (TRANS) & 6/8 mẫu & 5/9 mẫu & Lỗi dịch là nguyên nhân lệch chính trên XNLI \\
+Tỉ lệ ca lệch XNLI có lỗi dịch (TRANS) & 6/8 mẫu & 5/9 mẫu & Hơn một nửa số ca lệch trên XNLI có lỗi dịch \\
 Độ khớp trên 12 mẫu XNLI không lỗi dịch & 10/12 (83,3\%) & 8/12 (66,7\%) & Tập đồng thuận XNLI chỉ lệch 3/16 mẫu (mẫu 1, 5, 6) \\
 Độ khớp trên 25 mẫu ViANLI & 12/25 (48,0\%) & 12/25 (48,0\%) & Tập đồng thuận ViANLI lệch 7/16 mẫu (mẫu 40 và 6 ca ranh giới) \\
-Gắn kết thẻ - nhãn (trên cả 50 mẫu) & PARA → E: 11/11 · SPEC → N: 13/15 · NEG → C: 5/6 & - & Rõ rệt trên XNLI, yếu hơn nhiều trên ViANLI \\
+Gắn kết thẻ - nhãn (trên cả 50 mẫu) & PARA → E: 11/11 · SPEC → N: 13/15 · NEG → C: 5/6 & - & XNLI: 20/20 thẻ; ViANLI: 9/12 thẻ \\
 \end{xltabular}
 \endgroup
 
 Từ Bảng~\ref{tab:2.5} đến Bảng~\ref{tab:2.8}, nhóm rút ra bốn nhận xét chính:
 
 \begin{enumerate}
-\item Lỗi dịch máy là nguyên nhân chính dẫn đến sai lệch so với nhãn gốc trên XNLI. Khi chỉ xét 12 mẫu không có lỗi dịch, độ khớp với nhãn gốc của Thành viên A tăng từ 68,0\% lên 83,3\%.
+\item Lỗi dịch máy là một nguồn sai lệch đáng kể so với nhãn gốc trên XNLI: lỗi này xuất hiện ở 6/8 ca lệch của Thành viên A và 5/9 ca lệch của Thành viên B. Khi chỉ xét 12 mẫu không có lỗi dịch, độ khớp với nhãn gốc tăng từ 68,0\% lên 83,3\% ở Thành viên A, nhưng chỉ từ 64,0\% lên 66,7\% ở Thành viên B.
 \item ViANLI khó hơn XNLI rõ rệt ngay cả khi xét cùng hai thành viên trong cùng một lượt gán nhãn mù: cả hai chỉ khớp với nhãn gốc ở gần một nửa số mẫu, thấp hơn đáng kể so với XNLI.
 \item Mức khớp hạn chế của người đọc trên ViANLI góp phần lý giải vì sao các mô hình mạnh ở chương~\ref{sec:4} cũng chỉ hội tụ trong khoảng 44-48\%.
-\item Các hiện tượng ngôn ngữ có liên hệ khá chặt với nhãn ở XNLI, tiêu biểu là phủ định thường đi kèm contradiction, nhưng mối liên hệ này yếu hơn nhiều ở ViANLI. Nhận xét này phù hợp với kết quả của mô hình chỉ dùng hypothesis ở chương~\ref{sec:4}: mô hình vượt xa mức ngẫu nhiên trên XNLI nhưng không vượt được mức này trên ViANLI.
+\item Trong các mẫu XNLI, ba thẻ diễn đạt lại, thêm thông tin và phủ định lần lượt luôn đi kèm entailment, neutral và contradiction. Ở ViANLI, thẻ diễn đạt lại vẫn luôn đi kèm entailment, nhưng thẻ thêm thông tin chỉ ứng với neutral ở 5/7 mẫu; thẻ phủ định chỉ có một mẫu nên chưa đủ cơ sở để nhận xét.
 \end{enumerate}
 
 \chapter{Phương pháp}\label{sec:3}
@@ -902,7 +902,7 @@ Các mô hình tổ hợp (ensemble) được tạo bằng phương pháp bỏ p
 
 Từ Bảng~\ref{tab:4.4} đến Bảng~\ref{tab:4.6} và Hình~\ref{fig:4.1}, nhóm rút ra sáu nhận xét chính. Các kiểm định thống kê và kết quả theo nhóm câu làm cơ sở cho những nhận xét này được trình bày đầy đủ ở Phụ lục~\ref{sec:D}.
 
-\paragraph{Hiệu năng trên XNLI và hiện tượng lộ nhãn.} Khi huấn luyện trên XNLI, mọi mô hình có học đều vượt xa mức ngẫu nhiên trên chính bộ dữ liệu này, trong đó PhoBERT-base đạt kết quả cao nhất với 76,6\%. Đáng chú ý, TF-IDF + LR vượt fastText + FFNN mặc dù có cấu trúc đơn giản hơn. Nguyên nhân có thể là phép lấy trung bình vector từ làm mất thông tin về các từ trùng nhau giữa hai câu, trong khi TF-IDF + LR được cung cấp trực tiếp đặc trưng này. Bên cạnh đó, mô hình chỉ dùng hypothesis cao hơn mô hình nhãn đa số khoảng 20 điểm, xác nhận sự tồn tại rõ rệt của hiện tượng lộ nhãn trên XNLI. Trên ViANLI, cùng mô hình này chỉ đạt xấp xỉ mức ngẫu nhiên, cho thấy quy trình thu thập đối kháng đã loại bỏ phần lớn dấu vết trong cách viết hypothesis.
+\paragraph{Hiệu năng trên XNLI và hiện tượng lộ nhãn.} Khi huấn luyện trên XNLI, mọi mô hình có học đều vượt xa mức ngẫu nhiên trên chính bộ dữ liệu này, trong đó PhoBERT-base đạt kết quả cao nhất trong các mô hình do nhóm huấn luyện, với 76,6\%; mDeBERTa-v3 đạt 79,3\% nhưng đã được huấn luyện trước trên dữ liệu NLI quy mô lớn. Đáng chú ý, TF-IDF + LR vượt fastText + FFNN mặc dù có cấu trúc đơn giản hơn. Nguyên nhân có thể là phép lấy trung bình vector từ làm mất thông tin về các từ trùng nhau giữa hai câu, trong khi TF-IDF + LR được cung cấp trực tiếp đặc trưng này. Bên cạnh đó, mô hình chỉ dùng hypothesis cao hơn mô hình nhãn đa số khoảng 20 điểm, xác nhận sự tồn tại rõ rệt của hiện tượng lộ nhãn trên XNLI. Trên ViANLI, cùng mô hình này chỉ đạt xấp xỉ mức ngẫu nhiên, cho thấy quy trình thu thập đối kháng đã loại bỏ phần lớn dấu vết trong cách viết hypothesis.
 
 \paragraph{Ảnh hưởng của dữ liệu huấn luyện.} Dữ liệu huấn luyện quyết định rõ rệt khả năng tổng quát hóa của mô hình. Các mô hình huấn luyện trên XNLI duy trì được hiệu năng trên ViNLI nhưng đều không vượt được mức ngẫu nhiên trên ViANLI, tức là các quy luật học được từ dữ liệu dịch máy không những không hữu ích mà còn gây sai lệch trên dữ liệu đối kháng. Khi chuyển sang huấn luyện trên ViANLI, TF-IDF + LR đạt kết quả ngang PhoBERT-base trên bộ này, song giảm xuống 27,9\% trên ViNLI, thấp hơn cả mô hình nhãn đa số, trong khi PhoBERT-base vẫn đạt 54,4\%. Sự tương phản này cho thấy TF-IDF + LR chủ yếu khai thác các tương quan bề mặt đặc thù của ViANLI. Học chuyển giao không cải thiện kết quả trên ViANLI, nhưng giúp mô hình bảo toàn phần lớn hiệu năng trên ViNLI; cơ chế của hiện tượng này được phân tích ở chương~\ref{sec:5}.
 
@@ -1095,7 +1095,7 @@ Trên cùng 10 mẫu này, các mô hình nhẹ chủ yếu dựa vào độ tr�
 \endfoot
 \bottomrule
 \endlastfoot
-1 & Đảo vai / đổi thực thể (ROLE) & Người nhận tim là chàng trai 27 tuổi ngụ Đồng Nai bị cơ tim giãn, suy tim độ 4. & Đồng Nai đã xin một trái tim. & C & PhoBERT: E; từ TF-IDF+LR đến mDeBERTa-v3: E hoặc N & Người nhận tim là chàng trai, không phải ``Đồng Nai''. Mọi mô hình đều sai vì hai câu cùng chủ đề. \\
+1 & Đảo vai / đổi thực thể (ROLE) & Người nhận tim là chàng trai 27 tuổi ngụ Đồng Nai bị cơ tim giãn, suy tim độ 4. & Đồng Nai đã xin một trái tim. & C & PhoBERT: E; từ TF-IDF+LR đến mDeBERTa-v3: E hoặc N & Người nhận tim là chàng trai, không phải ``Đồng Nai''. Mọi mô hình huấn luyện trên ViANLI đều sai, có thể do hai câu cùng chủ đề. \\
 2 & Kiến thức nền / thành ngữ (WORLD) & Chia sẻ với báo giới, anh Tang cho biết vô cùng bàng hoàng khi ``nuôi con tu hú'' ba năm qua. & Con tu hú đã được anh Tang chăm sóc ba năm. & C & PhoBERT: N; mDeBERTa-v3, Qwen2.5-7B: E & ``Nuôi con tu hú'' là thành ngữ chỉ việc nuôi con không phải con mình, còn hypothesis hiểu theo nghĩa đen. \\
 9 & Tính toán số học (NUM) & Chỉ kiểm soát bóng 37\%, Chelsea vẫn tạo nhiều cơ hội ghi bàn hơn Real. & Real kiểm soát bóng 63\%, phần còn lại là của Chelsea. & E & PhoBERT: C & Cần tính $100\%-37\%=63\%$. Mô hình thấy hai con số khác nhau nên dự đoán contradiction. \\
 \end{xltabular}
@@ -1121,14 +1121,14 @@ Trên toàn bộ 10 mẫu sai của PhoBERT-base ở Bảng~\ref{tab:B.2}, các 
 \endlastfoot
 Tính toán và hiểu ý nghĩa con số (NUM) & 3, 8, 9 & 3/10 & Không thực hiện được phép trừ ($1990-1984=6$; $100\%-37\%=63\%$) hoặc không hiểu tỉ lệ rất hiếm; thường coi hai con số khác nhau là mâu thuẫn. \\
 Kiến thức nền, thành ngữ và suy luận một bước (WORLD) & 2, 4, 6 & 3/10 & Hiểu thành ngữ theo nghĩa đen (``nuôi con tu hú''), không suy ra hàm ý từ trạng thái (``ly hôn'') hoặc ý định ẩn trong câu hỏi. \\
-Đảo vai hoặc đổi hành động cùng chủ đề (ROLE) & 1, 5 & 2/10 & Giữ nguyên bối cảnh và nhiều từ gần nhau nên mô hình dự đoán E hoặc N dù chủ thể hay hành động đã đổi (mẫu 1 làm sai mọi mô hình). \\
+Đảo vai hoặc đổi hành động cùng chủ đề (ROLE) & 1, 5 & 2/10 & Giữ nguyên bối cảnh và nhiều từ gần nhau nên mô hình dự đoán E hoặc N dù chủ thể hay hành động đã đổi (mẫu 1 làm sai mọi mô hình huấn luyện trên ViANLI). \\
 Ảnh hưởng quy luật trùng từ của tập huấn luyện & 7, 10 & 2/10 & Bị chi phối bởi quy luật trùng từ (mẫu 7) hoặc bỏ qua chi tiết thêm mới (``chồng'' so với ``hẹn hò''). \\
 \end{xltabular}
 \endgroup
 
 Hai mẫu khác trong Bảng~\ref{tab:B.2} làm rõ thêm bản chất của các quy luật bề mặt. Ở mẫu 7, với cùng một cặp câu có độ trùng từ cao, PhoBERT-base huấn luyện trên XNLI dự đoán entailment, huấn luyện trên ViANLI dự đoán contradiction, và chỉ khi học chuyển giao mới dự đoán đúng neutral. Sự thay đổi này cho thấy dự đoán của mô hình phụ thuộc vào quy luật trùng từ của tập huấn luyện hơn là vào nội dung của hai câu. Ở mẫu 8, TF-IDF + LR và fastText + FFNN dự đoán đúng entailment, nhưng không phải do thực hiện được phép tính $1990-1984=6$ mà do quy luật ``trùng ít từ thì là entailment''. Nói cách khác, một dự đoán đúng chưa đủ để khẳng định mô hình đã suy luận đúng.
 
-Trên toàn bộ tập kiểm tra ViANLI, có 53 câu (khoảng 5\%) mà mọi mô hình đều dự đoán sai ở mọi lần chạy. Phần lớn các câu này thuộc hai nhóm lỗi đầu tiên, tức đòi hỏi tính toán số học hoặc kiến thức nền, và do đó phản ánh giới hạn chung của các phương pháp được khảo sát chứ không phải của riêng một mô hình.
+Trên toàn bộ tập kiểm tra ViANLI, có 33 câu (khoảng 3\%) mà mọi mô hình từ TF-IDF + LR đến Qwen2.5-7B đều dự đoán sai, ở mọi kịch bản và mọi lần chạy. Trong đó, 32 câu mang nhãn contradiction nhưng bị dự đoán thành neutral hoặc entailment. Ở nhiều câu, hypothesis giữ nguyên chủ đề của premise nhưng thay đổi hoặc bổ sung một chi tiết, chẳng hạn ``quý đầu năm'' thành ``6 tháng đầu năm'' hoặc ``ly hôn'' thành ``ly thân''. Kết quả này cho thấy khó khăn chung của các mô hình được khảo sát là nhận ra mâu thuẫn khi sự khác biệt giữa hai câu chỉ nằm ở một chi tiết nhỏ.
 
 \section{Thử cải thiện kết quả}\label{sec:5.5}
 
@@ -1183,25 +1183,25 @@ Từ các kết quả của đồ án và những hạn chế nêu ở mục~\re
 
 \paragraph{Tinh chỉnh mô hình ngôn ngữ lớn.} Trong đồ án, Qwen2.5-7B mới chỉ được sử dụng qua prompting. Việc tinh chỉnh mô hình này trên ViANLI bằng các kỹ thuật tiết kiệm tài nguyên như LoRA có thể cho phép tận dụng tốt hơn tri thức sẵn có của mô hình.
 
-\paragraph{Bổ sung khả năng tính toán và kiến thức nền.} Phần lớn trong 53 câu mà mọi mô hình đều dự đoán sai đòi hỏi phép tính hoặc kiến thức nền. Các mô-đun chuyên biệt cho việc so sánh số, tính tuổi hoặc đổi đơn vị, cũng như các nguồn tri thức bên ngoài, là hướng bổ sung phù hợp cho nhóm câu này.
+\paragraph{Bổ sung khả năng đối chiếu chi tiết, tính toán và kiến thức nền.} Trong 10 mẫu sai được diễn giải ở mục~\ref{sec:5.4}, 6 mẫu đòi hỏi tính toán, hiểu ý nghĩa con số hoặc kiến thức nền. Bên cạnh đó, 32 trong 33 câu mà mọi mô hình đều dự đoán sai mang nhãn contradiction, trong đó nhiều câu chỉ thay đổi hoặc bổ sung một chi tiết so với premise. Các mô-đun chuyên biệt cho việc so sánh số, tính tuổi hoặc đổi đơn vị, bước đối chiếu từng chi tiết giữa hai câu, cũng như các nguồn tri thức bên ngoài, là những hướng bổ sung phù hợp.
 
 \begin{thebibliography}{99}
 \addcontentsline{toc}{chapter}{Tài liệu tham khảo}
 \item[]\hspace*{-\leftmargin}\textbf{Tiếng Anh}
 
-\bibitem{r1} S. R. Bowman, G. Angeli, C. Potts, and C. D. Manning, ``A large annotated corpus for learning natural language inference,'' in Proc. EMNLP, 2015.
+\bibitem{r1} S. R. Bowman, G. Angeli, C. Potts, and C. D. Manning, ``A large annotated corpus for learning natural language inference,'' in Proc. EMNLP, 2015, pp. 632-642.
 
 \bibitem{r22} C. Clark, M. Yatskar, and L. Zettlemoyer, ``Don't Take the Easy Way Out: Ensemble Based Methods for Avoiding Known Dataset Biases,'' in Proc. 2019 Conf. Empirical Methods in Natural Language Processing and 9th Int. Joint Conf. Natural Language Processing (EMNLP-IJCNLP), Hong Kong, China, 2019, pp. 4069-4082, doi: 10.18653/v1/D19-1418.
 
-\bibitem{r7} A. Conneau, D. Kiela, H. Schwenk, L. Barrault, and A. Bordes, ``Supervised learning of universal sentence representations from natural language inference data,'' in Proc. EMNLP, 2017.
+\bibitem{r7} A. Conneau, D. Kiela, H. Schwenk, L. Barrault, and A. Bordes, ``Supervised learning of universal sentence representations from natural language inference data,'' in Proc. EMNLP, 2017, pp. 670-680.
 
-\bibitem{r4} A. Conneau, R. Rinott, G. Lample, A. Williams, S. R. Bowman, H. Schwenk, and V. Stoyanov, ``XNLI: Evaluating cross-lingual sentence representations,'' in Proc. EMNLP, 2018.
+\bibitem{r4} A. Conneau, R. Rinott, G. Lample, A. Williams, S. R. Bowman, H. Schwenk, and V. Stoyanov, ``XNLI: Evaluating cross-lingual sentence representations,'' in Proc. EMNLP, 2018, pp. 2475-2485.
 
-\bibitem{r9} A. Conneau, K. Khandelwal, N. Goyal, V. Chaudhary, G. Wenzek, F. Guzmán, E. Grave, M. Ott, L. Zettlemoyer, and V. Stoyanov, ``Unsupervised cross-lingual representation learning at scale,'' in Proc. ACL, 2020.
+\bibitem{r9} A. Conneau, K. Khandelwal, N. Goyal, V. Chaudhary, G. Wenzek, F. Guzmán, E. Grave, M. Ott, L. Zettlemoyer, and V. Stoyanov, ``Unsupervised cross-lingual representation learning at scale,'' in Proc. ACL, 2020, pp. 8440-8451.
 
 \bibitem{r12} E. Grave, P. Bojanowski, P. Gupta, A. Joulin, and T. Mikolov, ``Learning word vectors for 157 languages,'' in Proc. LREC, 2018.
 
-\bibitem{r11} S. Gururangan, S. Swayamdipta, O. Levy, R. Schwartz, S. R. Bowman, and N. A. Smith, ``Annotation artifacts in natural language inference data,'' in Proc. NAACL-HLT, 2018.
+\bibitem{r11} S. Gururangan, S. Swayamdipta, O. Levy, R. Schwartz, S. R. Bowman, and N. A. Smith, ``Annotation artifacts in natural language inference data,'' in Proc. NAACL-HLT, 2018, pp. 107-112.
 
 \bibitem{r23} H. He, S. Zha, and H. Wang, ``Unlearn Dataset Bias in Natural Language Inference by Fitting the Residual,'' in Proc. 2nd Workshop on Deep Learning Approaches for Low-Resource NLP (DeepLo 2019), Hong Kong, China, 2019, pp. 132-142, doi: 10.18653/v1/D19-6115.
 
@@ -1211,31 +1211,31 @@ Từ các kết quả của đồ án và những hạn chế nêu ở mục~\re
 
 \bibitem{r13} S. Hochreiter and J. Schmidhuber, ``Long short-term memory,'' Neural Computation, vol. 9, no. 8, pp. 1735-1780, 1997.
 
-\bibitem{r6} T. V. Huynh, K. V. Nguyen, and N. L.-T. Nguyen, ``ViNLI: A Vietnamese corpus for studies on open-domain natural language inference,'' in Proc. COLING, 2022.
+\bibitem{r6} T. V. Huynh, K. V. Nguyen, and N. L.-T. Nguyen, ``ViNLI: A Vietnamese corpus for studies on open-domain natural language inference,'' in Proc. COLING, 2022, pp. 3858-3872.
 
-\bibitem{r2} T. V. Huynh, K. V. Nguyen, and N. L.-T. Nguyen, ``ViANLI: Adversarial natural language inference for Vietnamese,'' Expert Systems with Applications, 2025.
+\bibitem{r2} T. V. Huynh, K. V. Nguyen, and N. L.-T. Nguyen, ``A new benchmark dataset and mixture-of-experts language models for adversarial natural language inference in Vietnamese,'' Expert Systems with Applications, vol. 306, art. no. 130109, 2026, doi: 10.1016/j.eswa.2025.130109.
 
 \bibitem{r21} D. Jurafsky and J. H. Martin, Speech and Language Processing, 3rd ed. draft, 2024. [Online]. Available: \url{https://web.stanford.edu/~jurafsky/slp3/}
 
 \bibitem{r24} J. R. Landis and G. G. Koch, ``The Measurement of Observer Agreement for Categorical Data,'' Biometrics, vol. 33, no. 1, pp. 159-174, 1977, doi: 10.2307/2529310.
 
-\bibitem{r19} M. Laurer, W. van Atteveldt, A. Casas, and K. Welbers, ``Less annotating, more classifying: Addressing the data scarcity issue of supervised machine learning with deep transfer learning and BERT-NLI,'' Political Analysis, 2024.
+\bibitem{r19} M. Laurer, W. van Atteveldt, A. Casas, and K. Welbers, ``Less annotating, more classifying: Addressing the data scarcity issue of supervised machine learning with deep transfer learning and BERT-NLI,'' Political Analysis, vol. 32, no. 1, pp. 84-100, 2024.
 
 \bibitem{r15} Y. Liu, M. Ott, N. Goyal, J. Du, M. Joshi, D. Chen, O. Levy, M. Lewis, L. Zettlemoyer, and V. Stoyanov, ``RoBERTa: A robustly optimized BERT pretraining approach,'' arXiv:1907.11692, 2019.
 
-\bibitem{r8} D. Q. Nguyen and A. T. Nguyen, ``PhoBERT: Pre-trained language models for Vietnamese,'' in Findings of EMNLP, 2020.
+\bibitem{r8} D. Q. Nguyen and A. T. Nguyen, ``PhoBERT: Pre-trained language models for Vietnamese,'' in Findings of EMNLP, 2020, pp. 1037-1042.
 
-\bibitem{r5} Y. Nie, A. Williams, E. Dinan, M. Bansal, J. Weston, and D. Kiela, ``Adversarial NLI: A new benchmark for natural language understanding,'' in Proc. ACL, 2020.
+\bibitem{r5} Y. Nie, A. Williams, E. Dinan, M. Bansal, J. Weston, and D. Kiela, ``Adversarial NLI: A new benchmark for natural language understanding,'' in Proc. ACL, 2020, pp. 4885-4901.
 
-\bibitem{r10} A. Poliak, J. Naradowsky, A. Haldar, R. Rudinger, and B. Van Durme, ``Hypothesis only baselines in natural language inference,'' in Proc. *SEM, 2018.
+\bibitem{r10} A. Poliak, J. Naradowsky, A. Haldar, R. Rudinger, and B. Van Durme, ``Hypothesis only baselines in natural language inference,'' in Proc. *SEM, 2018, pp. 180-191.
 
 \bibitem{r20} Qwen Team, ``Qwen2.5 technical report,'' arXiv:2412.15115, 2024.
 
-\bibitem{r14} A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, ``Attention is all you need,'' in Proc. NeurIPS, 2017.
+\bibitem{r14} A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, ``Attention is all you need,'' in Proc. NeurIPS, 2017, pp. 5998-6008.
 
-\bibitem{r16} T. Vu, D. Q. Nguyen, D. Q. Nguyen, M. Dras, and M. Johnson, ``VnCoreNLP: A Vietnamese natural language processing toolkit,'' in Proc. NAACL-HLT (Demonstrations), 2018.
+\bibitem{r16} T. Vu, D. Q. Nguyen, D. Q. Nguyen, M. Dras, and M. Johnson, ``VnCoreNLP: A Vietnamese natural language processing toolkit,'' in Proc. NAACL-HLT (Demonstrations), 2018, pp. 56-60.
 
-\bibitem{r3} A. Williams, N. Nangia, and S. R. Bowman, ``A broad-coverage challenge corpus for sentence understanding through inference,'' in Proc. NAACL-HLT, 2018.
+\bibitem{r3} A. Williams, N. Nangia, and S. R. Bowman, ``A broad-coverage challenge corpus for sentence understanding through inference,'' in Proc. NAACL-HLT, 2018, pp. 1112-1122.
 
 \end{thebibliography}
 
@@ -1321,7 +1321,7 @@ Phụ lục này liệt kê đầy đủ 20 mẫu trên tập kiểm tra ViANLI 
 \endfoot
 \bottomrule
 \endlastfoot
-1 & Người nhận tim là chàng trai 27 tuổi ngụ Đồng Nai bị cơ tim giãn, suy tim độ 4. & Đồng Nai đã xin một trái tim. & C & PhoBERT: E; từ TF-IDF+LR đến mDeBERTa-v3: E hoặc N & Người nhận tim là chàng trai, không phải ``Đồng Nai'' (thẻ ROLE). Mọi mô hình đều sai vì hai câu cùng chủ đề. \\
+1 & Người nhận tim là chàng trai 27 tuổi ngụ Đồng Nai bị cơ tim giãn, suy tim độ 4. & Đồng Nai đã xin một trái tim. & C & PhoBERT: E; từ TF-IDF+LR đến mDeBERTa-v3: E hoặc N & Người nhận tim là chàng trai, không phải ``Đồng Nai'' (thẻ ROLE). Mọi mô hình huấn luyện trên ViANLI đều sai, có thể do hai câu cùng chủ đề. \\
 2 & Chia sẻ với báo giới, anh Tang cho biết vô cùng bàng hoàng khi ``nuôi con tu hú'' ba năm qua. & Con tu hú đã được anh Tang chăm sóc ba năm. & C & PhoBERT: N; mDeBERTa-v3, Qwen2.5-7B: E & ``Nuôi con tu hú'' là thành ngữ chỉ việc nuôi con không phải con mình, còn hypothesis hiểu theo nghĩa đen. Cần kiến thức thành ngữ (thẻ WORLD). \\
 3 & Tương tự tôm hùm vàng, tôm hùm calico tồn tại với tỷ lệ 1/30.000.000 con. & Tôm hùm vàng cùng với tôm hùm calico thuộc loài tôm phổ biến trên thế giới. & C & PhoBERT: N; hầu hết mô hình: N & Tỉ lệ 1/30.000.000 nghĩa là rất hiếm, trái với ``phổ biến''. Mô hình phải hiểu ý nghĩa của con số (thẻ NUM). \\
 4 & Theo Hancinema, Hye Kyo vẫn giữ được sức hút từ sau khi ly hôn Song Joong Ki. & Mối tình của Hye Kyo và Song Joong Ki chính là biểu tượng của sự trường tồn. & C & PhoBERT: E & Hai người đã ly hôn nên mối tình không thể là biểu tượng của sự trường tồn. Cần suy luận một bước từ ``ly hôn''. \\
