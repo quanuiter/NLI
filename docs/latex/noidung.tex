@@ -55,7 +55,7 @@ Mặc dù có thể phát biểu như một bài toán phân loại, NLI phức 
 
 \section{Mục tiêu và câu hỏi nghiên cứu}\label{sec:1.5}
 
-Mục tiêu của đồ án là xây dựng và so sánh nhiều mô hình từ đơn giản đến phức tạp cho bài toán NLI tiếng Việt (danh sách và chi tiết từng mô hình được trình bày ở chương~\ref{sec:3}), nhằm đánh giá lợi ích của từng cách biểu diễn cặp câu. Bên cạnh đó, nhằm cải thiện kết quả trên dữ liệu đối kháng, nhóm khảo sát thêm mô hình đã học NLI đa ngữ quy mô lớn (mDeBERTa-v3), mô hình ngôn ngữ lớn sử dụng thông qua prompting (Qwen2.5-7B), tổ hợp mô hình (ensemble) và kỹ thuật khử thiên lệch. Các mô hình được huấn luyện trên hai bộ dữ liệu là XNLI (tập con 100.000 cặp câu tiếng Việt) và ViANLI, rồi đánh giá trên ba tập kiểm tra là XNLI, ViANLI và ViNLI.
+Mục tiêu của đồ án là xây dựng và so sánh nhiều mô hình từ đơn giản đến phức tạp cho bài toán NLI tiếng Việt (danh sách và chi tiết từng mô hình được trình bày ở chương~\ref{sec:3}), nhằm đánh giá lợi ích của từng cách biểu diễn cặp câu. Trong đó, phương pháp chính là tinh chỉnh PhoBERT-base trên cặp câu, kết hợp học chuyển giao từ XNLI sang ViANLI và khử thiên lệch bằng Product of Experts (mục~\ref{sec:ppc}). Bên cạnh đó, nhằm cải thiện kết quả trên dữ liệu đối kháng, nhóm khảo sát thêm mô hình đã học NLI đa ngữ quy mô lớn (mDeBERTa-v3), mô hình ngôn ngữ lớn sử dụng thông qua prompting (Qwen2.5-7B) và tổ hợp mô hình (ensemble). Các mô hình được huấn luyện trên hai bộ dữ liệu là XNLI (tập con 100.000 cặp câu tiếng Việt) và ViANLI, rồi đánh giá trên ba tập kiểm tra là XNLI, ViANLI và ViNLI.
 
 Đồ án tập trung trả lời ba câu hỏi nghiên cứu, mỗi câu tương ứng với một kịch bản thí nghiệm được mô tả ở chương~\ref{sec:3} và báo cáo kết quả ở chương~\ref{sec:4}:
 
@@ -89,7 +89,7 @@ Về dữ liệu, đồ án giới hạn trong ba bộ XNLI tiếng Việt, ViAN
 
 \section{Cấu trúc báo cáo}
 
-Chương~\ref{sec:tq} tổng quan các công trình liên quan. Chương~\ref{sec:2} trình bày các bộ dữ liệu, kết quả thống kê mô tả và phân tích thủ công 50 mẫu. Chương~\ref{sec:3} trình bày phương pháp. Chương~\ref{sec:4} mô tả thực nghiệm và báo cáo kết quả. Chương~\ref{sec:5} nhận xét kết quả và trả lời ba câu hỏi nghiên cứu. Chương~\ref{sec:kl} kết luận và chương~\ref{sec:hpt} nêu hướng phát triển.
+Chương~\ref{sec:tq} tổng quan các công trình liên quan. Chương~\ref{sec:2} trình bày các bộ dữ liệu, kết quả thống kê mô tả và phân tích thủ công 50 mẫu. Chương~\ref{sec:3} trình bày các mô hình, trong đó phương pháp chính được mô tả ở mục~\ref{sec:ppc}. Chương~\ref{sec:4} mô tả thực nghiệm và báo cáo kết quả. Chương~\ref{sec:5} nhận xét kết quả, trả lời ba câu hỏi nghiên cứu, diễn giải các mẫu dự đoán đúng và sai, đồng thời tổng hợp ưu điểm và nhược điểm của từng mô hình. Chương~\ref{sec:kl} kết luận và chương~\ref{sec:hpt} nêu hướng phát triển.
 
 \chapter{Tổng quan}\label{sec:tq}
 
@@ -223,7 +223,7 @@ Thứ hai, theo cách chia tập chính thức của ViANLI, khoảng 96\% cặp
 
 Đặc điểm này dẫn đến hai hệ quả. Một mặt, mô hình ghi nhớ quan hệ ``premise → nhãn'' trong tập huấn luyện sẽ cho dự đoán gần như ngược với nhãn đúng. Điều này lý giải vì sao Naive Bayes huấn luyện trên ViANLI đạt macro F1 trên tập phát triển thấp hơn cả việc luôn dự đoán một nhãn duy nhất, cũng như vì sao việc loại bỏ đặc trưng TF-IDF của premise lại cải thiện nhẹ mô hình TF-IDF + LR (chương~\ref{sec:3}). Mặt khác, một quy tắc kinh nghiệm không cần đọc hypothesis, chọn nhãn mà premise chưa từng có trong tập huấn luyện, đạt độ chính xác 96,3\% trên 564 cặp câu kiểm tra chỉ còn đúng một nhãn chưa xuất hiện. Nhóm không khai thác quy tắc này ở bất kỳ mô hình nào; tuy vậy, đặc điểm phân chia dữ liệu nói trên cần được xem xét khi diễn giải kết quả ở chương~\ref{sec:5}.
 
-\section{Thống kê mô tả}\label{sec:2.3}
+\section{Phân tích dữ liệu bằng thống kê mô tả}\label{sec:2.3}
 
 Phân bố nhãn của các tập dữ liệu được trình bày ở Bảng~\ref{tab:2.1}. Các tập của XNLI tiếng Việt cùng tập phát triển và tập kiểm tra của ViANLI gần như cân bằng tuyệt đối giữa ba nhãn. Tập huấn luyện ViANLI lệch nhẹ về nhãn neutral, trong khi tập kiểm tra ViNLI cũng gần cân bằng. Do các tập kiểm tra đều gần cân bằng, mô hình nhãn đa số chỉ đạt độ chính xác khoảng một phần ba; macro F1 của mô hình này còn thấp hơn, khoảng 0,17, vì hai nhãn không bao giờ được dự đoán có F1 bằng 0. Đây là cơ sở để nhóm sử dụng macro F1 bên cạnh độ chính xác khi so sánh các mô hình.
 
@@ -621,6 +621,67 @@ Dự đoán ví dụ Bảng~\ref{tab:3.1} & \emph{entailment} (sai) & \emph{neut
 \subsection{Qwen2.5-7B-Instruct (prompting)}
 
 Ngoài các mô hình trên, nhóm thử nghiệm thêm một mô hình ngôn ngữ lớn là Qwen2.5-7B-Instruct \cite{r20} để so sánh cách dùng một mô hình tổng quát, không huấn luyện thêm, với các mô hình được tinh chỉnh. Qwen2.5-7B được yêu cầu phân loại cặp câu thông qua prompting mô tả bài toán và ba nhãn, theo hai cách: không có ví dụ mẫu (zero-shot) và có 6 ví dụ mẫu lấy từ tập huấn luyện ViANLI (few-shot). Ở cách few-shot, nhóm thử ba bộ ví dụ khác nhau (seed 42, 123, 2024) và báo cáo trung bình. Mô hình không cập nhật trọng số nào, nên kết quả phản ánh khả năng suy luận có sẵn của mô hình. Với ví dụ ở Bảng~\ref{tab:3.1}, Qwen2.5-7B dự đoán neutral khi không có ví dụ mẫu, nhưng dự đoán đúng contradiction khi có 6 ví dụ mẫu.
+
+\section{Phương pháp chính: PhoBERT-base với học chuyển giao và khử thiên lệch}\label{sec:ppc}
+
+Trong các mô hình đã trình bày, nhóm chọn PhoBERT-base làm phương pháp chính, các mô hình còn lại đóng vai trò đối chứng. Lựa chọn này dựa trên hai lý do. Thứ nhất, PhoBERT-base được tiền huấn luyện riêng cho tiếng Việt nhưng chưa học bài toán NLI, nên ảnh hưởng của từng nguồn dữ liệu huấn luyện có thể được quan sát trực tiếp. Thứ hai, mô hình đủ nhỏ để huấn luyện lặp lại nhiều lần trên GPU T4. Từ mô hình nền này, nhóm áp dụng hai kỹ thuật, mỗi kỹ thuật nhằm giải quyết một khó khăn của bài toán: học chuyển giao để bù cho lượng dữ liệu đối kháng ít, và khử thiên lệch bằng Product of Experts (PoE) \cite{r22}, \cite{r23} để giảm sự phụ thuộc vào quy luật bề mặt. Hình~\ref{fig:ppc} tóm tắt quy trình.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=stealth,
+  o/.style={draw, rounded corners=2pt, align=center, minimum height=1.15cm, inner sep=4pt},
+  x=1cm, y=1cm]
+\node[o, text width=2.3cm] (in) at (0,0) {Cặp câu\\(premise, hypothesis)};
+\node[o, text width=3.0cm] (pb) at (4.1,1.25) {PhoBERT-base\\đọc cả cặp câu};
+\node[o, text width=3.0cm, dashed] (bi) at (4.1,-1.25) {Mô hình thiên lệch\\5 đặc trưng bề mặt};
+\node[o, text width=2.4cm] (po) at (8.3,0) {Kết hợp (PoE)\\$\log p+\log b$};
+\node[o, text width=2.2cm] (lo) at (11.9,0) {Cross-entropy với nhãn đúng};
+\node[o, text width=2.2cm] (du) at (11.9,2.3) {Nhãn dự đoán};
+\draw[->] (in.east) -- (pb.west);
+\draw[->, dashed] (in.east) -- (bi.west);
+\draw[->] (pb.east) -- node[above, sloped]{$p$} (po.west);
+\draw[->, dashed] (bi.east) -- node[below, sloped]{$b$} (po.west);
+\draw[->] (po) -- (lo);
+\draw[->] (pb.north) |- node[above, pos=0.75]{khi dự đoán: chỉ dùng PhoBERT-base} (du.west);
+\end{tikzpicture}
+\caption[Quy trình của phương pháp chính]{Quy trình của phương pháp chính. Nét đứt là phần chỉ dùng khi huấn luyện. Nguồn: nhóm thực hiện.}\label{fig:ppc}
+\end{figure}
+
+\subsection{Các bước thực hiện}
+
+\begin{enumerate}
+\item \textbf{Tiền xử lý.} Hai câu được chuẩn hóa, tách từ bằng VnCoreNLP và ghép thành một chuỗi \texttt{<s> premise </\allowbreak{}s></\allowbreak{}s> hypothesis </\allowbreak{}s>}, tối đa 256 token.
+\item \textbf{Huấn luyện trên XNLI.} PhoBERT-base được tinh chỉnh trên 100.000 cặp câu XNLI với tốc độ học $2\cdot 10^{-5}$, batch 32 và 3 epoch. Bước này cung cấp cho mô hình kiến thức chung về quan hệ giữa hai câu.
+\item \textbf{Tinh chỉnh tiếp trên ViANLI (học chuyển giao).} Trọng số thu được ở bước 2 được dùng làm điểm khởi đầu và huấn luyện tiếp trên 8.012 cặp câu ViANLI với tốc độ học $10^{-5}$, batch 16 và 7 epoch. Toàn bộ trọng số đều được cập nhật, không đóng băng lớp nào.
+\item \textbf{Khử thiên lệch.} Ở biến thể có PoE, hàm mất mát thông thường được thay bằng công thức~(\ref{eq:poe}). PoE có thể áp dụng ở bước 2 hoặc ở cả hai bước; khi áp dụng ở bước 3, mô hình thiên lệch được huấn luyện lại trên ViANLI.
+\item \textbf{Chọn mô hình và dự đoán.} Sau mỗi epoch, nhóm giữ checkpoint có macro F1 cao nhất trên tập phát triển. Khi dự đoán, mô hình thiên lệch được loại bỏ và chỉ PhoBERT-base được sử dụng.
+\end{enumerate}
+
+\subsection{Khử thiên lệch bằng Product of Experts}
+
+Mô hình thiên lệch là một Logistic Regression chỉ sử dụng 5 đặc trưng so sánh ở Bảng~\ref{tab:3.2}, không tiếp cận nội dung hai câu. Mô hình này được huấn luyện trước, sau đó giữ cố định. Gọi $p(y\mid x)$ là xác suất do PhoBERT-base dự đoán và $b(y\mid x)$ là xác suất do mô hình thiên lệch dự đoán cho nhãn $y$ của cặp câu $x$. Hai xác suất được nhân với nhau rồi chuẩn hóa lại, và hàm mất mát được tính trên xác suất kết hợp của nhãn đúng $y^{*}$:\begin{equation}\hat{p}(y\mid x)=\frac{p(y\mid x)\,b(y\mid x)}{\sum_{y'}p(y'\mid x)\,b(y'\mid x)},\qquad \mathcal{L}=-\log\hat{p}(y^{*}\mid x).\label{eq:poe}\end{equation}Nếu mô hình thiên lệch đã dự đoán đúng với xác suất cao, giá trị mất mát nhỏ và PhoBERT-base ít phải điều chỉnh. Ngược lại, nếu quy luật bề mặt dẫn đến dự đoán sai, giá trị mất mát lớn và PhoBERT-base phải tìm dấu hiệu khác trong nội dung hai câu.
+
+\paragraph{Ví dụ minh họa.} Xét hai mẫu ở Bảng~\ref{tab:1.1} với mô hình thiên lệch được huấn luyện trên XNLI. Giả sử ở thời điểm ban đầu, PhoBERT-base chưa phân biệt được ba nhãn, tức là $p=1/3$ cho mỗi nhãn; khi đó giá trị mất mát thông thường của mọi mẫu đều là $\ln 3\approx 1{,}10$.
+
+\begin{enumerate}
+\item \textbf{Mẫu Zhang (nhãn contradiction).} Có tới 90\% số từ khác nhau của hypothesis xuất hiện trong premise, nên mô hình thiên lệch dự đoán entailment với xác suất 75,2\% và chỉ gán 14,7\% cho nhãn đúng. Giá trị mất mát tăng từ 1,10 lên $-\ln 0{,}147\approx 1{,}92$, tức là mẫu này được chú trọng hơn khi huấn luyện.
+\item \textbf{Mẫu Bezos (nhãn neutral).} Tỉ lệ trùng từ chỉ là 23\%, và mô hình thiên lệch dự đoán đúng neutral với xác suất 53,0\%. Giá trị mất mát giảm từ 1,10 xuống $-\ln 0{,}530\approx 0{,}64$, tức là mẫu này ít ảnh hưởng đến PhoBERT-base hơn.
+\end{enumerate}
+
+Như vậy, PoE không loại bỏ mẫu nào khỏi tập huấn luyện mà điều chỉnh mức đóng góp của từng mẫu, sao cho mô hình chính tập trung vào những cặp câu mà quy luật bề mặt không giải quyết được.
+
+\subsection{Ví dụ qua từng bước}
+
+Cặp câu ở Bảng~\ref{tab:3.1} (``10 năm nữa ư, chắc là không'', Tim Cook đáp. / Ông Cook cho rằng nó sẽ diễn ra sau 10 năm.) được dùng để minh họa toàn bộ quy trình. Nhãn đúng là contradiction, và mỗi biến thể được chạy với ba seed.
+
+\begin{enumerate}
+\item \textbf{Đầu vào.} Sau khi tách từ và tách token, cặp câu trở thành một chuỗi 31 token. Self-attention cho phép ``10 năm'' trong hypothesis liên kết trực tiếp với ``10 năm nữa'' và ``không'' trong premise.
+\item \textbf{Sau khi huấn luyện trên XNLI.} Chỉ một trong ba lần chạy dự đoán đúng; hai lần còn lại dự đoán entailment, tức là mô hình chưa nhận ra premise đã phủ định sự việc.
+\item \textbf{Khi bổ sung PoE vào bước huấn luyện trên XNLI.} Hai trong ba lần chạy dự đoán đúng contradiction.
+\item \textbf{Sau khi tinh chỉnh tiếp trên ViANLI.} Cả ba lần chạy đều dự đoán đúng, ở cả biến thể có PoE và không có PoE.
+\end{enumerate}
+
+Ví dụ này chỉ minh họa cách phương pháp vận hành trên một cặp câu. PhoBERT-base chỉ huấn luyện trên ViANLI cũng dự đoán đúng cặp câu này ở cả ba lần chạy, nên tác dụng của từng bước cần được đánh giá trên toàn bộ tập kiểm tra. Kết quả của học chuyển giao được trình bày ở mục~\ref{sec:4.5}, còn tác động của PoE được phân tích ở mục~\ref{sec:5.5}.
 
 \section{Các kịch bản thí nghiệm}\label{sec:3.3}
 
@@ -1138,7 +1199,7 @@ Do các mô hình từ TF-IDF + LR đến PhoBERT-base và XLM-R-base đều đ�
 \item \textbf{Sử dụng mô hình đã học NLI đa ngữ quy mô lớn (mDeBERTa-v3).} Hướng này kiểm chứng giả thuyết rằng lượng dữ liệu NLI huấn luyện còn hạn chế là nguyên nhân chính. Khi chưa được tinh chỉnh, mDeBERTa-v3 đạt 38,7\% trên ViANLI và là mô hình phân loại duy nhất vượt mức ngẫu nhiên mà chưa học bộ dữ liệu này. Sau khi tinh chỉnh, mô hình đạt 47,7\%, cao hơn PhoBERT-base 3,3 điểm. Chênh lệch này có ý nghĩa thống kê nhưng sát ngưỡng, do đó ưu thế của mô hình cần được kiểm chứng thêm trên tập kiểm tra lớn hơn.
 \item \textbf{Kết hợp nhiều mô hình bằng bỏ phiếu đa số (ensemble).} Với các mô hình thành viên được xác định trước khi quan sát tập kiểm tra, ensemble hầu như không cải thiện độ chính xác trên ViANLI so với mDeBERTa-v3 dùng riêng. Nguyên nhân là các mô hình thành viên yếu hơn thường mắc lỗi trên cùng những câu, trong khi bỏ phiếu đa số chỉ phát huy tác dụng khi lỗi của các mô hình tương đối độc lập. Trên ViNLI, ensemble gồm các mô hình học chuyển giao tăng nhẹ so với mDeBERTa-v3, nhưng chênh lệch này chưa có ý nghĩa thống kê.
 \item \textbf{Sử dụng mô hình ngôn ngữ lớn không qua huấn luyện (Qwen2.5-7B).} Khi không có ví dụ mẫu, mô hình đã vượt mức ngẫu nhiên trên ViANLI nhưng thiên lệch nhiều về nhãn neutral. Với 6 ví dụ mẫu, mô hình đạt 45,9\% trên ViANLI, chưa khác biệt có ý nghĩa thống kê so với PhoBERT-base được tinh chỉnh, và đạt 72,7\% trên ViNLI. Đáng chú ý, Qwen2.5-7B không dựa vào quy luật trùng từ của ViANLI: ở nhóm câu có độ trùng từ thấp, nơi các mô hình huấn luyện trên ViANLI được hưởng lợi từ quy luật này, kết quả của Qwen2.5-7B lại thấp hơn. Hạn chế của hướng này là tốc độ dự đoán chậm hơn PhoBERT-base khoảng 150 lần.
-\item \textbf{Khử thiên lệch bằng Product of Experts (PoE).} Hướng này kiểm chứng trực tiếp vai trò của quy luật bề mặt. Trong quá trình huấn luyện PhoBERT-base, nhóm kết hợp thêm một mô hình thiên lệch chỉ gồm 5 đặc trưng bề mặt của TF-IDF + LR \cite{r22}, \cite{r23}, qua đó hạn chế mô hình chính phụ thuộc vào quy luật trùng từ; khi dự đoán, chỉ PhoBERT-base được sử dụng. Khi huấn luyện trên XNLI, PoE nâng kết quả trên ViANLI từ 28,0\% lên 32,8\%, với mức cải thiện có ý nghĩa thống kê và thể hiện rõ ở nhóm câu có độ trùng từ cao, dù kết quả vẫn chưa vượt mức ngẫu nhiên. Kết quả trên XNLI chỉ giảm nhẹ và kết quả trên ViNLI được giữ nguyên. Khi kết hợp với học chuyển giao, PoE không cải thiện kết quả trên ViANLI, nhưng việc áp dụng ở cả hai giai đoạn nâng kết quả trên ViNLI lên 72,3\%, chủ yếu nhờ nhóm câu có độ trùng từ cao.
+\item \textbf{Khử thiên lệch bằng Product of Experts (PoE).} Hướng này kiểm chứng trực tiếp vai trò của quy luật bề mặt; công thức và ví dụ minh họa đã được trình bày ở mục~\ref{sec:ppc}. Trong quá trình huấn luyện PhoBERT-base, nhóm kết hợp thêm một mô hình thiên lệch chỉ gồm 5 đặc trưng bề mặt của TF-IDF + LR \cite{r22}, \cite{r23}, qua đó hạn chế mô hình chính phụ thuộc vào quy luật trùng từ; khi dự đoán, chỉ PhoBERT-base được sử dụng. Khi huấn luyện trên XNLI, PoE nâng kết quả trên ViANLI từ 28,0\% lên 32,8\%, với mức cải thiện có ý nghĩa thống kê và thể hiện rõ ở nhóm câu có độ trùng từ cao, dù kết quả vẫn chưa vượt mức ngẫu nhiên. Kết quả trên XNLI chỉ giảm nhẹ và kết quả trên ViNLI được giữ nguyên. Khi kết hợp với học chuyển giao, PoE không cải thiện kết quả trên ViANLI, nhưng việc áp dụng ở cả hai giai đoạn nâng kết quả trên ViNLI lên 72,3\%, chủ yếu nhờ nhóm câu có độ trùng từ cao.
 \end{enumerate}
 
 \paragraph{Tổng kết bốn hướng khảo sát.} Hướng hiệu quả nhất trên dữ liệu đối kháng là tận dụng tri thức đã có từ bên ngoài, thông qua mô hình được huấn luyện trên nguồn dữ liệu NLI lớn và đa dạng (mDeBERTa-v3) hoặc mô hình ngôn ngữ lớn kèm một số ví dụ mẫu (Qwen2.5-7B), thay vì kết hợp các mô hình hiện có bằng bỏ phiếu đa số. Đồng thời, thí nghiệm PoE xác nhận quy luật trùng từ là một nguyên nhân khiến mô hình huấn luyện trên XNLI kém hiệu quả trên ViANLI. Việc hạn chế tương quan này cải thiện khả năng tổng quát hóa, nhưng chưa thể thay thế dữ liệu huấn luyện đối kháng.
@@ -1157,9 +1218,49 @@ Do các mô hình từ TF-IDF + LR đến PhoBERT-base và XLM-R-base đều đ�
 
 \paragraph{Về tính so sánh giữa các mô hình.} mDeBERTa-v3 và Qwen2.5-7B sử dụng tri thức và dữ liệu từ bên ngoài. Vì vậy, việc so sánh hai mô hình này với các mô hình còn lại là so sánh giữa các cách tiếp cận, không thuần túy là so sánh giữa các kiến trúc.
 
+\section{Tổng hợp ưu điểm và nhược điểm của các mô hình}\label{sec:uunhuoc}
+
+Bảng~\ref{tab:uunhuoc} tổng hợp ưu điểm và nhược điểm của từng mô hình.
+
+\begingroup\small\setstretch{1.05}\setlength{\tabcolsep}{4pt}
+\begin{xltabular}{\linewidth}{>{\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\caption[Ưu điểm và nhược điểm của các mô hình]{Ưu điểm và nhược điểm của các mô hình. Nguồn: nhóm thực hiện.}\label{tab:uunhuoc}\\
+\toprule
+\textbf{Mô hình} & \textbf{Ưu điểm} & \textbf{Nhược điểm} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{l}{\textit{(tiếp theo trang trước)}}\\
+\toprule
+\textbf{Mô hình} & \textbf{Ưu điểm} & \textbf{Nhược điểm} \\
+\midrule
+\endhead
+\midrule\multicolumn{3}{r}{\textit{(còn tiếp)}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+TF-IDF + LR & Huấn luyện dưới 2 giây trên ViANLI, không cần GPU, dễ giải thích qua hệ số của từng đặc trưng. Đạt 45,1\% trên ViANLI, ngang PhoBERT-base. & Chỉ dựa vào quy luật bề mặt nên không tổng quát hóa: 27,9\% trên ViNLI, dưới mức ngẫu nhiên. \\
+\addlinespace
+fastText + FFNN & Nhẹ và nhanh nhất trong các mô hình nơron, tận dụng được vector từ có sẵn. & Lấy trung bình vector từ nên mất thứ tự từ, khó phân biệt các trường hợp đảo vai; chỉ đạt 37,0\% trên ViANLI. \\
+\addlinespace
+BiLSTM & Có xét thứ tự từ; cao hơn fastText + FFNN 10,2 điểm trên XNLI. & Mã hóa riêng từng câu nên thông tin bị nén trước khi so sánh; kết quả trên ViANLI (36,8\%) không ổn định giữa các seed. \\
+\addlinespace
+PhoBERT-base & Đối chiếu trực tiếp từng từ giữa hai câu; cao nhất trong các mô hình được nhóm huấn luyện trên XNLI (76,6\%) và tổng quát hóa tốt sang ViNLI (71,2\%). & Cần GPU và bước tách từ; dễ học quy luật trùng từ của tập huấn luyện, chỉ đạt 28,0\% trên ViANLI khi học XNLI. \\
+\addlinespace
+PhoBERT-base + PoE & Giảm phụ thuộc vào quy luật trùng từ: ViANLI tăng từ 28,0\% lên 32,8\% khi học XNLI; ViNLI đạt 72,3\% khi kết hợp với học chuyển giao. Chi phí dự đoán không tăng. & Chỉ khử được các quy luật đã liệt kê trong 5 đặc trưng; chưa vượt mức ngẫu nhiên trên ViANLI khi chỉ học XNLI và không cải thiện ViANLI khi học chuyển giao. \\
+\addlinespace
+XLM-R-base & Đa ngữ, không cần tách từ; kết quả trên XNLI gần bằng PhoBERT-base (75,6\%). & Số tham số gấp đôi PhoBERT-base nhưng không cho kết quả tốt hơn; kém ổn định khi chỉ học ViANLI, với F1 của nhãn contradiction là 8,8\%. \\
+\addlinespace
+mDeBERTa-v3 & Mô hình đơn cao nhất trên ViANLI (47,7\%), đồng thời giữ được 70,9\% trên ViNLI; cân bằng tốt giữa độ chính xác và chi phí. & Phụ thuộc vào 2,7 triệu cặp câu NLI có sẵn từ bên ngoài; dự đoán chậm hơn PhoBERT-base khoảng 3 lần. \\
+\addlinespace
+Qwen2.5-7B & Không cần huấn luyện, chỉ cần 0--6 ví dụ mẫu; đạt 72,7\% trên ViNLI với 6 ví dụ mẫu và không dựa vào quy luật trùng từ của ViANLI. & Dự đoán chậm hơn PhoBERT-base khoảng 150 lần; thiên lệch về nhãn neutral khi không có ví dụ mẫu. \\
+\end{xltabular}
+\endgroup
+
+Việc lựa chọn mô hình phụ thuộc vào điều kiện sử dụng: PhoBERT-base phù hợp khi ưu tiên tốc độ dự đoán, mDeBERTa-v3 cân bằng nhất giữa độ chính xác và chi phí, còn Qwen2.5-7B phù hợp khi không có dữ liệu huấn luyện. Nhược điểm chung là chưa mô hình nào đạt 50\% trên ViANLI.
+
 \chapter{Kết luận}\label{sec:kl}
 
-Đồ án đã xây dựng và so sánh các mô hình cho bài toán suy luận ngôn ngữ tự nhiên tiếng Việt, từ mô hình nhãn đa số, TF-IDF + LR, fastText + FFNN và BiLSTM đến các mô hình Transformer PhoBERT-base và XLM-R-base, cùng hai mô hình khảo sát thêm là mDeBERTa-v3 đã học NLI và mô hình ngôn ngữ lớn Qwen2.5-7B. Các mô hình được đánh giá trên ba tập kiểm tra XNLI, ViANLI và ViNLI theo ba kịch bản thí nghiệm. Bên cạnh đó, nhóm đã phân tích thủ công 50 mẫu dữ liệu và diễn giải 20 mẫu dự đoán.
+Đồ án đã nghiên cứu bài toán suy luận ngôn ngữ tự nhiên tiếng Việt với phương pháp chính là PhoBERT-base kết hợp học chuyển giao và khử thiên lệch, đối chứng với các mô hình từ nhãn đa số, TF-IDF + LR, fastText + FFNN và BiLSTM đến XLM-R-base, mDeBERTa-v3 và Qwen2.5-7B. Các mô hình được đánh giá trên ba tập kiểm tra XNLI, ViANLI và ViNLI theo ba kịch bản thí nghiệm. Bên cạnh đó, nhóm đã phân tích thủ công 50 mẫu dữ liệu và diễn giải 20 mẫu dự đoán.
 
 Các kết quả chính của đồ án gồm:
 
@@ -1243,7 +1344,7 @@ Từ các kết quả của đồ án và những hạn chế nêu ở mục~\re
 \appendix
 \chapter{Tổ chức mã nguồn và tái lập kết quả}\label{sec:A}
 
-Toàn bộ mã nguồn, dữ liệu đã xử lý và bản ghi kết quả được lưu tại kho GitHub \url{https://github.com/quanuiter/NLI} (tóm tắt ở Bảng~\ref{tab:A.1}). Mỗi lần chạy lưu đầy đủ cấu hình, seed và dự đoán từng mẫu để có thể truy vết và kiểm chứng lại mọi con số trong báo cáo.
+Toàn bộ mã nguồn, dữ liệu phân tích thủ công và bản ghi kết quả được lưu tại kho GitHub \url{https://github.com/quanuiter/NLI} (tóm tắt ở Bảng~\ref{tab:A.1}). Do dung lượng lớn, dữ liệu đã xử lý của ba bộ không được lưu trên kho này mà được đóng gói riêng bằng \texttt{scripts/\allowbreak{}package\_\allowbreak{}data.py} và có thể tạo lại từ nguồn gốc bằng \texttt{scripts/\allowbreak{}prepare\_\allowbreak{}data.py}. Mỗi lần chạy lưu đầy đủ cấu hình, seed và dự đoán từng mẫu để có thể truy vết và kiểm chứng lại mọi con số trong báo cáo.
 
 \begingroup\small\setstretch{1.05}\setlength{\tabcolsep}{4pt}
 \begin{xltabular}{\linewidth}{l>{\raggedright\arraybackslash\hsize=0.98\hsize}X>{\raggedright\arraybackslash\hsize=1.02\hsize}X}

@@ -7,18 +7,18 @@ Dữ liệu tạo lại được từ nguồn gốc bằng `python scripts/prepa
 
 | File | Số cặp | Nguồn | Dùng ở |
 |---|---|---|---|
-| `xnli_train_100k.jsonl` | 100.000 | XNLI tiếng Việt, train (dịch máy) – tập con phân tầng | S1, S3 (bước 1) |
-| `xnli_dev.jsonl` | 2.490 | XNLI tiếng Việt, dev | chọn siêu tham số S1 |
-| `xnli_test.jsonl` | 5.010 | XNLI tiếng Việt, test | kiểm tra S1 |
-| `vianli_train.jsonl` | 8.012 | ViANLI train | S2, S3 (bước 2) |
-| `vianli_dev.jsonl` | 1.000 | ViANLI dev | chọn siêu tham số S2, S3 |
+| `xnli_train_100k.jsonl` | 100.000 | XNLI tiếng Việt, train (dịch máy) – tập con phân tầng | huấn luyện trên XNLI; bước 1 của học chuyển giao |
+| `xnli_dev.jsonl` | 2.490 | XNLI tiếng Việt, dev | chọn siêu tham số khi huấn luyện trên XNLI |
+| `xnli_test.jsonl` | 5.010 | XNLI tiếng Việt, test | kiểm tra khi huấn luyện trên XNLI |
+| `vianli_train.jsonl` | 8.012 | ViANLI train | huấn luyện trên ViANLI; bước 2 của học chuyển giao |
+| `vianli_dev.jsonl` | 1.000 | ViANLI dev | chọn siêu tham số khi huấn luyện trên ViANLI và học chuyển giao |
 | `vianli_test.jsonl` | 1.000 | ViANLI test | kiểm tra |
 | `vinli_test.jsonl` | 2.264 | ViNLI test, đã bỏ nhãn `other` | chỉ kiểm tra (ngoài miền) |
-| `*_seg.jsonl` (nếu có) | như trên | bản đã tách từ bằng VnCoreNLP | chỉ PhoBERT (M4) |
+| `*_seg.jsonl` (nếu có) | như trên | bản đã tách từ bằng VnCoreNLP | chỉ PhoBERT |
 
 Chuẩn hóa: Unicode NFC, giải mã HTML entity, bỏ khoảng trắng thừa và dấu cách trước dấu câu (`src/data.py`). Nhãn: `entailment`, `neutral`, `contradiction`.
 
-## manual/ – phân tích thủ công 50 mẫu (mục 2 báo cáo)
+## manual/ – phân tích thủ công 50 mẫu (mục 3.4 báo cáo)
 
 | File | Nội dung |
 |---|---|
