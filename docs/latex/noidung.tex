@@ -1359,32 +1359,27 @@ Phụ lục này liệt kê đầy đủ 20 mẫu trên tập kiểm tra ViANLI 
 
 \chapter{Bảng phân công}\label{sec:C}
 
-\begingroup\small\setstretch{1.05}\setlength{\tabcolsep}{4pt}
-\begin{xltabular}{\linewidth}{l>{\raggedright\arraybackslash\hsize=1.04\hsize}X>{\raggedright\arraybackslash\hsize=0.96\hsize}X}
-\caption[Phân công công việc]{Phân công công việc. Nguồn: nhóm thực hiện.}\label{tab:0.1}\\
+\begin{table}[H]
+\centering\small\setstretch{1.1}\setlength{\tabcolsep}{5pt}
+\caption[Phân công công việc]{Phân công công việc. Nguồn: nhóm thực hiện.}\label{tab:0.1}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Hạng mục} & \textbf{Thành viên A (Trương Thanh Quang)} & \textbf{Thành viên B (Ngô Nhật Quân)} \\
+\textbf{Hạng mục} & \textbf{Trương Thanh Quang (A)} & \textbf{Ngô Nhật Quân (B)} \\
 \midrule
-\endfirsthead
-\multicolumn{3}{l}{\textit{(tiếp theo trang trước)}}\\
-\toprule
-\textbf{Hạng mục} & \textbf{Thành viên A (Trương Thanh Quang)} & \textbf{Thành viên B (Ngô Nhật Quân)} \\
+Dữ liệu & Thống kê mô tả, kiểm tra chất lượng & Tải, chuẩn hóa và tách từ \\
+\addlinespace
+Mô hình & Nhãn đa số, TF-IDF + LR, mô hình chỉ dùng hypothesis; chạy mDeBERTa-v3, Qwen2.5-7B và PoE trên XNLI & Khung mã nguồn; fastText + FFNN, BiLSTM, PhoBERT, XLM-R; cài đặt mDeBERTa-v3, Qwen2.5-7B, PoE và ensemble \\
+\addlinespace
+Đánh giá & Phân tích lỗi mô hình cổ điển & Phân tích lỗi PhoBERT, XLM-R; kiểm định thống kê \\
+\addlinespace
+Báo cáo & Chương \ref{sec:1}--\ref{sec:3}, \ref{sec:5}--\ref{sec:hpt} & Chương \ref{sec:4}; đối chiếu số liệu \\
+\addlinespace
+Thuyết trình & Bài toán, dữ liệu, mô hình cổ điển & Mô hình nơron, kết quả \\
 \midrule
-\endhead
-\midrule\multicolumn{3}{r}{\textit{(còn tiếp)}}\\
-\endfoot
+Làm chung & \multicolumn{2}{l}{Gán nhãn độc lập và gắn thẻ 50 mẫu; rà soát mã nguồn, báo cáo} \\
 \bottomrule
-\endlastfoot
-Dữ liệu & Thống kê mô tả (EDA), kiểm tra chất lượng dữ liệu & Khung mã nguồn chung, tải và chuẩn hóa dữ liệu, tách từ, bổ sung ViNLI \\
-Phân tích thủ công 50 mẫu & Gán nhãn độc lập đủ 50 mẫu; gắn thẻ 25 mẫu & Gán nhãn độc lập đủ 50 mẫu; gắn thẻ 25 mẫu; xây dựng bộ thẻ hiện tượng \\
-Mô hình & Nhãn đa số, TF-IDF + LR, mô hình chỉ dùng hypothesis, khảo sát loại bỏ đặc trưng (ablation); chạy nhiều seed cho fastText + FFNN và BiLSTM; chạy mDeBERTa-v3 và Qwen2.5-7B & fastText + FFNN, BiLSTM, PhoBERT, XLM-R; cài đặt mDeBERTa-v3 và Qwen2.5-7B; tổ hợp mô hình (ensemble) \\
-Thí nghiệm bổ sung & Chạy khử thiên lệch PoE và bổ sung seed cho PhoBERT khi huấn luyện trên XNLI & Cài đặt khử thiên lệch PoE; bổ sung seed cho fastText + FFNN, BiLSTM và XLM-R; khử thiên lệch PoE kết hợp học chuyển giao; kiểm định bootstrap và McNemar \\
-Phân tích lỗi & So sánh mô hình chỉ dùng hypothesis với TF-IDF + LR, phân tích lỗi mô hình cổ điển & Phân tích lỗi PhoBERT và XLM-R \\
-Báo cáo & Chương~\ref{sec:1}, \ref{sec:tq}, \ref{sec:2}, \ref{sec:3}, \ref{sec:5}, \ref{sec:kl} và \ref{sec:hpt}; ghép báo cáo & Chương~\ref{sec:4}; kiểm tra tái lập, đối chiếu số liệu \\
-Slide và thuyết trình & Slide phần A (bài toán, dữ liệu, mô hình cổ điển) & Slide phần B (mô hình nơron, kết quả) \\
-Làm chung & Họp lên kế hoạch, đọc bài báo, tính Cohen's kappa, rà soát chéo mã nguồn và báo cáo, chốt số liệu, tập thuyết trình, nộp bài & - \\
-\end{xltabular}
-\endgroup
+\end{tabularx}
+\end{table}
 
 \chapter{Kết quả kiểm định và kết quả theo nhóm câu}\label{sec:D}
 
