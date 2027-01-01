@@ -1,4 +1,4 @@
-"""M3 – BiLSTM + max-pooling (task W3-01).
+"""M3 – BiLSTM + max-pooling.
 
 1. Mỗi câu -> dãy chỉ số âm tiết (cùng bảng từ vựng fastText với M2), cắt ở MAX_LEN âm tiết.
 2. Embedding 300 chiều khởi tạo bằng fastText -> BiLSTM 1 lớp (dùng chung trọng số cho premise và hypothesis)
@@ -28,7 +28,7 @@ from .utils import get_device, set_seed, timer
 
 CHECKPOINT_DIR = ROOT / "checkpoints"
 
-# Chọn trên dev bằng scripts/tune_m3.py rồi kiểm tra lại 3 seed (S2 dev 0,382 ± 0,006)
+# Chọn trên dev bằng scripts/tune_bilstm.py rồi kiểm tra lại 3 seed (S2 dev 0,382 ± 0,006)
 DEFAULT_CONFIG = {
     "embedding": "fasttext",
     "max_len": 64,

@@ -798,7 +798,7 @@ Toàn bộ mã nguồn, dữ liệu đã xử lý và bản ghi kết quả đư
 |---|---|---|
 | Dữ liệu và tiền xử lý | `src/data.py`, `scripts/prepare_data.py`, `scripts/segment_data.py` | Tải ba bộ dữ liệu, chuẩn hóa Unicode NFC, tách từ cho PhoBERT, lấy tập con 100.000 cặp XNLI |
 | Phân tích thủ công | `scripts/sample_manual.py`, `scripts/check_manual.py`, `scripts/evaluate_manual_v2.py`, `data/manual/` | Chọn 50 mẫu, bộ thẻ hiện tượng, tính IAA và Cohen's kappa |
-| Mô hình | `src/m2.py`, `src/m3.py`, `src/transformer.py`, `src/debias.py`, `src/llm.py`, `notebooks/` | TF-IDF + LR (notebook 02), fastText + FFNN, BiLSTM, PhoBERT, XLM-R, mDeBERTa-v3, PoE, Qwen2.5-7B |
+| Mô hình | `src/ffnn.py`, `src/bilstm.py`, `src/transformer.py`, `src/debias.py`, `src/llm.py`, `notebooks/` | TF-IDF + LR (notebook 02), fastText + FFNN, BiLSTM, PhoBERT, XLM-R, mDeBERTa-v3, PoE, Qwen2.5-7B |
 | Đánh giá | `src/evaluate.py`, `scripts/make_table.py`, `scripts/error_analysis.py`, `scripts/significance.py`, `scripts/ensemble.py` | Độ đo, bảng tổng hợp, phân tích lỗi theo nhóm câu, bootstrap, McNemar, ensemble |
 | Kết quả | `results/*.json`, `results/preds/`, `results/analysis/`, `results/figures/` | Bản ghi từng lần chạy, dự đoán từng mẫu, kết quả chọn siêu tham số, biểu đồ |
 | Kiểm tra tái lập | `scripts/verify_report.py` | Đối chiếu từng con số trong bảng kết quả với các tệp kết quả đã lưu |

@@ -1,4 +1,4 @@
-"""Chọn 50 mẫu để phân tích thủ công (task W1-06).
+"""Chọn 50 mẫu để phân tích thủ công.
 
 25 mẫu XNLI-vi (B phân tích) + 25 mẫu ViANLI (A phân tích), lấy từ tập TRAIN,
 mỗi bộ chia đều 3 nhãn (9/8/8). Cố định seed để tái lập.
@@ -22,7 +22,7 @@ from src.data import LABELS, ROOT, load_split  # noqa: E402
 SEED = 42
 PER_DATASET = 25
 OUT_DIR = ROOT / "data" / "manual"
-# Phân công (đã đổi ngày 19/10: Quân làm XNLI, Quang làm ViANLI). Người gán nhãn độc lập giữ nguyên.
+# Phân công (Quân làm XNLI, Quang làm ViANLI). Người gán nhãn độc lập giữ nguyên.
 ANALYST = {"xnli": "B", "vianli": "A"}
 BLIND_LABELER = {"xnli": "B", "vianli": "A"}
 

@@ -1,4 +1,4 @@
-"""Vẽ biểu đồ so sánh các mô hình cho báo cáo mục 4 (task W5-01).
+"""Vẽ biểu đồ so sánh các mô hình cho báo cáo mục 4.
 
 Chạy: python scripts/plot_results.py
 Ra:   results/figures/so_sanh_mo_hinh.png

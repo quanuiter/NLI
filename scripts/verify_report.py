@@ -1,4 +1,4 @@
-"""Đối chiếu số liệu trong các bảng kết quả của báo cáo với results/ (task W6-03).
+"""Đối chiếu số liệu trong các bảng kết quả của báo cáo với results/.
 
 Chạy: python scripts/verify_report.py [docs/BaoCao_NLI.md]
 Hỗ trợ cả định dạng mới (3 bảng tách theo kịch bản S1/S2/S3: Bảng 4.4, 4.5, 4.6 với cột Acc và Macro F1 riêng)

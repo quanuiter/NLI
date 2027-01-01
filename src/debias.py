@@ -1,14 +1,14 @@
-"""Khử mẹo bề mặt khi fine-tune bằng product of experts (PoE) – task W7-01.
+"""Khử thiên lệch bề mặt khi fine-tune bằng product of experts (PoE).
 
-Ý tưởng (Clark et al., 2019; He et al., 2019): huấn luyện trước một "mô hình mẹo" chỉ nhìn các đặc trưng bề mặt
+Ý tưởng (Clark et al., 2019; He et al., 2019): huấn luyện trước một "mô hình thiên lệch" chỉ nhìn các đặc trưng bề mặt
 (tỉ lệ từ trùng, từ phủ định, chênh lệch độ dài, số mới – đúng 5 đặc trưng so sánh của M1). Khi fine-tune mô hình chính,
 xác suất của hai mô hình được nhân với nhau (cộng log-xác suất) rồi mới tính cross-entropy:
 
-    loss = CE( log_softmax(logits_chính) + log p_mẹo , nhãn )
+    loss = CE( log_softmax(logits_chính) + log b , nhãn )
 
-Mẫu nào mô hình mẹo đã đoán đúng với xác suất cao thì đóng góp ít vào gradient của mô hình chính, nên mô hình chính
-phải học từ những mẫu mà mẹo không giải được. Khi dự đoán chỉ dùng mô hình chính (bỏ mô hình mẹo).
-Mô hình mẹo chỉ học trên tập train của kịch bản; không dùng dev/test.
+Mẫu nào mô hình thiên lệch đã đoán đúng với xác suất cao thì đóng góp ít vào gradient của mô hình chính, nên mô hình chính
+phải học từ những mẫu mà mẹo không giải được. Khi dự đoán chỉ dùng mô hình chính (bỏ mô hình thiên lệch).
+Mô hình thiên lệch chỉ học trên tập train của kịch bản; không dùng dev/test.
 """
 
 from __future__ import annotations
@@ -26,7 +26,7 @@ FEATURES = ["overlap", "neg_p", "neg_h", "do_dai", "so_moi"]
 
 
 def compare_features(df: pd.DataFrame) -> np.ndarray:
-    """5 đặc trưng so sánh của M1 (giống hệt notebooks/02_m1.ipynb), tính trên văn bản thô (chưa tách từ)."""
+    """5 đặc trưng so sánh của M1 (giống hệt notebooks/02_tfidf.ipynb), tính trên văn bản thô (chưa tách từ)."""
     rows = []
     for p, h in zip(df["premise"], df["hypothesis"]):
         tp, th = set(t.lower() for t in tokenize(p)), set(t.lower() for t in tokenize(h))
@@ -60,7 +60,7 @@ class BiasModel:
 
 
 def run_bias_only(scenario: str = "S1", out_dir=None, verbose: bool = True) -> list[dict]:
-    """Đánh giá riêng mô hình mẹo (lưu là M1s: M1 chỉ đặc trưng so sánh) để biết mẹo một mình đạt bao nhiêu."""
+    """Đánh giá riêng mô hình thiên lệch (lưu là M1s: M1 chỉ đặc trưng so sánh) để biết mẹo một mình đạt bao nhiêu."""
     from .data import load_scenario
     from .evaluate import RESULTS_DIR, evaluate_and_save
 

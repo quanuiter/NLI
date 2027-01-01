@@ -1,4 +1,4 @@
-"""M4 (PhoBERT), M5 (XLM-R), M6 (mDeBERTa đã học NLI): fine-tune Transformer cho cặp câu (W3-02, W3-03, W4-01–04, W4-10).
+"""M4 (PhoBERT), M5 (XLM-R), M6 (mDeBERTa đã học NLI): fine-tune Transformer cho cặp câu.
 
 1. Tokenizer ghép cặp câu thành <s> premise </s></s> hypothesis </s>. Mô hình đọc hai câu cùng lúc
    (self-attention giữa mọi token của hai câu), khác M2, M3 vốn mã hóa từng câu riêng rồi mới so sánh.
@@ -36,10 +36,10 @@ MODELS = {
     "M4": {"name": "vinai/phobert-base", "segmented": True},
     "M5": {"name": "xlm-roberta-base", "segmented": False},
     "M6": {"name": "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7", "segmented": False, "nli_head": True},
-    # W7-01: PhoBERT huấn luyện kèm mô hình mẹo (product of experts, src/debias.py); dự đoán như M4
+    # PhoBERT huấn luyện kèm mô hình thiên lệch (product of experts, src/debias.py); dự đoán như M4
     "M4P": {"name": "vinai/phobert-base", "segmented": True, "debias": True},
-    # W7-04: S3 bắt đầu từ checkpoint M4P S1 (đã khử mẹo trên XNLI) rồi học ViANLI với loss thường.
-    # (M4P chạy S3 thì khử mẹo ở cả hai giai đoạn: mô hình mẹo học lại trên ViANLI train.)
+    # S3 bắt đầu từ checkpoint M4P S1 (đã khử thiên lệch trên XNLI) rồi học ViANLI với loss thường.
+    # (M4P chạy S3 thì khử thiên lệch ở cả hai giai đoạn: mô hình thiên lệch học lại trên ViANLI train.)
     "M4D": {"name": "vinai/phobert-base", "segmented": True, "init_model": "M4P", "only": ["S3"]},
 }
 
@@ -75,7 +75,7 @@ class PairDataset(torch.utils.data.Dataset):
 
 
 class BiasPairDataset(PairDataset):
-    """PairDataset kèm log-xác suất của mô hình mẹo cho từng cặp (chỉ dùng khi huấn luyện PoE)."""
+    """PairDataset kèm log-xác suất của mô hình thiên lệch cho từng cặp (chỉ dùng khi huấn luyện PoE)."""
 
     def __init__(self, df, tokenizer, max_len: int, bias_logp: np.ndarray):
         super().__init__(df, tokenizer, max_len)
@@ -107,7 +107,7 @@ def _poe_trainer_class():
     from transformers import Trainer
 
     class PoETrainer(Trainer):
-        """loss = CE(log_softmax(logits) + log p_mẹo); mẫu không có bias_logp (dev, test) dùng CE thường."""
+        """loss = CE(log_softmax(logits) + log b); mẫu không có bias_logp (dev, test) dùng CE thường."""
 
         def compute_loss(self, model, inputs, return_outputs=False, **kwargs):
             bias = inputs.pop("bias_logp", None)
@@ -263,7 +263,7 @@ def run(model_key: str, scenario: str, seed: int = 42, config: str = "A", cfg: d
     train_ds = PairDataset(train_df, tokenizer, cfg["max_len"])
     trainer_cls, collator = Trainer, DataCollatorWithPadding(tokenizer)
     if spec.get("debias"):
-        # Mô hình mẹo học trên văn bản thô của đúng tập train này (khớp theo id), rồi gắn log p_mẹo vào từng cặp
+        # Mô hình thiên lệch học trên văn bản thô của đúng tập train này (khớp theo id), rồi gắn log b vào từng cặp
         from .debias import FEATURES, BiasModel
 
         raw = load_scenario(scenario, segmented=False)["train"].set_index("id").loc[train_df["id"]].reset_index()
@@ -328,7 +328,7 @@ def _rel(path: Path) -> str:
 
 def tune(model_key: str, scenario: str, configs: list[str], seed: int = 42, init_from: str | Path | None = None,
          verbose: bool = True, **run_kwargs) -> dict:
-    """So nhiều cấu hình trên dev rồi giữ cấu hình tốt nhất (W3-03).
+    """So nhiều cấu hình trên dev rồi giữ cấu hình tốt nhất.
 
     Mỗi cấu hình lưu kết quả riêng ở results/tuning/<mô hình>_<kịch bản>_seed<seed>_<cấu hình>/.
     Cấu hình có macro-F1 dev cao nhất được chép ra results/ (kết quả chính) và giữ checkpoint;
@@ -377,7 +377,7 @@ def tune(model_key: str, scenario: str, configs: list[str], seed: int = 42, init
 
 
 def save_token_lengths(out=RESULTS_DIR / "analysis" / "token_lengths.json") -> dict:
-    """Đo độ dài token của cặp câu cho PhoBERT và XLM-R trên mọi tập (W3-02, chọn max_len)."""
+    """Đo độ dài token của cặp câu cho PhoBERT và XLM-R trên mọi tập (chọn max_len)."""
     from transformers import AutoTokenizer
 
     from .data import DATASET_SPLITS, load_split

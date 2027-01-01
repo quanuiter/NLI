@@ -1,4 +1,4 @@
-"""Kết hợp nhiều mô hình bằng bỏ phiếu đa số (task W4-11).
+"""Kết hợp nhiều mô hình bằng bỏ phiếu đa số.
 
 Chạy: python scripts/ensemble.py        (không cần GPU, chỉ đọc results/preds/*.csv)
 Ra:   results/E<k>_<kịch bản>_<tập test>_seed0.json + results/preds/... (cùng định dạng các mô hình khác, seed 0 = không áp dụng)

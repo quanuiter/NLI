@@ -1,11 +1,11 @@
-# Hướng dẫn phân tích thủ công 50 mẫu (task W1-09)
+# Hướng dẫn gán nhãn và gắn thẻ hiện tượng cho 50 mẫu
 
-Dùng cho `50_mau.csv` (W2-01, W2-02) và hai file gán nhãn độc lập (W2-03).
-Mọi ví dụ dưới đây lấy từ tập **train**, **không trùng** với 50 mẫu cần phân tích.
+Tài liệu quy định cách gán nhãn và gắn thẻ hiện tượng ngôn ngữ cho 50 mẫu phân tích thủ công.
+Các ví dụ minh họa được lấy từ tập huấn luyện và không trùng với 50 mẫu này.
 
-## 1. Gán nhãn: hỏi 1 câu
+## 1. Gán nhãn
 
-Coi **premise (P) là sự thật**. Đọc hypothesis (H) rồi hỏi: *"Nếu P đúng thì H thế nào?"*
+Xem **premise (P) là đúng**, sau đó xác định giá trị của hypothesis (H) theo bảng sau.
 
 | H … | Nhãn |
 |---|---|
@@ -13,13 +13,13 @@ Coi **premise (P) là sự thật**. Đọc hypothesis (H) rồi hỏi: *"Nếu 
 | chắc chắn sai | `contradiction` |
 | có thể đúng, có thể sai (P không đủ thông tin) | `neutral` |
 
-- Được dùng **hiểu biết thông thường** (Hải Phòng là "thành phố Cảng", 1 tấn = 1.000 kg), không dùng kiến thức chuyên sâu hay tra Google.
-- Không chắc giữa hai nhãn: chọn nhãn hợp lý hơn và ghi lý do vào `giai_thich`.
+- Được sử dụng **kiến thức thông thường** (Hải Phòng là "thành phố Cảng", 1 tấn = 1.000 kg), không sử dụng kiến thức chuyên sâu hoặc tra cứu bên ngoài.
+- Khi phân vân giữa hai nhãn, chọn nhãn hợp lý hơn và nêu lý do trong cột `giai_thich`.
 
 ## 2. Gắn thẻ hiện tượng
 
-Ghi vào cột `the_hien_tuong` **1–3 thẻ**, cách nhau bằng `;`, **thẻ quyết định nhãn đứng đầu** (ví dụ `NEG;LEX`).
-Chỉ gắn hiện tượng **cần để ra nhãn**, không gắn mọi thứ xuất hiện trong câu.
+Mỗi mẫu được gắn **1–3 thẻ** ở cột `the_hien_tuong`, cách nhau bằng dấu `;`, trong đó **thẻ quyết định nhãn đứng đầu** (ví dụ `NEG;LEX`).
+Chỉ gắn những hiện tượng **cần thiết để xác định nhãn**.
 
 | Thẻ | Tên | Gắn khi |
 |---|---|---|
@@ -35,9 +35,9 @@ Chỉ gắn hiện tượng **cần để ra nhãn**, không gắn mọi thứ x
 | `SPEC` | Thêm thông tin | H có chi tiết P không nói tới (khái quát hóa, thêm lý do, thêm địa điểm…), thường là `neutral` |
 | `TRANS` | Lỗi dịch (chỉ XNLI) | Câu dịch vô nghĩa / sai nghĩa, ảnh hưởng tới việc gán nhãn |
 
-## 3. Ví dụ thật cho từng thẻ
+## 3. Ví dụ cho từng thẻ
 
-**LEX** – trùng từ cao nhưng nhãn do thứ khác quyết định, nên `LEX` hiếm khi đứng đầu.
+**LEX** – trùng từ cao nhưng nhãn thường do hiện tượng khác quyết định, nên `LEX` hiếm khi đứng đầu.
 - `uit_Adver_1384_4_11_07` · entailment · `LEX`
   P: Cảnh sát đang tiếp tục lấy lời khai những người liên quan để làm rõ hành vi giết người của Hải.
   H: Để làm rõ hành vi giết người của Hải thì cảnh sát đang tiếp tục lấy lời khai những người có liên quan
@@ -78,7 +78,7 @@ Chỉ gắn hiện tượng **cần để ra nhãn**, không gắn mọi thứ x
 **ROLE**
 - `uit_Adver_982_2_21_05` · contradiction · `ROLE;LEX`
   P: …**Phan Văn Thịnh**, sinh viên năm 4 Đại học **Duy Tân**… — H: …**Duy Tân** sinh viên năm 4 Đại học **Phan Văn Thịnh**…
-  → Trùng gần 100% từ nhưng đổi chỗ tên người và tên trường. Mô hình dựa trên từ vựng như M1 (TF-IDF) rất dễ dự đoán sai trường hợp này.
+  → Trùng gần 100% từ nhưng đổi chỗ tên người và tên trường. Mô hình dựa trên từ vựng như TF-IDF dễ dự đoán sai trường hợp này.
 
 **COREF**
 - `uit_Adver_2187_3_11_11` · entailment · `COREF;LEX`
@@ -107,23 +107,21 @@ Chỉ gắn hiện tượng **cần để ra nhãn**, không gắn mọi thứ x
 - `xnli_train_287497` · neutral · `TRANS;SPEC`
   P: Anh ta mở cửa và đốt các đường phố,… và **làm tình với các khu vườn** rộng lớn và khu vườn.
 
-## 4. Các cột cần điền trong `50_mau.csv`
+## 4. Các cột phân tích trong `50_mau.csv`
 
-| Cột | Điền gì |
+| Cột | Nội dung |
 |---|---|
-| `nhan_tu_gan` | Để trống ở file này. Nhãn tự gán nằm ở file gán nhãn độc lập, sẽ ghép vào khi tính kappa |
-| `the_hien_tuong` | 1–3 thẻ, thẻ chính đứng đầu, ví dụ `NUM;PARA` |
-| `giai_thich` | 1–2 câu: vì sao P → H có nhãn đó |
-| `ghi_chu` | `nghi_sai_nhan` nếu thấy nhãn gốc sai (kèm lý do); hoặc ghi lỗi chính tả, câu khó hiểu |
+| `nhan_tu_gan` | Để trống; nhãn gán độc lập nằm ở `gan_nhan_v2_tong_hop.csv` |
+| `the_hien_tuong` | 1–3 thẻ hiện tượng, thẻ chính đứng đầu |
+| `giai_thich` | Lý do premise và hypothesis có quan hệ tương ứng với nhãn |
+| `ghi_chu` | Nghi vấn về nhãn gốc (ghi `nghi_sai_nhan`), lỗi dịch hoặc câu bị cắt cụt |
 
-**Nhãn gốc đáng ngờ là chuyện có thật**, ví dụ `uit_Adver_2314_5_11_12` được gán entailment:
-P: Sự cố từng gây 5 vụ cháy nhưng không ảnh hưởng đến con người. — H: Bất ngờ khi nhận được thông báo có 5 xe đã tự động phát nổ.
-"5 vụ cháy" không suy ra được "5 xe tự phát nổ" → nên là `neutral`. Gặp trường hợp như vậy thì **giữ nguyên nhãn gốc**, ghi `nghi_sai_nhan` và giải thích. Đây là chất liệu tốt cho báo cáo mục 2.
+## 5. Nhãn gốc đáng ngờ
 
-## 5. Quy trình
+Khi nhãn gốc có dấu hiệu sai, nhãn gốc vẫn được **giữ nguyên**; nghi vấn và lý do được ghi ở cột `ghi_chu`.
+Ví dụ, mẫu `uit_Adver_2314_5_11_12` có nhãn gốc entailment:
 
-1. **Gán nhãn độc lập trước** (W2-03): mở `gan_nhan_doc_lap_A.csv` (Quang) hoặc `gan_nhan_doc_lap_B.csv` (Quân), điền `nhan_tu_gan`.
-   **Không mở `50_mau.csv`** trước khi gán xong, vì file đó có nhãn gốc.
-2. Phân tích phần của mình trong `50_mau.csv` (W2-01, W2-02): XNLI do B (Quân), ViANLI do A (Quang).
-3. Chạy kiểm tra: `python scripts/check_manual.py`. Script báo thẻ sai chính tả, ô còn trống, tần suất thẻ, và Cohen's kappa khi đã có nhãn tự gán.
-4. Muốn thêm/bớt thẻ: sửa bảng ở mục 2 và **báo người kia trước** khi phân tích tiếp. Nhớ sửa luôn `TAGS` trong `scripts/check_manual.py`.
+- P: Sự cố từng gây 5 vụ cháy nhưng không ảnh hưởng đến con người.
+- H: Bất ngờ khi nhận được thông báo có 5 xe đã tự động phát nổ.
+
+Từ "5 vụ cháy" không suy ra được "5 xe tự động phát nổ", nên nhãn hợp lý hơn là `neutral`.

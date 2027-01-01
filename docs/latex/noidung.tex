@@ -1269,7 +1269,7 @@ Từ các kết quả của đồ án và những hạn chế nêu ở mục~\re
 Toàn bộ mã nguồn, dữ liệu phân tích thủ công và bản ghi kết quả được lưu tại kho GitHub \url{https://github.com/quanuiter/NLI} (tóm tắt ở Bảng~\ref{tab:A.1}). Do dung lượng lớn, dữ liệu đã xử lý của ba bộ không được lưu trên kho này mà được đóng gói riêng bằng \texttt{scripts/\allowbreak{}package\_\allowbreak{}data.py} và có thể tạo lại từ nguồn gốc bằng \texttt{scripts/\allowbreak{}prepare\_\allowbreak{}data.py}. Mỗi lần chạy lưu đầy đủ cấu hình, seed và dự đoán từng mẫu để có thể truy vết và kiểm chứng lại mọi con số trong báo cáo.
 
 \begingroup\small\setstretch{1.05}\setlength{\tabcolsep}{4pt}
-\begin{xltabular}{\linewidth}{l>{\raggedright\arraybackslash\hsize=0.98\hsize}X>{\raggedright\arraybackslash\hsize=1.02\hsize}X}
+\begin{xltabular}{\linewidth}{l>{\raggedright\arraybackslash\hsize=1.16\hsize}X>{\raggedright\arraybackslash\hsize=0.84\hsize}X}
 \caption[Tổ chức mã nguồn]{Tổ chức mã nguồn. Nguồn: nhóm thực hiện.}\label{tab:A.1}\\
 \toprule
 \textbf{Thành phần} & \textbf{Vị trí} & \textbf{Nội dung} \\
@@ -1286,14 +1286,46 @@ Toàn bộ mã nguồn, dữ liệu phân tích thủ công và bản ghi kết 
 \endlastfoot
 Dữ liệu và tiền xử lý & \texttt{src/\allowbreak{}data.py}, \texttt{scripts/\allowbreak{}prepare\_\allowbreak{}\allowbreak{}data.py}, \texttt{scripts/\allowbreak{}segment\_\allowbreak{}\allowbreak{}data.py} & Tải ba bộ dữ liệu, chuẩn hóa Unicode NFC, tách từ cho PhoBERT, lấy tập con 100.000 cặp XNLI \\
 Phân tích thủ công & \texttt{scripts/\allowbreak{}sample\_\allowbreak{}\allowbreak{}manual.py}, \texttt{scripts/\allowbreak{}check\_\allowbreak{}\allowbreak{}manual.py}, \texttt{scripts/\allowbreak{}evaluate\_\allowbreak{}\allowbreak{}manual\_\allowbreak{}\allowbreak{}v2.py}, \texttt{data/\allowbreak{}manual/\allowbreak{}} & Chọn 50 mẫu, bộ thẻ hiện tượng, tính IAA và Cohen's kappa \\
-Mô hình & \texttt{src/\allowbreak{}m2.py}, \texttt{src/\allowbreak{}m3.py}, \texttt{src/\allowbreak{}transformer.py}, \texttt{src/\allowbreak{}debias.py}, \texttt{src/\allowbreak{}llm.py}, \texttt{notebooks/\allowbreak{}} & TF-IDF + LR (notebook 02), fastText + FFNN, BiLSTM, PhoBERT, XLM-R, mDeBERTa-v3, PoE, Qwen2.5-7B \\
+Mô hình & \texttt{src/\allowbreak{}ffnn.py}, \texttt{src/\allowbreak{}bilstm.py}, \texttt{src/\allowbreak{}transformer.py}, \texttt{src/\allowbreak{}debias.py}, \texttt{src/\allowbreak{}llm.py}, \texttt{notebooks/\allowbreak{}} & TF-IDF + LR (notebook 02), fastText + FFNN, BiLSTM, PhoBERT, XLM-R, mDeBERTa-v3, PoE, Qwen2.5-7B \\
 Đánh giá & \texttt{src/\allowbreak{}evaluate.py}, \texttt{scripts/\allowbreak{}make\_\allowbreak{}\allowbreak{}table.py}, \texttt{scripts/\allowbreak{}error\_\allowbreak{}\allowbreak{}analysis.py}, \texttt{scripts/\allowbreak{}significance.py}, \texttt{scripts/\allowbreak{}ensemble.py} & Độ đo, bảng tổng hợp, phân tích lỗi theo nhóm câu, bootstrap, McNemar, ensemble \\
 Kết quả & \texttt{results/\allowbreak{}*.json}, \texttt{results/\allowbreak{}preds/\allowbreak{}}, \texttt{results/\allowbreak{}analysis/\allowbreak{}}, \texttt{results/\allowbreak{}figures/\allowbreak{}} & Bản ghi từng lần chạy, dự đoán từng mẫu, kết quả chọn siêu tham số, biểu đồ \\
 Kiểm tra tái lập & \texttt{scripts/\allowbreak{}verify\_\allowbreak{}\allowbreak{}report.py} & Đối chiếu từng con số trong bảng kết quả với các tệp kết quả đã lưu \\
 \end{xltabular}
 \endgroup
 
-Các mô hình nhỏ (nhãn đa số, TF-IDF + LR, chỉ dùng hypothesis và fastText + FFNN) chạy trực tiếp trên CPU; các mô hình lớn hơn (BiLSTM, PhoBERT-base, XLM-R-base, mDeBERTa-v3 và Qwen2.5-7B) được chạy trên Google Colab với GPU T4 qua các notebook 01-11. Trong mã nguồn và thư mục \texttt{results/\allowbreak{}}, các mô hình và kịch bản được đặt tên tệp bằng mã ngắn để tự động hóa việc lưu trữ và đối chiếu. Khi chạy lại mô hình nhãn đa số và TF-IDF + LR trên máy khác, dự đoán trùng khớp hoàn toàn với bản ghi đã lưu; đồng thời \texttt{scripts/\allowbreak{}verify\_\allowbreak{}report.py} xác nhận toàn bộ số liệu trong Bảng~\ref{tab:4.4}, Bảng~\ref{tab:4.5} và Bảng~\ref{tab:4.6} khớp tuyệt đối với các tệp kết quả.
+Các mô hình nhỏ (nhãn đa số, TF-IDF + LR, chỉ dùng hypothesis và fastText + FFNN) chạy trực tiếp trên CPU; các mô hình lớn hơn (BiLSTM, PhoBERT-base, XLM-R-base, mDeBERTa-v3 và Qwen2.5-7B) được chạy trên Google Colab với GPU T4 qua các notebook 01-11. Trong mã nguồn và thư mục \texttt{results/\allowbreak{}}, các mô hình và kịch bản được đặt tên bằng mã ngắn theo Bảng~\ref{tab:A.2} để tự động hóa việc lưu trữ và đối chiếu. Mỗi tệp kết quả có tên dạng \texttt{<mô hình>\_\allowbreak{}<kịch bản>\_\allowbreak{}<tập kiểm tra>\_\allowbreak{}seed<seed>.json}; chẳng hạn, \texttt{M4P\_\allowbreak{}S3\_\allowbreak{}vianli\_\allowbreak{}test\_\allowbreak{}seed42.json} là kết quả của phương pháp chính trên tập kiểm tra ViANLI với seed 42. Khi chạy lại mô hình nhãn đa số và TF-IDF + LR trên máy khác, dự đoán trùng khớp hoàn toàn với bản ghi đã lưu; đồng thời \texttt{scripts/\allowbreak{}verify\_\allowbreak{}report.py} xác nhận toàn bộ số liệu trong Bảng~\ref{tab:4.4}, Bảng~\ref{tab:4.5} và Bảng~\ref{tab:4.6} khớp tuyệt đối với các tệp kết quả.
+
+\begin{table}[H]
+\centering\small\setstretch{1.05}
+\caption[Mã mô hình và kịch bản trong mã nguồn]{Mã mô hình và kịch bản trong mã nguồn. Nguồn: nhóm thực hiện.}\label{tab:A.2}
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+\textbf{Mã} & \textbf{Ý nghĩa} \\
+\midrule
+\multicolumn{2}{l}{\textit{Mô hình}}\\
+\texttt{M0} & Mô hình nhãn đa số \\
+\texttt{M1} & TF-IDF + LR \\
+\texttt{M1h} & TF-IDF + LR chỉ dùng hypothesis \\
+\texttt{M1s} & Mô hình thiên lệch (chỉ dùng 5 đặc trưng so sánh) \\
+\texttt{M2} & fastText + FFNN \\
+\texttt{M3} & BiLSTM \\
+\texttt{M4} & PhoBERT-base \\
+\texttt{M4P} & PhoBERT-base với PoE; ở kịch bản S3, PoE được áp dụng trong cả hai bước (phương pháp chính) \\
+\texttt{M4D} & PhoBERT-base học chuyển giao, chỉ áp dụng PoE ở bước huấn luyện trên XNLI \\
+\texttt{M5} & XLM-R-base \\
+\texttt{M6} & mDeBERTa-v3 \\
+\texttt{M7} & Qwen2.5-7B \\
+\texttt{E1--E4} & Các mô hình tổ hợp bằng bỏ phiếu đa số \\
+\midrule
+\multicolumn{2}{l}{\textit{Kịch bản huấn luyện}}\\
+\texttt{S0} & Đánh giá trực tiếp, không huấn luyện trên dữ liệu của đồ án \\
+\texttt{S1} & Huấn luyện trên XNLI \\
+\texttt{S2} & Huấn luyện trên ViANLI \\
+\texttt{S3} & Học chuyển giao: huấn luyện trên XNLI, sau đó tinh chỉnh tiếp trên ViANLI \\
+\texttt{FS} & Few-shot: đưa 6 ví dụ từ tập huấn luyện ViANLI vào prompt (chỉ dùng với Qwen2.5-7B) \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \chapter{Hai mươi mẫu diễn giải dự đoán của PhoBERT-base}\label{sec:B}
 

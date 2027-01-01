@@ -1,4 +1,4 @@
-"""Đóng gói dữ liệu nộp kèm đồ án (task W6-04).
+"""Đóng gói dữ liệu nộp kèm đồ án.
 
 Chạy: python scripts/package_data.py
 Ra:   dist/data_NLI.zip gồm README.md (data/README.md), processed/*.jsonl, manual/*.

@@ -1,4 +1,4 @@
-"""Phân tích lỗi các mô hình trên ViANLI test và ViNLI test (task W5-02; dùng lại được cho W4-08).
+"""Phân tích lỗi các mô hình trên ViANLI test và ViNLI test.
 
 Chạy: python scripts/error_analysis.py
 Đọc results/preds/*.csv của mọi mô hình đã có (M1 tự được thêm khi có kết quả), ghi ra:

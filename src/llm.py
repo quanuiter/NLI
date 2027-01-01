@@ -1,4 +1,4 @@
-"""M7: mô hình ngôn ngữ lớn (LLM) phân loại NLI bằng prompt, không huấn luyện (task W4-12).
+"""M7: mô hình ngôn ngữ lớn (LLM) phân loại NLI bằng prompt, không huấn luyện.
 
 Cách làm
 1. Mỗi cặp câu được đặt vào một prompt hỏi đáp trắc nghiệm (tiếng Việt):

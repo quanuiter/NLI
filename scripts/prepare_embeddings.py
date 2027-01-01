@@ -1,4 +1,4 @@
-"""Chuẩn bị word embeddings cho M2, M3 (task W2-08).
+"""Chuẩn bị word embeddings cho M2, M3.
 
 Chạy: python scripts/prepare_embeddings.py
 1. Tải fastText cc.vi.300 (~1,2 GB) vào tools/embeddings/ nếu chưa có

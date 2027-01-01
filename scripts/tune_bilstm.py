@@ -1,9 +1,9 @@
 """Chọn siêu tham số M3 trên tập DEV (không đụng tới test).
 
-Chạy: python scripts/tune_m3.py --scenario S2
-      python scripts/tune_m3.py --scenario S1 --grid freeze_embedding   # S1 chậm: chỉ thử một vài siêu tham số
-In bảng macro-F1 dev, lưu results/analysis/m3_tuning_<kịch bản>.json. Cấu hình tốt nhất ghi vào m3.DEFAULT_CONFIG
-hoặc m3.SCENARIO_CONFIG.
+Chạy: python scripts/tune_bilstm.py --scenario S2
+      python scripts/tune_bilstm.py --scenario S1 --grid freeze_embedding   # S1 chậm: chỉ thử một vài siêu tham số
+In bảng macro-F1 dev, lưu results/analysis/m3_tuning_<kịch bản>.json. Cấu hình tốt nhất ghi vào bilstm.DEFAULT_CONFIG
+hoặc bilstm.SCENARIO_CONFIG.
 """
 
 import argparse
@@ -15,7 +15,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from src import m3  # noqa: E402
+from src import bilstm  # noqa: E402
 from src.data import LABEL2ID, load_scenario  # noqa: E402
 from src.embeddings import load_embedding  # noqa: E402
 from src.evaluate import RESULTS_DIR  # noqa: E402
@@ -34,15 +34,15 @@ def main():
 
     data = load_scenario(args.scenario, include_vinli=False)
     word2idx, matrix = load_embedding()
-    base = m3.config_for(args.scenario)
-    enc = {k: (m3.encode(data[k]["premise"], word2idx, base["max_len"]),
-               m3.encode(data[k]["hypothesis"], word2idx, base["max_len"]),
+    base = bilstm.config_for(args.scenario)
+    enc = {k: (bilstm.encode(data[k]["premise"], word2idx, base["max_len"]),
+               bilstm.encode(data[k]["hypothesis"], word2idx, base["max_len"]),
                data[k]["label"].map(LABEL2ID).to_numpy()) for k in ("train", "dev")}
 
     rows = []
     for values in itertools.product(*grid.values()):
         cfg = {**base, **dict(zip(grid, values))}
-        _, info = m3.train_m3(enc["train"], enc["dev"], matrix, cfg, args.seed, verbose=False)
+        _, info = bilstm.train_m3(enc["train"], enc["dev"], matrix, cfg, args.seed, verbose=False)
         rows.append({**dict(zip(grid, values)), "best_epoch": info["best_epoch"],
                      "dev_macro_f1": info["dev_macro_f1"], "history": info["history"]})
         print({k: v for k, v in rows[-1].items() if k != "history"}, flush=True)

@@ -1,4 +1,4 @@
-"""M7: LLM (Qwen2.5-7B-Instruct, 4-bit) phân loại NLI bằng prompt, không huấn luyện (task W4-12).
+"""M7: LLM (Qwen2.5-7B-Instruct, 4-bit) phân loại NLI bằng prompt, không huấn luyện.
 
 Ví dụ:
     python scripts/run_llm.py --smoke                       # chạy thử 30 cặp mỗi tập, lưu results/smoke/

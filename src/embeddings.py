@@ -1,4 +1,4 @@
-"""Word embeddings tiếng Việt cho M2, M3 (task W2-08).
+"""Word embeddings tiếng Việt cho M2, M3.
 
 Dùng fastText cc.vi.300 (Grave et al., 2018), 300 chiều, học trên Common Crawl + Wikipedia tiếng Việt.
 Đọc bằng Gensim (KeyedVectors.load_word2vec_format), chỉ giữ các từ có trong dữ liệu của đồ án rồi lưu

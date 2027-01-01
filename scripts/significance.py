@@ -1,4 +1,4 @@
-"""Kiểm định chênh lệch giữa các mô hình trên từng câu của tập test (W7-05, không cần GPU).
+"""Kiểm định chênh lệch giữa các mô hình trên từng câu của tập test (không cần GPU).
 
 Chạy: python scripts/significance.py
 Ra:   results/analysis/kiem_dinh.csv

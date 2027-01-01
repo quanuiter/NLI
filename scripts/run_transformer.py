@@ -1,17 +1,17 @@
 """Fine-tune M4 (PhoBERT), M5 (XLM-R) hoặc M6 (mDeBERTa đã học NLI).
 
 Ví dụ:
-    python scripts/run_transformer.py --model M4 --scenario S2 --smoke          # chạy thử 1.000 mẫu, 1 epoch (W3-02)
-    python scripts/run_transformer.py --model M4 --scenario S2 --config A B     # W3-03: so 2 cấu hình trên dev, giữ cấu hình tốt hơn
-    python scripts/run_transformer.py --model M4 --scenario S1                  # W4-01 (cấu hình A)
-    python scripts/run_transformer.py --model M4 --scenario S3 --config B       # W4-02: học tiếp từ checkpoint S1 seed 42
-    python scripts/run_transformer.py --model M4 --scenario S2 S3 --config B --seeds 123 2024   # W4-03
+    python scripts/run_transformer.py --model M4 --scenario S2 --smoke          # chạy thử 1.000 mẫu, 1 epoch
+    python scripts/run_transformer.py --model M4 --scenario S2 --config A B     # so 2 cấu hình trên dev, giữ cấu hình tốt hơn
+    python scripts/run_transformer.py --model M4 --scenario S1                  # cấu hình A
+    python scripts/run_transformer.py --model M4 --scenario S3 --config B       # học tiếp từ checkpoint S1 seed 42
+    python scripts/run_transformer.py --model M4 --scenario S2 S3 --config B --seeds 123 2024
     python scripts/run_transformer.py --token-lengths                           # đo độ dài token để chọn max_len
-    python scripts/run_transformer.py --model M6 --scenario S0                  # W4-10: đánh giá thẳng, không fine-tune
-    python scripts/run_transformer.py --model M6 --scenario S2 --config A B     # W4-10: fine-tune thêm trên ViANLI
-    python scripts/run_transformer.py --model M4P --scenario S1 --seeds 42 123 2024   # W7-01: PhoBERT khử mẹo (PoE)
-    python scripts/run_transformer.py --model M4D --scenario S3 --config B --seeds 42 123 2024   # W7-04: S3 từ M4P S1, loss thường
-    python scripts/run_transformer.py --model M4P --scenario S3 --config B --seeds 42 123 2024   # W7-04: khử mẹo cả 2 giai đoạn
+    python scripts/run_transformer.py --model M6 --scenario S0                  # đánh giá thẳng, không fine-tune
+    python scripts/run_transformer.py --model M6 --scenario S2 --config A B     # fine-tune thêm trên ViANLI
+    python scripts/run_transformer.py --model M4P --scenario S1 --seeds 42 123 2024   # PhoBERT + PoE
+    python scripts/run_transformer.py --model M4D --scenario S3 --config B --seeds 42 123 2024   # S3 từ M4P S1, loss thường
+    python scripts/run_transformer.py --model M4P --scenario S3 --config B --seeds 42 123 2024   # phương pháp chính: PoE ở cả hai bước
 Cần GPU (Colab T4). PhoBERT dùng dữ liệu đã tách từ: chạy scripts/segment_data.py trước.
 Kết quả: results/M4_*.json (bản chạy thử: results/smoke/), checkpoint: checkpoints/<mô hình>_<kịch bản>_seed<seed>/
 

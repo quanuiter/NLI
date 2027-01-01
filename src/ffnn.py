@@ -1,4 +1,4 @@
-"""M2 – Embedding trung bình + mạng nơron truyền thẳng (FFNN) (task W2-09).
+"""M2 – Embedding trung bình + mạng nơron truyền thẳng (FFNN).
 
 1. Mỗi câu -> vector câu = trung bình vector fastText của các âm tiết có vector (u cho premise, v cho hypothesis).
 2. Đặc trưng cặp câu (theo InferSent, Conneau et al. 2017): [u, v, |u - v|, u * v, cos(u, v)] -> 4*300 + 1 = 1201 chiều.
@@ -24,7 +24,7 @@ from .embeddings import load_embedding, tokenize
 from .evaluate import evaluate_and_save
 from .utils import get_device, set_seed, timer
 
-# Chọn trên dev bằng scripts/tune_m2.py rồi kiểm tra lại 3 seed (S1 dev 0,549 ± 0,002; S2 dev 0,367 ± 0,014)
+# Chọn trên dev bằng scripts/tune_ffnn.py rồi kiểm tra lại 3 seed (S1 dev 0,549 ± 0,002; S2 dev 0,367 ± 0,014)
 DEFAULT_CONFIG = {
     "embedding": "fasttext",
     "hidden": 512,

@@ -1,4 +1,4 @@
-"""Kiểm tra file phân tích thủ công và tính độ đồng thuận (W1-09, W2-03, W2-04).
+"""Kiểm tra file phân tích thủ công và tính độ đồng thuận.
 
 Chạy: python scripts/check_manual.py
 - Báo thẻ không hợp lệ, ô còn trống trong data/manual/50_mau.csv

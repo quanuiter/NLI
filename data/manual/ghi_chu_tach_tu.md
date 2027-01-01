@@ -1,4 +1,4 @@
-# Ghi chú kiểm tra tách từ (task W1-05)
+# Ghi chú kiểm tra tách từ
 
 Công cụ: VnCoreNLP 1.2 (RDRSegmenter) qua `py_vncorenlp` – cùng công cụ PhoBERT dùng khi tiền huấn luyện.
 Đã tách từ 6 file trong `data/processed/*_seg.jsonl` (~200k câu khác nhau, chạy dưới 1 phút).
@@ -15,6 +15,6 @@ Lỗi / điểm cần biết:
 | Từ ghép không được nối | `bàn thắng`, `truy vết`, `bé xíu`, `TP HCM` | Nhẹ: PhoBERT vẫn hiểu từng âm tiết, nhưng biểu diễn khác lúc tiền huấn luyện |
 | Dấu chấm dính vào chữ cái viết hoa cuối câu | `chữ V.` (bị coi là chữ viết tắt) | Rất hiếm, bỏ qua |
 | Đổi vị trí dấu thanh sang kiểu cũ | `họa tiết` → `hoạ_tiết`, `khỏe mạnh` → `khoẻ_mạnh` | Không cần sửa: đúng với dữ liệu PhoBERT; nhưng KHÔNG so khớp chuỗi giữa bản thô và bản tách từ |
-| Lỗi chính tả có sẵn trong dữ liệu | `Biến chúng Ấn Độ` (đúng: *biến chủng*) | Không phải lỗi tách từ; có thể nêu ở phần chất lượng dữ liệu (W1-08) |
+| Lỗi chính tả có sẵn trong dữ liệu | `Biến chúng Ấn Độ` (đúng: *biến chủng*) | Không phải lỗi tách từ; có thể nêu ở phần chất lượng dữ liệu |
 
 Kết luận: chất lượng đủ dùng cho PhoBERT, không cần chỉnh tay.
