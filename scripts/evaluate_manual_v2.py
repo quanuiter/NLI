@@ -1,22 +1,19 @@
-"""Tổng hợp và tính độ đồng thuận cho đợt gán nhãn độc lập 50 mẫu Vòng 2 (2 người × 50 mẫu).
+"""Tính độ đồng thuận của đợt gán nhãn độc lập 50 mẫu (2 người × 50 mẫu).
 
-Cách chạy sau khi cả Quân và Quang điền đủ 50/50 mẫu trên Google Sheets:
-    uv run --with pandas --with scikit-learn python scripts/evaluate_manual_v2.py
+Chạy: python scripts/evaluate_manual_v2.py
 
-Script tự đọc 2 Google Sheet từ data/manual/blind_v2_config.json bằng CLI `gsheets`,
-giải mã ngược mã mẫu (Q01..Q50, T01..T50) về `stt` gốc trong data/manual/50_mau.csv và báo cáo:
+Đọc nhãn từ data/manual/gan_nhan_v2_quan.csv và gan_nhan_v2_quang.csv, đối chiếu mã mẫu (Q01..Q50, T01..T50)
+với data/manual/blind_v2_config.json, ghép với 50_mau.csv và báo cáo:
 - Tiến độ & kiểm tra hợp lệ của từng người gán
 - Inter-Annotator Agreement (IAA: % đồng thuận & Cohen's kappa giữa Quân và Quang) trên toàn bộ 50 mẫu, XNLI-vi (25) và ViANLI (25)
 - Độ đồng thuận với nhãn gốc của từng người gán và của tập các mẫu 2 người đồng thuận
-- Ma trận nhầm lẫn và danh sách các mẫu 2 người gán khác nhau để thảo luận chốt nhãn (nếu cần)
+- Ma trận nhầm lẫn và danh sách các mẫu 2 người gán khác nhau
 - Lưu bảng tổng hợp ra data/manual/gan_nhan_v2_tong_hop.csv
 """
 
 from __future__ import annotations
 
 import json
-import subprocess
-import sys
 from pathlib import Path
 
 import pandas as pd
@@ -30,23 +27,18 @@ OUT_CSV = MANUAL_DIR / "gan_nhan_v2_tong_hop.csv"
 LABELS = ["entailment", "neutral", "contradiction"]
 
 
-def fetch_sheet_annotations(spreadsheet_id: str, code_to_stt: dict[str, int]) -> pd.DataFrame:
-    cmd = ["gsheets", "readonly", "read", spreadsheet_id, "Gan_nhan_50_mau!A4:E53", "--json"]
-    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
-    raw = json.loads(res.stdout)
-    rows = raw.get("values", raw) if isinstance(raw, dict) else raw
-
-    records = []
-    for r in rows:
-        if not r or not str(r[0]).strip():
-            continue
-        code = str(r[0]).strip()
-        label = str(r[3]).strip().lower() if len(r) > 3 and r[3] is not None else ""
-        note = str(r[4]).strip() if len(r) > 4 and r[4] is not None else ""
-        if code not in code_to_stt:
-            raise ValueError(f"Mã mẫu không khớp config: {code!r}")
-        records.append({"stt": code_to_stt[code], "code": code, "label": label, "note": note})
-    return pd.DataFrame(records)
+def load_annotations(key: str, code_to_stt: dict[str, int]) -> pd.DataFrame:
+    """Đọc nhãn của một người gán; báo lỗi nếu mã mẫu không khớp với bảng mã đã xáo trộn."""
+    df = pd.read_csv(MANUAL_DIR / f"gan_nhan_v2_{key}.csv", encoding="utf-8-sig", keep_default_na=False)
+    wrong = [code for code, stt in zip(df["code"], df["stt"]) if code_to_stt.get(code) != stt]
+    if wrong:
+        raise ValueError(f"Mã mẫu không khớp config: {wrong}")
+    return pd.DataFrame({
+        "stt": df["stt"],
+        "code": df["code"],
+        "label": df[f"nhan_{key}"].str.strip().str.lower(),
+        "note": df[f"ghi_chu_{key}"].str.strip(),
+    })
 
 
 def report_pair(title: str, y_true: list[str], y_pred: list[str]) -> None:
@@ -76,7 +68,7 @@ def main() -> None:
 
     for key in ("quan", "quang"):
         meta = config["annotators"][key]
-        ann_df = fetch_sheet_annotations(meta["spreadsheet_id"], meta["code_to_stt"])
+        ann_df = load_annotations(key, meta["code_to_stt"])
         valid = ann_df["label"].isin(LABELS)
         invalid = ann_df[~ann_df["label"].isin(LABELS + [""])]
         print(f"[{meta['name']}] Đã điền hợp lệ: {valid.sum()}/50")
@@ -91,7 +83,7 @@ def main() -> None:
     both_valid = merged["nhan_quan"].isin(LABELS) & merged["nhan_quang"].isin(LABELS)
     print(f"\nSố mẫu cả hai đã điền hợp lệ: {both_valid.sum()}/50")
     if both_valid.sum() == 0:
-        print("Chưa có mẫu nào được cả hai điền xong. Hãy hoàn tất trên Google Sheets rồi chạy lại.")
+        print("Chưa có mẫu nào được cả hai điền xong.")
         return
 
     sub = merged[both_valid].copy()
