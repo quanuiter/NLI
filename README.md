@@ -41,10 +41,8 @@ scripts/
   error_analysis.py phân tích lỗi theo nhóm câu, danh sách mẫu -> results/analysis/loi_*
   verify_report.py  đối chiếu số trong báo cáo với results/ (kiểm tra tái lập)
   significance.py   kiểm định bootstrap ghép cặp + McNemar giữa các mô hình -> results/analysis/kiem_dinh.csv
-  check_w7.py       kiểm tra kết quả các thí nghiệm bổ sung W7-01, W7-02, W7-04
+  check_w7.py       kiểm tra kết quả các thí nghiệm bổ sung (PoE, thêm seed)
   package_data.py   đóng gói dữ liệu nộp kèm -> dist/data_NLI.zip
-docs/           tóm tắt bài báo, kết quả và nhận xét từng mô hình
-docs/huong_dan/ hướng dẫn từng bước cho từng task trong kế hoạch
 notebooks/      mỗi mô hình một notebook (chạy trên Colab)
 data/manual/    50 mẫu phân tích thủ công, hướng dẫn gắn thẻ
 results/        kết quả từng lần chạy (json), figures/ (confusion matrix), preds/ (dự đoán)
@@ -120,9 +118,7 @@ Mỗi lần chạy lưu `results/<mô hình>_<kịch bản>_<tập test>_seed<se
 | M6 mDeBERTa | `07_m6.ipynb` | `python scripts/run_transformer.py --model M6 --scenario S0` rồi `--scenario S2 --config A B` | GPU T4, ~1,5 giờ |
 | M7 LLM | `08_llm.ipynb` | `python scripts/run_llm.py --mode zero few --seeds 42 123 2024` | GPU T4, ~1,5 giờ |
 | Tổng hợp | – | `python scripts/ensemble.py && python scripts/make_table.py && python scripts/plot_results.py && python scripts/error_analysis.py` | CPU, vài giây |
-| Kiểm tra | – | `python scripts/verify_report.py` | CPU |
-
-Kết quả đã kiểm tra tái lập: xem `docs/kiem_tra_tai_lap.md`.
+| Kiểm tra | – | `python scripts/verify_report.py` (chạy trên kho GitHub, cần bản báo cáo Markdown) | CPU |
 
 ## Kết quả chính (accuracy %, ± độ lệch chuẩn qua 3 seed)
 
@@ -143,7 +139,7 @@ Kết quả đã kiểm tra tái lập: xem `docs/kiem_tra_tai_lap.md`.
 M6, M7: ba cột S1 là kết quả không huấn luyện trên dữ liệu của nhóm (S0); hai cột S2 là M6 fine-tune trên ViANLI
 và M7 với 6 ví dụ trong prompt. Bảng đầy đủ (cả macro-F1): `results/summary_bang_acc.csv`, `results/summary_bang.csv`.
 M4P: PhoBERT S1 huấn luyện kèm mô hình mẹo bề mặt (product of experts, `src/debias.py`).
-Phân tích: `docs/phan_tich_loi_transformer.md`, `docs/ket_qua_m6.md`, `docs/ket_qua_m7.md`, `docs/ket_qua_khu_meo.md`.
+Phân tích lỗi và kiểm định: `results/analysis/`.
 
 ## Giấy phép
 

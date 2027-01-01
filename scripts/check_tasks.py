@@ -335,7 +335,6 @@ def main():
         total_warn += rep.n_warn
     print(f"\nTổng: {total_err} lỗi, {total_warn} chỗ cần xem bằng mắt.")
     print("Phân tích thủ công (W2-02, W2-03): chạy python scripts/check_manual.py")
-    print("Báo cáo (W3-04, W3-05, W3-08): đọc theo danh sách trong docs/huong_dan/kiem_tra_ket_qua.md")
 
 
 if __name__ == "__main__":
